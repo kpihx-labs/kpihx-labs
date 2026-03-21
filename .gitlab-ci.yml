@@ -26,7 +26,7 @@ deploy_homelab:
     # Config Database
     - echo "DB_NAME=kpihx_db" >> .env
     - echo "DB_USER=admin" >> .env
-    - echo "DB_PASS=$DB_PASS" >> .env
+      - echo "POSTGRES_PASSWORD=$POSTGRES_PASSWORD" >> .env
     - echo "DB_HOST=postgres" >> .env
     - echo "DB_PORT=5432" >> .env
     
