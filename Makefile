@@ -4,7 +4,14 @@
 GREEN=\033[0;32m
 NC=\033[0m # No Color
 
-.PHONY: init up down logs shell
+.PHONY: init up down logs shell push
+
+# --- Git --- 
+# Pushes the current branch and tags to the gitlab remote
+push:
+	@echo "--> Pushing to gitlab..."
+	git push gitlab --all
+	git push gitlab --tags
 
 # --- 1. Initialisation du projet (Le truc magique) ---
 init:

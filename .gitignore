@@ -22,5 +22,5 @@ db.sqlite3
 # Médias uploadés (on ne versionne pas les images des utilisateurs)
 media/
 
-# On ignore la config active locale
-docker-compose.override.yml
+# Fichiers de contexte pour agents IA
+.agents/
