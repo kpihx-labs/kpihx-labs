@@ -13,14 +13,11 @@ description: >
 license: private
 metadata:
   author: KpihX
-  version: "2.14.1"
   scope: kernel
 allowed-tools: Bash(*), "*"
 ---
 
 # KpihX-Labs — Kernel Top Reference
-
-**⚠️ WHEN EDITING THIS FILE, YOU MUST ALSO UPDATE THE HEADER (VERSION, ETC.) AND THE FOOTER (CHANGELOG).**
 
 > **This skill is the kernel-level entry point.** It does not contain infra-specific details — those live in their dedicated skills (see structure below).
 
@@ -61,7 +58,6 @@ kpihx-labs (this skill — kernel top reference)
 │   ├── k-tg / k-tick / k-whats / k-desk / k-x
 │   └── kpihx (identity hub)
 │
-└── k-context/references/refactor.md (skills refactoring plan)
 ```
 
 Implicit hierarchy: documented in `k-infras`. Not reflected in filesystem — skills are flat under `skills/`.
@@ -97,16 +93,16 @@ Every KpihX infrastructure machine MUST have the following directory layout:
 
 | Path | Purpose | Source |
 |------|---------|--------|
-| `~/.agents/` | KpihX kernel — symlink to `~/Labs/KpihX-Labs/.agents`, clone of the private `git@github.com:kpihx-labs/agents.git` repo | Git clone (private) |
+| `~/Labs/KpihX-Labs/.agents/` | KpihX kernel — real git clone of the private `git@github.com:kpihx-labs/agents.git` repo | Git clone (private) |
+| `~/.agents/` | Stable pivot — symlink → `~/Labs/KpihX-Labs/.agents` | `ln -sfn ~/Labs/KpihX-Labs/.agents ~/.agents` |
 | `~/Labs/KpihX-Labs/` | Work directory — all projects, code, experiments live here | Created on each machine |
-| `~/Labs/KpihX-Labs/.agents/` | Symlink → `~/.agents/` | `ln -sf ~/.agents ~/Labs/KpihX-Labs/.agents` |
 | `~/Labs/KpihX-Labs/AGENTS.md` | Per-infra AGENTS.md — empty by default, can contain infra-specific agent instructions | Created empty if absent |
 
 ### Rationale
 
-- `~/.agents/` is the **canonical kernel location** — the git repo root. Everything (skills, rules, hooks, agents, assets) lives here.
+- `~/Labs/KpihX-Labs/.agents/` is the **real kernel git repo** — everything (skills, rules, hooks, agents, assets) lives here.
+- `~/.agents/` is the stable pivot symlink used by agents and configs, so the kernel can move without breaking links.
 - `~/Labs/KpihX-Labs/` is the **work directory** — not a git repo itself, but contains all projects as subdirectories or repos.
-- `~/Labs/KpihX-Labs/.agents/` is a **symlink** so that paths like `~/Labs/KpihX-Labs/.agents/skills/...` work consistently across all machines, even when code references the kernel from within the workspace.
 - `~/Labs/KpihX-Labs/AGENTS.md` exists per-infra so that machine-specific agent instructions can be added without modifying the shared kernel.
 
 ### Workspace Shortcuts (GRAVÉ)
@@ -183,7 +179,7 @@ Full rule: `~/Labs/AGENTS.md` → Storage philosophy.
 | Architecture | Independent packages in `src/<pkg>/` — no monoliths |
 | Pattern | Directive-Sequential (Executor logic ↔ Orchestrator lifecycle) |
 | Python naming | `snake_case` for local/import · dashes for PyPI/CLI/repo name |
-| Makefile | Every project — `make push` pushes to ALL remotes simultaneously |
+| Makefile | Every project — `make push` pushes GitLab first, then GitHub (sequential, never `origin`) |
 | Docker base | Python → `python:3.12-slim` · JS/TS → `oven/bun:1-slim` |
 | GitLab MCPs | All MCPs in `kpihx-labs` GitLab group namespace |
 | PyPI name ≠ module | Use `[tool.uv.build-backend] module-name = "<import_name>"` to decouple |
@@ -296,8 +292,8 @@ Explore is where everything KπX builds gets **diffused**: tech side on TechSkil
 
 | Date | Agent | Action |
 |------|-------|--------|
-| 2026-09-19 | [LIVE] | v2.14.1 : Explore paths fixed to `~/Labs/Explore/` (techskills, sciencurious, lab no longer under `KpihX-Labs/`); shortcut line completed with `~l`, `~g`, `~gx`. |
-| 2026-09-18 | [COLAB] | v2.14.0 : filesystem reorg GROUPE B, all workspace paths migrated to the `~/Labs/KpihX-Labs` prefix (`~e` to `~/Labs/Explore/`), cv pointer updated, storage philosophy section added (Labs local, Docs/Gallery/Archives on bulk storage, created as needed). |
-| 2026-09-10 | [LIVE] | v2.13.1 — `k-desk` added to generic top skills list (desk-proxy desktop automation). |
-| 2026-09-05 | [LIVE] | v2.13.0 — **Explore HQ documented**: new `## Explore` section (TechSkills = tech diffusion, ScienCurious = science diffusion — local paths + github/gitlab remotes + `lab/` ML playground); stale `presentation/techskills/` block replaced with pointer. |
-| [SUMMARY] | — | v2.12.1 cv pointer + k-tex · v2.12.0 workspace shortcuts · v2.11.0 k-openvino · v2.10.0 k-windows · v2.9.1/v2.9.0 branch-per-infra · older → prior SUMMARY |
+| 2026-09-19 | [LIVE] | Explore paths fixed to `~/Labs/Explore/` (techskills, sciencurious, lab no longer under `KpihX-Labs/`); shortcut line completed with `~l`, `~g`, `~gx`. |
+| 2026-09-18 | [COLAB] | Filesystem reorg GROUPE B: workspace paths migrated to the `~/Labs/KpihX-Labs` prefix (`~e` → `~/Labs/Explore/`), cv pointer updated, storage philosophy added (Labs local; Docs/Gallery/Archives on bulk storage). |
+| 2026-09-10 | [LIVE] | `k-desk` added to generic top skills (desk-proxy desktop automation). |
+| 2026-09-05 | [LIVE] | Explore HQ documented: `## Explore` section (TechSkills = tech diffusion, ScienCurious = science diffusion — paths + github/gitlab remotes + `lab/` ML playground); stale `presentation/techskills/` block replaced with pointer. |
+| [SUMMARY] | — | Earlier changes: cv pointer + k-tex, workspace shortcuts, k-openvino, k-windows, branch-per-infra and older → prior SUMMARY. |
