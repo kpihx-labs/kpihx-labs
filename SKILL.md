@@ -51,12 +51,13 @@ kpihx-labs (this skill — kernel top reference)
 │   └── … (see references/ for full list)
 │
 ├── [generic top skills]
-│   ├── k-ai / k-classification / k-cloudflare / k-clis
+│   ├── k-ai / k-cloudflare / k-clis
 │   ├── k-drive / k-git / k-git-pages / k-google / k-tex / k-link
-│   ├── k-mail / k-media / k-meta / k-microsoft / k-napkin / k-openvino
+│   ├── k-mail / k-meta / k-microsoft / k-openvino
 │   ├── k-opencode / k-openvino / k-pptx / k-qmd / k-rclone / k-tailscale
-│   ├── k-tg / k-tick / k-whats / k-desk / k-x
-│   └── kpihx (identity hub)
+│   ├── k-tg / k-tick / k-whats / k-desk
+│   ├── kpihx (identity hub)
+│   └── [frozen] skills/archived/ — see archived/AGENTS.md
 │
 ```
 
