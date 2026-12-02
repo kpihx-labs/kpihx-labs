@@ -288,12 +288,3 @@ Explore is where everything KπX builds gets **diffused**: tech side on TechSkil
 | `kpihx-labs_logo-bgone.png` | KπX-Labs illustrated logo — bgone background removed |
 | `kpihx-labs_logo-nobg.png` | KπX-Labs illustrated logo — nobg (FeyNobg) background removed |
 
-## Changelog
-
-| Date | Agent | Action |
-|------|-------|--------|
-| 2026-09-19 | [LIVE] | Explore paths fixed to `~/Labs/Explore/` (techskills, sciencurious, lab no longer under `KpihX-Labs/`); shortcut line completed with `~l`, `~g`, `~gx`. |
-| 2026-09-18 | [COLAB] | Filesystem reorg GROUPE B: workspace paths migrated to the `~/Labs/KpihX-Labs` prefix (`~e` → `~/Labs/Explore/`), cv pointer updated, storage philosophy added (Labs local; Docs/Gallery/Archives on bulk storage). |
-| 2026-09-10 | [LIVE] | `k-desk` added to generic top skills (desk-proxy desktop automation). |
-| 2026-09-05 | [LIVE] | Explore HQ documented: `## Explore` section (TechSkills = tech diffusion, ScienCurious = science diffusion — paths + github/gitlab remotes + `lab/` ML playground); stale `presentation/techskills/` block replaced with pointer. |
-| [SUMMARY] | — | Earlier changes: cv pointer + k-tex, workspace shortcuts, k-openvino, k-windows, branch-per-infra and older → prior SUMMARY. |
