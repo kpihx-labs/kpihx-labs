@@ -96,15 +96,15 @@ Every KpihX infrastructure machine MUST have the following directory layout:
 |------|---------|--------|
 | `~/Labs/KpihX-Labs/.agents/` | KpihX kernel — real git clone of the private `git@github.com:kpihx-labs/agents.git` repo | Git clone (private) |
 | `~/.agents/` | Stable pivot — symlink → `~/Labs/KpihX-Labs/.agents` | `ln -sfn ~/Labs/KpihX-Labs/.agents ~/.agents` |
-| `~/Labs/KpihX-Labs/` | Work directory — all projects, code, experiments live here | Created on each machine |
-| `~/Labs/KpihX-Labs/AGENTS.md` | Per-infra AGENTS.md — empty by default, can contain infra-specific agent instructions | Created empty if absent |
+| `~/Labs/KpihX-Labs/` | Personal work container — KπX's own projects, code, org work | Systematic on personal machines; on demand on borrowed machines with his own account |
+| `~/Labs/KpihX-Labs/AGENTS.md` | Symlink → `$HOME/.agents/skills/k-infras/assets/AGENTS.kpihx-labs.md` | `make set-links` |
 
 ### Rationale
 
 - `~/Labs/KpihX-Labs/.agents/` is the **real kernel git repo** — everything (skills, rules, hooks, agents, assets) lives here.
 - `~/.agents/` is the stable pivot symlink used by agents and configs, so the kernel can move without breaking links.
-- `~/Labs/KpihX-Labs/` is the **work directory** — not a git repo itself, but contains all projects as subdirectories or repos.
-- `~/Labs/KpihX-Labs/AGENTS.md` exists per-infra so that machine-specific agent instructions can be added without modifying the shared kernel.
+- `~/Labs/KpihX-Labs/` is the **personal work container** — not a git repo itself, but contains KπX's own projects as subdirectories or repos. Third-party work goes to `~/Labs/Pro/`, academic work to `~/Labs/Academic/`, exploration to `~/Labs/Explore/`.
+- `~/Labs/KpihX-Labs/AGENTS.md` is a symlink to the source of truth in `k-infras/assets/AGENTS.kpihx-labs.md`; same pattern for root, Explore, Academic and Pro. Infra-specific notes belong in the asset, not a local copy.
 
 ### Workspace Shortcuts (GRAVÉ)
 
