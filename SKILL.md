@@ -131,7 +131,7 @@ fi
 touch ~/Labs/KpihX-Labs/AGENTS.md
 ```
 
-> **Branch policy (GRAVÉ):** `main` is the default and integration branch for every infra. Only the two pre-existing per-infra branches (`blglaptop139-wsl`, `deep-pc6`) are legitimate; never create a new one. After clone, stay on `main` unless your infra already owns one of those branches. Before every `commit`/`push`, `git fetch github` + `git rebase github/main` if `main` moved. Push only your branch (`make push` → `github`+`gitlab`, NEVER `origin`), then PR to `main`. See `rules/git-branch-per-infra.md` + `k-infras` → Branch Policy.
+> **Branch policy (GRAVÉ):** `main` is the integration branch, owned by the principal infra (`kpihx-ubuntu`). Every other infra works on its own branch, created from `main` at deployment and named after the machine; it never commits to `main`. Before every `commit`/`push`, `git fetch github` + `git rebase github/main` if `main` moved. Push (`make push` → `gitlab` then `github`, NEVER `origin`), then PR to `main`. See `rules/git-branch-per-infra.md` + `k-infras` → Branch Policy.
 
 ### Current machines
 
