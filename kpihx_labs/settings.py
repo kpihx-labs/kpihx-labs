@@ -1,5 +1,5 @@
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -109,7 +109,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 # --- MARKDOWNX -----------------------------------------------------------------
 
-MARKDOWNX_MEDIA_PATH = datetime.now(tz=timezone.utc).strftime("markdownx/%Y/%m/%d")
+MARKDOWNX_MEDIA_PATH = datetime.now(tz=UTC).strftime("markdownx/%Y/%m/%d")
 
 # --- PROXY / HTTPS / CLOUDFLARE ------------------------------------------------
 
