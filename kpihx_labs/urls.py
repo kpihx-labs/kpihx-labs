@@ -1,15 +1,17 @@
+from django.contrib import admin
+from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from django.contrib import admin
-from django.urls import include, path
 
 urlpatterns = [
     # L'interface d'administration
-    path("admin/", admin.site.urls),
+    path('admin/', admin.site.urls),
+    
     # Support pour l'upload d'images dans le Markdown
-    path("markdownx/", include("markdownx.urls")),
+    path('markdownx/', include('markdownx.urls')),
+    
     # Nos applications
-    path("", include("apps.core.urls")),  # La page d'accueil
+    path('', include('apps.core.urls')), # La page d'accueil
     # path('docs/', include('apps.knowledge.urls')), # On activera ça quand on aura fait les vues
 ]
 
