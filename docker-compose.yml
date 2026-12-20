@@ -13,7 +13,7 @@ services:
     environment:
       DEBUG: "False"
       ALLOWED_HOSTS: "localhost,127.0.0.1,kpihx-labs.com,www.kpihx-labs.com,web"
-      DB_NAME: ${POSTGRES_DB:-kpihx_db}
+      DB_NAME: ${POSTGRES_DB:-kpihx_labs}
       DB_USER: ${POSTGRES_USER:-kpihx_labs}
       DB_HOST: postgres
       DB_PORT: "5432"
