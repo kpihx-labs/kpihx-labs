@@ -27,6 +27,7 @@ services:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
       - "traefik.http.routers.portal.rule=Host(`kpihx-labs.com`) || Host(`www.kpihx-labs.com`)"
+      - "traefik.http.routers.portal.priority=100"
       - "traefik.http.routers.portal.entrypoints=websecure"
       - "traefik.http.routers.portal.tls=true"
       - "traefik.http.routers.portal.tls.certresolver=myresolver"
