@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { renderIcon } from "../k-ui/icons";
+import sciencuriousLogo from "../k-ui/logos/sciencurious.svg?raw";
 import catalog from "../k-ui/pi-catalog.json";
 import site from "../../content/site.json";
 import portal from "../../content/portal.json";
@@ -10,6 +11,7 @@ const asciiBanner = marks[portal.asciiMark.key]?.[portal.asciiMark.size] || "";
 const arrowUpRight = renderIcon("arrow-up-right", 14);
 const chevronLeft = renderIcon("chevron-left", 16);
 const chevronRight = renderIcon("chevron-right", 16);
+const cardLogos: Record<string, string> = { "sciencurious.svg": sciencuriousLogo };
 ---
 <BaseLayout
   title={portal.title}
@@ -36,7 +38,7 @@ const chevronRight = renderIcon("chevron-right", 16);
 
   <section class="k-section" id="ecosystem" data-pi-section="text:FLUID">
     <div class="k-sec-head">
-      <h2 class="k-h2">Écosystème</h2>
+      <h2 class="k-h2">Ecosystem</h2>
     </div>
 
     <div class="k-grid">
@@ -61,12 +63,12 @@ const chevronRight = renderIcon("chevron-right", 16);
 
   <section class="k-section" id="showcase" data-pi-section="text:HORIZON">
     <div class="k-sec-head">
-      <h2 class="k-h2">Médias &amp; Création</h2>
+      <h2 class="k-h2">Media &amp; Creation</h2>
       <div class="k-carousel-controls">
-        <button type="button" class="k-icon-btn" id="k-car-prev" aria-label="Précédent">
+        <button type="button" class="k-icon-btn" id="k-car-prev" aria-label="Previous">
           <span set:html={chevronLeft} />
         </button>
-        <button type="button" class="k-icon-btn" id="k-car-next" aria-label="Suivant">
+        <button type="button" class="k-icon-btn" id="k-car-next" aria-label="Next">
           <span set:html={chevronRight} />
         </button>
       </div>
@@ -82,7 +84,12 @@ const chevronRight = renderIcon("chevron-right", 16);
           data-pi={slide.pi}
         >
           <div class="k-card-top">
-            <h3>{slide.title}</h3>
+            <div class="k-card-heading">
+              {slide.logo && cardLogos[slide.logo] && (
+                <span class="k-card-logo" set:html={cardLogos[slide.logo]} />
+              )}
+              <h3>{slide.title}</h3>
+            </div>
             <span class="k-card-icon" set:html={arrowUpRight} />
           </div>
           <p>{slide.summary}</p>
@@ -94,7 +101,7 @@ const chevronRight = renderIcon("chevron-right", 16);
 
   <section class="k-section" id="registries" data-pi-section="text:LABS">
     <div class="k-sec-head">
-      <h2 class="k-h2">Registres</h2>
+      <h2 class="k-h2">Registries</h2>
     </div>
     <div class="k-strip">
       {portal.registries.map((stat) => (
@@ -111,6 +118,30 @@ const chevronRight = renderIcon("chevron-right", 16);
       ))}
     </div>
   </section>
+
+  <style>
+    .k-card-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .k-card-logo {
+      display: inline-flex;
+      align-items: center;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      --logo-ink: var(--k-text-primary);
+      --logo-accent: var(--k-accent);
+      color: var(--k-text-primary);
+    }
+    .k-card-logo :global(svg) {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+  </style>
 
   <script>
     const track = document.getElementById("k-carousel");

@@ -2,12 +2,12 @@
   "brand": "kpihx-labs.com",
   "footerPortal": "KπX-Labs",
   "footerProfile": "KπX",
-  "lang": "fr",
+  "lang": "en",
   "nav": [
-    { "label": "Portail", "href": "/" },
+    { "label": "Portal", "href": "/" },
     { "label": "/kpihx", "href": "/kpihx" },
-    { "label": "Projets", "href": "/#ecosystem" },
-    { "label": "Médias", "href": "/#showcase" }
+    { "label": "Projects", "href": "/#ecosystem" },
+    { "label": "Media", "href": "/#showcase" }
   ],
   "socials": [
     { "name": "GitHub", "icon": "github", "href": "https://github.com/kpihx-labs" },

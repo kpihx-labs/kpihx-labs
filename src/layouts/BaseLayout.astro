@@ -90,8 +90,8 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
           type="button"
           class="k-icon-btn"
           id="k-theme-toggle"
-          aria-label="Changer de thème"
-          title="Changer de thème"
+          aria-label="Switch theme"
+          title="Switch theme"
         >
           <span class="k-icon-sun" set:html={sunIcon} />
           <span class="k-icon-moon" set:html={moonIcon} />
@@ -101,7 +101,7 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
           type="button"
           class="k-icon-btn k-menu-toggle"
           id="k-menu-open"
-          aria-label="Ouvrir le menu"
+          aria-label="Open menu"
           aria-expanded="false"
         >
           <span set:html={menuIcon} />
@@ -134,13 +134,13 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
 
   <!-- Responsive Mobile Navigation Drawer -->
   <div class="k-drawer-backdrop" id="k-drawer-backdrop" data-open="false"></div>
-  <aside class="k-drawer" id="k-drawer" data-open="false" aria-label="Menu mobile">
+  <aside class="k-drawer" id="k-drawer" data-open="false" aria-label="Mobile menu">
     <div class="k-drawer-head">
       <span class="k-brand">
         <span class="k-brand-icon" set:html={headerMark} />
         <span>{site.brand}</span>
       </span>
-      <button type="button" class="k-icon-btn" id="k-menu-close" aria-label="Fermer le menu">
+      <button type="button" class="k-icon-btn" id="k-menu-close" aria-label="Close menu">
         <span set:html={closeIcon} />
       </button>
     </div>
