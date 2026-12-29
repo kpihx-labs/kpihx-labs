@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>:root{--logo-ink:#050c12;--logo-accent:#1d6f96}@media(prefers-color-scheme:dark){:root{--logo-ink:#ffffff;--logo-accent:#d4a15e}}</style>
+  <!-- AI Gateway (ai.kpihx-labs.com): Architectural neural routing chip (2-token adaptive SVG) -->
+  <g stroke="var(--logo-ink, currentColor)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="17" y="17" width="30" height="30" rx="5"/>
+    <!-- External bus pins -->
+    <path d="M24 9v8M32 9v8M40 9v8"/>
+    <path d="M24 47v8M32 47v8M40 47v8"/>
+    <path d="M9 24h8M9 32h8M9 40h8"/>
+    <path d="M47 24h8M47 32h8M47 40h8"/>
+  </g>
+  <!-- Central routing gateway diamond & pulse node in surgical accent -->
+  <polygon points="32,22 42,32 32,42 22,32" stroke="var(--logo-accent, #d4a15e)" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="3.2" fill="var(--logo-accent, #d4a15e)"/>
+</svg>

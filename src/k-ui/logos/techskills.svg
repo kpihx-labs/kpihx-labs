@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>:root{--logo-ink:#050c12;--logo-accent:#1d6f96}@media(prefers-color-scheme:dark){:root{--logo-ink:#ffffff;--logo-accent:#d4a15e}}</style>
   <!-- TechSkills: Architectural circuit lightbulb (kinship with KπX-Labs, zero neon blur) -->
   <g stroke="var(--logo-ink, currentColor)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M23 47h18M25.5 52.5h13M28.5 57.5h7"/>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>:root{--logo-ink:#050c12;--logo-accent:#1d6f96}@media(prefers-color-scheme:dark){:root{--logo-ink:#ffffff;--logo-accent:#d4a15e}}</style>
+  <!-- Find (find.kpihx-labs.com): Precision location pin + radar beacon (2-token adaptive SVG) -->
+  <g stroke="var(--logo-ink, currentColor)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Precision pin silhouette -->
+    <path d="M32 54s15-13.5 15-26A15 15 0 1 0 17 28c0 12.5 15 26 15 26Z"/>
+    <!-- Subtle ground baseline -->
+    <path d="M22 57h20"/>
+  </g>
+  <!-- Signal beacon target & radar wave in surgical accent -->
+  <circle cx="32" cy="28" r="5" stroke="var(--logo-accent, #d4a15e)" stroke-width="2.2"/>
+  <circle cx="32" cy="28" r="1.8" fill="var(--logo-accent, #d4a15e)"/>
+  <path d="M49 16a18 18 0 0 1 5 12" stroke="var(--logo-accent, #d4a15e)" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

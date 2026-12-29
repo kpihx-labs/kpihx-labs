@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>:root{--logo-ink:#050c12;--logo-accent:#1d6f96}@media(prefers-color-scheme:dark){:root{--logo-ink:#ffffff;--logo-accent:#d4a15e}}</style>
+  <!-- Cloud (cloud.kpihx-labs.com): Sovereign architectural cloud + sync node (2-token adaptive SVG) -->
+  <path d="M19 46h27.5a10.5 10.5 0 0 0 2-20.8A14.5 14.5 0 0 0 20.8 21 11.5 11.5 0 0 0 19 46Z" stroke="var(--logo-ink, currentColor)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sovereign sync arrows inside cloud in surgical accent -->
+  <g stroke="var(--logo-accent, #d4a15e)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 35a7 7 0 0 1 12.2-4.6"/>
+    <path d="M37.5 27.5v3.2h-3.2"/>
+    <path d="M39 35a7 7 0 0 1-12.2 4.6"/>
+    <path d="M26.5 42.5v-3.2h3.2"/>
+  </g>
+</svg>
