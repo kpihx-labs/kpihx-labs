@@ -3,7 +3,7 @@
 ## Phase 1 (Done): Sovereign Visual Foundation
 - Astro 5 + TypeScript on the locked D1 Obsidienne / L1 Brume grammar.
 - Dedicated adaptive 2-token SVG favicons (`labs.svg` on `/`, `kpihx.svg` on `/kpihx`).
-- Orthogonal animated `π` field with vector silhouettes (`bulb.svg`, `kpihx-hood.svg`, `africa.svg`, `europe.svg`, `pi.svg`).
+- Orthogonal animated `π` field with vector silhouettes (`bulb.svg`, `kpihx-hood.svg`, `cameroon.svg`, `africa.svg`, `world.svg`, `globe.svg`, `pi.svg`).
 
 ## Phase 2 (Next - After Full Environment Refactor): Deep Content & Immersive Ecosystem Journey
 - Rework the portal content architecture once the full infrastructure and project refactor is complete.

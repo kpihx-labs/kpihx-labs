@@ -4,7 +4,7 @@
   "defaultTheme": "light",
   "asciiMark": { "key": "KPIHX", "size": "S8" },
   "piDefault": "shape:kpihx-hood",
-  "piCycle": "shape:kpihx-hood,shape:bulb,shape:pi,text:KπX,shape:africa,shape:europe",
+  "piCycle": "shape:kpihx-hood,shape:bulb,shape:pi,text:KπX,shape:cameroon,shape:africa,shape:world,shape:globe",
   "hero": {
     "heading": "Ivann Harold Kamdem",
     "lead": "System & Ideas Architect - École Polytechnique (X24).",
@@ -22,13 +22,13 @@
       "date": "2024-2028",
       "name": "X",
       "detail": "École Polytechnique (Palaiseau) - Cycle ingénieur polytechnicien, promotion X24.",
-      "pi": "shape:europe"
+      "pi": "shape:globe"
     },
     {
       "date": "2024",
       "name": "Apprentis d'Auteuil",
       "detail": "Apprentis d'Auteuil - Formation humaine et accompagnement éducatif.",
-      "pi": "shape:europe"
+      "pi": "shape:world"
     },
     {
       "date": "2025",
