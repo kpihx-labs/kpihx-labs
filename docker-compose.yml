@@ -7,20 +7,6 @@ services:
       context: .
     container_name: kpihx-portal
     restart: unless-stopped
-    env_file:
-      - path: .env
-        required: false
-    environment:
-      DEBUG: "False"
-      ALLOWED_HOSTS: "localhost,127.0.0.1,kpihx-labs.com,www.kpihx-labs.com,web"
-      DB_NAME: ${POSTGRES_DB:-kpihx_labs}
-      DB_USER: ${POSTGRES_USER:-kpihx_labs}
-      DB_HOST: postgres
-      DB_PORT: "5432"
-      PGSSLMODE: require
-    volumes:
-      - static_volume:/app/static
-      - media_volume:/app/media
     networks:
       - proxy
     labels:
@@ -31,11 +17,7 @@ services:
       - "traefik.http.routers.portal.entrypoints=websecure"
       - "traefik.http.routers.portal.tls=true"
       - "traefik.http.routers.portal.tls.certresolver=myresolver"
-      - "traefik.http.services.portal.loadbalancer.server.port=8000"
-
-volumes:
-  static_volume:
-  media_volume:
+      - "traefik.http.services.portal.loadbalancer.server.port=80"
 
 networks:
   proxy:

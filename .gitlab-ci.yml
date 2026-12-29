@@ -3,6 +3,7 @@ include:
     file: '/assets/ci-templates/docker-compose.yml'
 
 variables:
+  CI_RUNNER_TAG: "kpihx-pve-debian"
   FLUID_CARRIERS: "kpihx-pve-debian,kpihx-ubuntu"
   FLUID_STACK: "kpihx-labs"
   FLUID_PLACEMENT: "single-writer"
@@ -10,24 +11,3 @@ variables:
   FLUID_DESCRIPTION: "KpihX-Labs portal (kpihx-labs.com)"
   COMPOSE_PROJECT: "fluid-kpihx-labs"
   COMPOSE_FILE: "docker-compose.yml"
-
-deploy:
-  before_script:
-    - |
-      set -euo pipefail
-      APP_DIR="${FLUID_APPS_ROOT:-$HOME/.config/fluid/apps}/${FLUID_STACK}"
-      PREV_PG_PASS=""
-      PREV_SECRET=""
-      if [ -f "${APP_DIR}/.env" ]; then
-        PREV_PG_PASS="$(grep -E '^POSTGRES_PASSWORD=' "${APP_DIR}/.env" | head -n1 | cut -d= -f2- || true)"
-        PREV_SECRET="$(grep -E '^SECRET_KEY=' "${APP_DIR}/.env" | head -n1 | cut -d= -f2- || true)"
-      fi
-      PG_PASS="${POSTGRES_PASSWORD:-${PREV_PG_PASS:-$(openssl rand -hex 24)}}"
-      SEC_KEY="${SECRET_KEY:-${PREV_SECRET:-$(openssl rand -base64 48)}}"
-      cat > .env <<EOF
-      SECRET_KEY=${SEC_KEY}
-      POSTGRES_USER=kpihx_labs
-      POSTGRES_DB=kpihx_db
-      POSTGRES_PASSWORD=${PG_PASS}
-      EOF
-      chmod 600 .env
