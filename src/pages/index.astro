@@ -1,0 +1,123 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { renderIcon } from "../k-ui/icons";
+import catalog from "../k-ui/pi-catalog.json";
+import site from "../../content/site.json";
+import portal from "../../content/portal.json";
+
+const marks = catalog.marks as Record<string, Record<string, string>>;
+const asciiBanner = marks[portal.asciiMark.key]?.[portal.asciiMark.size] || "";
+const arrowUpRight = renderIcon("arrow-up-right", 14);
+const chevronLeft = renderIcon("chevron-left", 16);
+const chevronRight = renderIcon("chevron-right", 16);
+---
+<BaseLayout
+  title={portal.title}
+  description={portal.description}
+  defaultTheme={portal.defaultTheme as "dark" | "light"}
+  piDefault={portal.piDefault}
+  piCycle={portal.piCycle}
+  footerLabel={site.footerPortal}
+  currentPath="/"
+>
+  <section class="k-hero" data-pi-section={portal.piDefault}>
+    <pre class="k-ascii-mark" aria-label={portal.title}>{asciiBanner}</pre>
+    <h1 class="k-h1">{portal.hero.heading}</h1>
+    <p class="k-lead">{portal.hero.lead}</p>
+    <div class="k-actions">
+      <a class="k-btn k-btn-primary" href={portal.hero.primaryAction.href}>
+        {portal.hero.primaryAction.label}
+      </a>
+      <a class="k-btn" href={portal.hero.secondaryAction.href}>
+        {portal.hero.secondaryAction.label}
+      </a>
+    </div>
+  </section>
+
+  <section class="k-section" id="ecosystem" data-pi-section="text:FLUID">
+    <div class="k-sec-head">
+      <h2 class="k-h2">Écosystème</h2>
+    </div>
+
+    <div class="k-grid">
+      {portal.ecosystem.map((item) => (
+        <a
+          class="k-card"
+          href={item.href}
+          target={item.href.startsWith("http") ? "_blank" : undefined}
+          rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+          data-pi={item.pi}
+        >
+          <div class="k-card-top">
+            <h3>{item.title}</h3>
+            <span class="k-card-icon" set:html={arrowUpRight} />
+          </div>
+          <p>{item.summary}</p>
+          {item.detail && <div class="k-reveal">{item.detail}</div>}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="k-section" id="showcase" data-pi-section="text:HORIZON">
+    <div class="k-sec-head">
+      <h2 class="k-h2">Médias &amp; Création</h2>
+      <div class="k-carousel-controls">
+        <button type="button" class="k-icon-btn" id="k-car-prev" aria-label="Précédent">
+          <span set:html={chevronLeft} />
+        </button>
+        <button type="button" class="k-icon-btn" id="k-car-next" aria-label="Suivant">
+          <span set:html={chevronRight} />
+        </button>
+      </div>
+    </div>
+
+    <div class="k-carousel-track" id="k-carousel">
+      {portal.showcase.map((slide) => (
+        <a
+          class="k-card k-carousel-slide"
+          href={slide.href}
+          target={slide.href.startsWith("http") ? "_blank" : undefined}
+          rel={slide.href.startsWith("http") ? "noopener noreferrer" : undefined}
+          data-pi={slide.pi}
+        >
+          <div class="k-card-top">
+            <h3>{slide.title}</h3>
+            <span class="k-card-icon" set:html={arrowUpRight} />
+          </div>
+          <p>{slide.summary}</p>
+          {slide.detail && <div class="k-reveal">{slide.detail}</div>}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="k-section" id="registries" data-pi-section="text:LABS">
+    <div class="k-sec-head">
+      <h2 class="k-h2">Registres</h2>
+    </div>
+    <div class="k-strip">
+      {portal.registries.map((stat) => (
+        <a
+          class="k-stat"
+          href={stat.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-pi={stat.pi}
+        >
+          <div class="k-stat-val">{stat.value}</div>
+          <div class="k-stat-lbl">{stat.label}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const track = document.getElementById("k-carousel");
+    const prev = document.getElementById("k-car-prev");
+    const next = document.getElementById("k-car-next");
+    const step = () => Math.max(260, (track?.clientWidth || 500) * 0.52);
+    prev?.addEventListener("click", () => track?.scrollBy({ left: -step(), behavior: "smooth" }));
+    next?.addEventListener("click", () => track?.scrollBy({ left: step(), behavior: "smooth" }));
+  </script>
+</BaseLayout>

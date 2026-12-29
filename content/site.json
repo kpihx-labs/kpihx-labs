@@ -1,0 +1,17 @@
+{
+  "brand": "kpihx-labs.com",
+  "footerPortal": "KπX-Labs",
+  "footerProfile": "KπX",
+  "lang": "fr",
+  "nav": [
+    { "label": "Portail", "href": "/" },
+    { "label": "/kpihx", "href": "/kpihx" },
+    { "label": "Projets", "href": "/#ecosystem" },
+    { "label": "Médias", "href": "/#showcase" }
+  ],
+  "socials": [
+    { "name": "GitHub", "icon": "github", "href": "https://github.com/kpihx-labs" },
+    { "name": "GitLab", "icon": "gitlab", "href": "https://gitlab.com/kpihx-labs" },
+    { "name": "LinkedIn", "icon": "linkedin", "href": "https://www.linkedin.com/in/ivann-kamdem" }
+  ]
+}

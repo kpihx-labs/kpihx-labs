@@ -1,0 +1,209 @@
+---
+import "../k-ui/tokens.css";
+import "../k-ui/primitives.css";
+import { renderIcon } from "../k-ui/icons";
+import site from "../../content/site.json";
+
+export interface Props {
+  title: string;
+  description: string;
+  defaultTheme: "dark" | "light";
+  piDefault: string;
+  piCycle?: string;
+  footerLabel: string;
+  currentPath: string;
+  brandIcon?: "brand-bulb" | "brand-hood";
+}
+
+const {
+  title,
+  description,
+  defaultTheme,
+  piDefault,
+  piCycle = "",
+  footerLabel,
+  currentPath,
+  brandIcon = "brand-bulb",
+} = Astro.props;
+
+const sunIcon = renderIcon("sun", 16);
+const moonIcon = renderIcon("moon", 16);
+const menuIcon = renderIcon("menu", 17);
+const closeIcon = renderIcon("close", 17);
+const headerMark = renderIcon(brandIcon, 20);
+---
+<!doctype html>
+<html lang={site.lang} data-theme={defaultTheme} data-default-theme={defaultTheme}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script is:inline>
+    (function () {
+      try {
+        var key = "kui-theme:" + location.pathname;
+        var saved = localStorage.getItem(key);
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <canvas
+    id="pi-canvas"
+    class="k-pi-canvas"
+    data-pi-default={piDefault}
+    data-pi-cycle={piCycle}
+    aria-hidden="true"
+  ></canvas>
+
+  <header class="k-header">
+    <div class="k-header-inner">
+      <a class="k-brand" href="/">
+        <span class="k-brand-icon" set:html={headerMark} />
+        <span>{site.brand}</span>
+      </a>
+
+      <div class="k-header-right">
+        <nav class="k-nav" aria-label="Navigation">
+          {site.nav.map((item) => (
+            <a
+              href={item.href}
+              aria-current={currentPath === item.href ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <button
+          type="button"
+          class="k-icon-btn"
+          id="k-theme-toggle"
+          aria-label="Changer de thème"
+          title="Changer de thème"
+        >
+          <span class="k-icon-sun" set:html={sunIcon} />
+          <span class="k-icon-moon" set:html={moonIcon} />
+        </button>
+
+        <button
+          type="button"
+          class="k-icon-btn k-menu-toggle"
+          id="k-menu-open"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+        >
+          <span set:html={menuIcon} />
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="k-shell">
+    <main>
+      <slot />
+    </main>
+
+    <footer class="k-footer">
+      <span>{footerLabel}</span>
+      <div class="k-footer-links">
+        {site.socials.map((s) => (
+          <a
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={s.name}
+            title={s.name}
+            set:html={renderIcon(s.icon as any, 16)}
+          />
+        ))}
+      </div>
+    </footer>
+  </div>
+
+  <!-- Responsive Mobile Navigation Drawer -->
+  <div class="k-drawer-backdrop" id="k-drawer-backdrop" data-open="false"></div>
+  <aside class="k-drawer" id="k-drawer" data-open="false" aria-label="Menu mobile">
+    <div class="k-drawer-head">
+      <span class="k-brand">
+        <span class="k-brand-icon" set:html={headerMark} />
+        <span>{site.brand}</span>
+      </span>
+      <button type="button" class="k-icon-btn" id="k-menu-close" aria-label="Fermer le menu">
+        <span set:html={closeIcon} />
+      </button>
+    </div>
+    <nav class="k-drawer-nav">
+      {site.nav.map((item) => (
+        <a
+          href={item.href}
+          aria-current={currentPath === item.href ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </aside>
+
+  <style>
+    :global([data-theme="dark"]) .k-icon-moon { display: none; }
+    :global([data-theme="dark"]) .k-icon-sun  { display: inline-flex; }
+    :global([data-theme="light"]) .k-icon-sun { display: none; }
+    :global([data-theme="light"]) .k-icon-moon { display: inline-flex; }
+    .k-brand-icon {
+      display: inline-flex;
+      align-items: center;
+      color: var(--k-accent);
+    }
+  </style>
+
+  <script>
+    import { initPiField } from "../k-ui/pi-field";
+
+    const canvas = document.getElementById("pi-canvas") as HTMLCanvasElement | null;
+    if (canvas) {
+      initPiField({ canvas, shapesBaseUrl: "/shapes" });
+    }
+
+    // Intuitive Icon Theme Switcher
+    const toggleBtn = document.getElementById("k-theme-toggle");
+    toggleBtn?.addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("kui-theme:" + location.pathname, next);
+      } catch {}
+    });
+
+    // Responsive Mobile Drawer
+    const openBtn = document.getElementById("k-menu-open");
+    const closeBtn = document.getElementById("k-menu-close");
+    const drawer = document.getElementById("k-drawer");
+    const backdrop = document.getElementById("k-drawer-backdrop");
+
+    function setDrawer(open: boolean) {
+      const val = open ? "true" : "false";
+      drawer?.setAttribute("data-open", val);
+      backdrop?.setAttribute("data-open", val);
+      openBtn?.setAttribute("aria-expanded", val);
+    }
+
+    openBtn?.addEventListener("click", () => setDrawer(true));
+    closeBtn?.addEventListener("click", () => setDrawer(false));
+    backdrop?.addEventListener("click", () => setDrawer(false));
+    drawer?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setDrawer(false);
+    });
+  </script>
+</body>
+</html>

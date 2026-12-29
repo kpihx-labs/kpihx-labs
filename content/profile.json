@@ -1,0 +1,63 @@
+{
+  "title": "Ivann Harold Kamdem · KπX",
+  "description": "System & Ideas Architect - École Polytechnique (X24).",
+  "defaultTheme": "light",
+  "asciiMark": { "key": "KPIHX", "size": "S8" },
+  "piDefault": "shape:kpihx-hood",
+  "piCycle": "shape:kpihx-hood,shape:bulb,shape:pi,text:KπX,shape:africa,shape:europe",
+  "hero": {
+    "heading": "Ivann Harold Kamdem",
+    "lead": "System & Ideas Architect - École Polytechnique (X24).",
+    "primaryAction": { "label": "Parcours", "href": "#parcours" },
+    "secondaryAction": { "label": "Portail", "href": "/" }
+  },
+  "timeline": [
+    {
+      "date": "2021-2024",
+      "name": "ENSPY",
+      "detail": "École Nationale Supérieure Polytechnique de Yaoundé - Fondements mathématiques et ingénierie.",
+      "pi": "shape:africa"
+    },
+    {
+      "date": "2024-2028",
+      "name": "X",
+      "detail": "École Polytechnique (Palaiseau) - Cycle ingénieur polytechnicien, promotion X24.",
+      "pi": "shape:europe"
+    },
+    {
+      "date": "2024",
+      "name": "Apprentis d'Auteuil",
+      "detail": "Apprentis d'Auteuil - Formation humaine et accompagnement éducatif.",
+      "pi": "shape:europe"
+    },
+    {
+      "date": "2025",
+      "name": "Lokad",
+      "detail": "Lokad - Stage recherche et ingénierie en optimisation quantitative.",
+      "pi": "text:LOKAD"
+    },
+    {
+      "date": "2026",
+      "name": "DxO",
+      "detail": "DxO Labs - Stage recherche en vision par ordinateur et traitement d'image.",
+      "pi": "text:DXO"
+    }
+  ],
+  "principles": [
+    {
+      "title": "Problem First",
+      "summary": "Le pourquoi précède toujours le comment.",
+      "pi": "shape:pi"
+    },
+    {
+      "title": "0 Trust · 100 % Contrôle",
+      "summary": "Aucune boîte noire, aucune magie implicite.",
+      "pi": "text:VISION"
+    },
+    {
+      "title": "Intelligence ambiante",
+      "summary": "Des systèmes locaux qui apprennent en continu.",
+      "pi": "text:AMBIENT"
+    }
+  ]
+}

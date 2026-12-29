@@ -1,0 +1,94 @@
+{
+  "title": "KπX-Labs",
+  "description": "Infrastructure auto-hébergée, outils open-source et recherche indépendante.",
+  "defaultTheme": "dark",
+  "asciiMark": { "key": "KPIHX-LABS", "size": "S8" },
+  "piDefault": "text:KπX-Labs",
+  "piCycle": "text:KπX-Labs,shape:bulb,shape:pi,text:KπX,shape:kpihx-hood",
+  "hero": {
+    "heading": "Des systèmes souverains à l'intelligence ambiante.",
+    "lead": "Infrastructure auto-hébergée, outils open-source et recherche indépendante.",
+    "primaryAction": { "label": "Ouvrir /kpihx", "href": "/kpihx" },
+    "secondaryAction": { "label": "Écosystème", "href": "#ecosystem" }
+  },
+  "ecosystem": [
+    {
+      "title": "Fluid",
+      "summary": "Méta-orchestration P2P des services auto-hébergés.",
+      "detail": "Docker Compose · Tailscale · Traefik",
+      "href": "https://github.com/kpihx-labs/fluid",
+      "pi": "text:FLUID"
+    },
+    {
+      "title": "AI Gateway",
+      "summary": "Passerelle unifiée vers l'inférence locale Intel Arc.",
+      "detail": "OpenVINO GenAI · OpenAI-compatible",
+      "href": "https://github.com/kpihx-labs",
+      "pi": "text:AI"
+    },
+    {
+      "title": "Outils & Proxies",
+      "summary": "CLIs souverains publiés sur PyPI, crates.io et npm.",
+      "detail": "browser-proxy · mail-proxy · vm-lab · kk",
+      "href": "https://pypi.org/user/kpihx/",
+      "pi": "text:CLI"
+    },
+    {
+      "title": "Recherche π",
+      "summary": "Mémoire graphe et apprentissage continu local.",
+      "detail": "Ambient AI · mémoire adaptative",
+      "href": "/kpihx",
+      "pi": "shape:pi"
+    },
+    {
+      "title": "Médias",
+      "summary": "ScienCurious, TechSkills et HypeHorizon.",
+      "detail": "Vulgarisation scientifique et ingénierie",
+      "href": "#showcase",
+      "pi": "text:HORIZON"
+    },
+    {
+      "title": "Homelab",
+      "summary": "Architecture réseau, Proxmox et gouvernance zéro-trust.",
+      "detail": "Proxmox VE · Cloudflare · Vaultwarden",
+      "href": "https://kpihx-labs.github.io/k-homelab-presentation/",
+      "pi": "text:LABS"
+    }
+  ],
+  "showcase": [
+    {
+      "title": "ScienCurious",
+      "summary": "Intuition physique et mathématiques en format court.",
+      "detail": "YouTube · TikTok · Facebook",
+      "href": "#showcase",
+      "pi": "text:ScienCurious"
+    },
+    {
+      "title": "TechSkills",
+      "summary": "Systèmes, réseaux et outils locaux sans boîte noire.",
+      "detail": "Guides pratiques · Linux · DevOps",
+      "href": "#showcase",
+      "pi": "text:TechSkills"
+    },
+    {
+      "title": "HypeHorizon",
+      "summary": "Actu, culture et décryptage libre de notre époque.",
+      "detail": "Veille critique · société · tech",
+      "href": "#showcase",
+      "pi": "text:HypeHorizon"
+    },
+    {
+      "title": "k-ui",
+      "summary": "Noyau visuel monochrome partagé entre web, slides et documents.",
+      "detail": "Tokens CSS · LaTeX · Python · moteur π",
+      "href": "https://github.com/kpihx-labs/k-ui",
+      "pi": "shape:pi"
+    }
+  ],
+  "registries": [
+    { "value": "12", "label": "Paquets PyPI", "href": "https://pypi.org/user/kpihx/", "pi": "text:PYPI" },
+    { "value": "3", "label": "Crates Rust", "href": "https://crates.io/users/kpihx", "pi": "text:RUST" },
+    { "value": "2", "label": "Paquets npm", "href": "https://www.npmjs.com/~kpihx", "pi": "text:NPM" },
+    { "value": "100 %", "label": "Local-first", "href": "https://github.com/kpihx-labs", "pi": "text:LABS" }
+  ]
+}

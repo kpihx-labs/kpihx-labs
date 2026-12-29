@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="fr" data-theme="a1">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KπX-Labs — Design System · AGY V1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       k-ui — Canonical Monochrome Design Tokens (3 A-variants)
+       Subtle atmospheric tonal gradients (zero flat dead planes)
+       ============================================================ */
+    :root,
+    [data-theme="a1"] {
+      --bg-root: #090a0d;
+      --bg-gradient:
+        radial-gradient(ellipse 85% 60% at 88% 8%, rgba(148, 178, 198, 0.085), transparent 62%),
+        radial-gradient(ellipse 65% 55% at 10% 92%, rgba(212, 161, 94, 0.045), transparent 58%),
+        linear-gradient(155deg, #090a0d 0%, #0d0e12 52%, #111319 100%);
+      --bg-surface: rgba(18, 19, 24, 0.78);
+      --bg-raised: rgba(25, 27, 33, 0.90);
+      --bg-hover: rgba(34, 37, 45, 0.92);
+      --border-subtle: rgba(255, 255, 255, 0.075);
+      --border-strong: rgba(255, 255, 255, 0.17);
+      --text-primary: #ededef;
+      --text-secondary: #92959f;
+      --text-muted: #5a5d66;
+      --accent: #d4a15e;
+      --btn-bg: #ededef;
+      --btn-fg: #090a0d;
+      --pi-rgb: 226, 232, 238;
+      --pi-alpha: 0.24;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* A2 — Anthracite relevé (esprit velouté façon Claude dark) */
+    [data-theme="a2"] {
+      --bg-root: #1c1d20;
+      --bg-gradient:
+        radial-gradient(ellipse 80% 60% at 85% 12%, rgba(196, 206, 214, 0.075), transparent 64%),
+        radial-gradient(ellipse 60% 50% at 14% 88%, rgba(217, 155, 82, 0.055), transparent 60%),
+        linear-gradient(155deg, #1b1c1f 0%, #202126 50%, #25262c 100%);
+      --bg-surface: rgba(36, 37, 42, 0.78);
+      --bg-raised: rgba(45, 46, 52, 0.90);
+      --bg-hover: rgba(54, 56, 63, 0.92);
+      --border-subtle: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.19);
+      --text-primary: #ecebe7;
+      --text-secondary: #a3a29d;
+      --text-muted: #706f6b;
+      --accent: #d99b52;
+      --btn-bg: #ecebe7;
+      --btn-fg: #1c1d20;
+      --pi-rgb: 236, 235, 231;
+      --pi-alpha: 0.25;
+    }
+
+    /* A3 — Brume bleutée (mode clair, dégradé bleuté inspiré de Banniere_Pro.png — zéro blanc plat) */
+    [data-theme="a3"] {
+      --bg-root: #d7e7f2;
+      --bg-gradient:
+        radial-gradient(ellipse 72% 62% at 10% 12%, rgba(250, 253, 255, 0.94) 0%, rgba(238, 246, 252, 0.50) 48%, transparent 74%),
+        radial-gradient(ellipse 75% 70% at 92% 20%, rgba(132, 186, 218, 0.44) 0%, rgba(158, 202, 228, 0.18) 54%, transparent 78%),
+        radial-gradient(ellipse 65% 55% at 74% 92%, rgba(164, 206, 228, 0.30) 0%, transparent 66%),
+        linear-gradient(125deg, #f4f9fc 0%, #e2eff7 40%, #cde1ee 74%, #bcd6e7 100%);
+      --bg-surface: rgba(248, 252, 255, 0.58);
+      --bg-raised: rgba(255, 255, 255, 0.74);
+      --bg-hover: rgba(255, 255, 255, 0.88);
+      --border-subtle: rgba(20, 48, 68, 0.11);
+      --border-strong: rgba(20, 48, 68, 0.24);
+      --text-primary: #122230;
+      --text-secondary: #3e586c;
+      --text-muted: #6c879b;
+      --accent: #1d6f96;
+      --btn-bg: #122230;
+      --btn-fg: #eef6fb;
+      --pi-rgb: 66, 138, 176;
+      --pi-alpha: 0.46;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-root);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Orthogonal π Puzzle Canvas — calm, mostly empty, zero cursor chasing */
+    #pi-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 28px 96px;
+    }
+
+    /* Top bar — ultra minimal */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0;
+      background: color-mix(in srgb, var(--bg-root) 86%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .seg button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg button:hover { color: var(--text-primary); }
+    .seg button.active {
+      background: var(--bg-raised);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--border-subtle);
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Hero — Litote: wordmark + 1 title + 1 line + 2 actions */
+    .hero {
+      padding: 84px 0 72px;
+      max-width: 600px;
+    }
+
+    .ascii-mark {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.15;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      white-space: pre;
+      user-select: none;
+      opacity: 0.85;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4.2vw, 44px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 48ch;
+      margin-bottom: 32px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { background: var(--bg-hover); }
+
+    .btn.primary {
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      border-color: var(--btn-bg);
+    }
+    .btn.primary:hover { opacity: 0.9; }
+
+    /* Section */
+    section {
+      padding: 44px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .pattern-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Litote Grid — 1 title + 1 short line MAX */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover, .card:focus-visible {
+      background: var(--bg-raised);
+      border-color: var(--border-strong);
+      outline: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .card-arrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .card:hover .card-arrow {
+      transform: translate(2px, -2px);
+      color: var(--text-primary);
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* ============================================================
+       Timeline (/kpihx) — STRICT RULE:
+       Dates ABOVE the axis · Short name BELOW · Detail on hover
+       ============================================================ */
+    .timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      padding: 12px 0 8px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 40px;
+      height: 1px;
+      background: var(--border-strong);
+    }
+
+    @media (max-width: 680px) {
+      .timeline { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .timeline::before { display: none; }
+    }
+
+    .step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-right: 10px;
+      cursor: pointer;
+    }
+
+    .step-date {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      height: 22px;
+      transition: color 0.15s ease;
+    }
+
+    .step-node {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bg-root);
+      border: 1.5px solid var(--text-secondary);
+      margin: 2px 0 14px;
+      position: relative;
+      z-index: 1;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .step:hover .step-node,
+    .step.active .step-node {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .step:hover .step-date,
+    .step.active .step-date {
+      color: var(--text-primary);
+    }
+
+    .step-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .step-detail {
+      margin-top: 20px;
+      min-height: 24px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Philosophy — 3 terse lines */
+    .axioms {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 640px) { .axioms { grid-template-columns: 1fr; } }
+    .axiom {
+      padding: 16px 18px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--bg-surface) 80%, transparent);
+    }
+    .axiom strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .axiom span {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Design Tokens Inspector (k-ui) */
+    .tokens-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+    }
+    .tok {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .tok-meta { display: flex; flex-direction: column; overflow: hidden; }
+    .tok-name { color: var(--text-primary); }
+    .tok-val { color: var(--text-muted); font-size: 10px; }
+
+    footer {
+      padding-top: 32px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--text-secondary); text-decoration: none; }
+    footer a:hover { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+  <canvas id="pi-canvas" aria-hidden="true"></canvas>
+
+  <div class="shell">
+    <header>
+      <a class="brand" href="#" onclick="setView('portal'); return false;">
+        <span class="status-dot"></span>
+        <span id="brand-path">kpihx-labs.com</span>
+      </a>
+
+      <div class="controls">
+        <div class="seg" role="tablist" aria-label="Vue">
+          <button id="btn-portal" class="active" onclick="setView('portal')">Portail</button>
+          <button id="btn-portfolio" onclick="setView('portfolio')">/kpihx</button>
+        </div>
+
+        <div class="seg" role="tablist" aria-label="Tonalité A">
+          <button id="btn-a1" class="active" onclick="setTheme('a1')">A1 Carbone</button>
+          <button id="btn-a2" onclick="setTheme('a2')">A2 Anthracite</button>
+          <button id="btn-a3" onclick="setTheme('a3')">A3 Papier</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         VUE 1 — PORTAIL kpihx-labs.com (Litote absolue)
+         ============================================================ -->
+    <main id="view-portal" class="view active">
+      <div class="hero" data-pattern="KPIHX">
+        <div class="ascii-mark" aria-hidden="true">πππ    πππ               πππ    πππ
+πππ  ππππ    KπX-Labs     πππ  πππ
+πππ πππ    ππππππππππππ    ππππππ
+ππππππ       πππ  πππ       ππππ
+πππππππ      πππ  πππ      πππππ
+πππ  πππ     πππ  πππ      ππππππ
+πππ   ππππ   πππ  πππ     πππ  πππ
+πππ    ππππ πππ    ππππ  πππ    πππ</div>
+        <h1>Des systèmes souverains à l’intelligence ambiante.</h1>
+        <p class="lead">Infrastructure auto-hébergée, outils open-source et recherche indépendante.</p>
+        <div class="actions">
+          <button class="btn primary" onclick="setView('portfolio')">Ouvrir /kpihx</button>
+          <a class="btn" href="#ecosystem">Écosystème</a>
+        </div>
+      </div>
+
+      <section id="ecosystem">
+        <div class="sec-head">
+          <h2>Écosystème</h2>
+          <span class="pattern-hint" id="pattern-label">motif : KπX</span>
+        </div>
+
+        <div class="grid">
+          <a class="card" href="#fluid" data-pattern="FLUID" onclick="return false;">
+            <div class="card-top">
+              <span class="card-title">Fluid</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <p class="card-desc">Méta-orchestration P2P des services auto-hébergés.</p>
+          </a>
+
+          <a class="card" href="#ai" data-pattern="AI" onclick="return false;">
+            <div class="card-top">
+              <span class="card-title">AI Gateway</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <p class="card-desc">Passerelle unifiée vers l’inférence locale Intel Arc.</p>
+          </a>
+
+          <a class="card" href="#pi" data-pattern="PI" onclick="return false;">
+            <div class="card-top">
+              <span class="card-title">Projet π</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <p class="card-desc">Recherche en intelligence ambiante et modèles continus.</p>
+          </a>
+
+          <a class="card" href="#cli" data-pattern="CLI" onclick="return false;">
+            <div class="card-top">
+              <span class="card-title">Outils & Registres</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <p class="card-desc">CLIs souverains publiés sur PyPI, crates.io et npm.</p>
+          </a>
+
+          <a class="card" href="#medias" data-pattern="MEDIA" onclick="return false;">
+            <div class="card-top">
+              <span class="card-title">ScienCurious · TechSkills</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <p class="card-desc">Vulgarisation visuelle de mathématiques et de systèmes.</p>
+          </a>
+
+          <a class="card" href="#homelab" data-pattern="LABS" onclick="return false;">
+            <div class="card-top">
+              <span class="card-title">Homelab</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <p class="card-desc">Architecture matérielle, réseau Tailscale et rétrospective.</p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         VUE 2 — PORTFOLIO kpihx-labs.com/kpihx
+         ============================================================ -->
+    <main id="view-portfolio" class="view">
+      <div class="hero" data-pattern="PI">
+        <h1>Ivann Harold Kamdem</h1>
+        <p class="lead">KπX · École Polytechnique X24 · System & Ideas Architect.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:kapoivha@gmail.com">Contact</a>
+          <button class="btn" onclick="setView('portal')">← Portail</button>
+        </div>
+      </div>
+
+      <section>
+        <div class="sec-head">
+          <h2>Parcours</h2>
+          <span class="pattern-hint">survoler une étape</span>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <div class="step active" data-pattern="ENSPY" data-detail="ENSPY (Yaoundé) — Classes préparatoires & Cycle ingénieur, 2021–2024">
+            <span class="step-date">2021–2024</span>
+            <span class="step-node"></span>
+            <span class="step-name">ENSPY</span>
+          </div>
+          <div class="step" data-pattern="X24" data-detail="École Polytechnique — Cycle Ingénieur, Promotion X24 (Palaiseau), 2024–2028">
+            <span class="step-date">2024–2028</span>
+            <span class="step-node"></span>
+            <span class="step-name">École Polytechnique</span>
+          </div>
+          <div class="step" data-pattern="AA" data-detail="Apprentis d’Auteuil — Engagement humain & formation, 2024">
+            <span class="step-date">2024</span>
+            <span class="step-node"></span>
+            <span class="step-name">Apprentis d’Auteuil</span>
+          </div>
+          <div class="step" data-pattern="LOKAD" data-detail="Lokad — Recherche & ingénierie (Envision Copilot, Graph RAG), 2025">
+            <span class="step-date">2025</span>
+            <span class="step-node"></span>
+            <span class="step-name">Lokad</span>
+          </div>
+          <div class="step" data-pattern="DXO" data-detail="DxO — Stage recherche 2A (IA & imagerie), 2026">
+            <span class="step-date">2026</span>
+            <span class="step-node"></span>
+            <span class="step-name">DxO</span>
+          </div>
+        </div>
+
+        <div class="step-detail" id="step-detail">ENSPY (Yaoundé) — Classes préparatoires & Cycle ingénieur, 2021–2024</div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>Principes</h2>
+        </div>
+        <div class="axioms">
+          <div class="axiom" data-pattern="PI">
+            <strong>Problem First</strong>
+            <span>Le pourquoi précède toujours l’outil.</span>
+          </div>
+          <div class="axiom" data-pattern="KPIHX">
+            <strong>0 Magic · 100% Control</strong>
+            <span>Des briques inspectables, locales et autonomes.</span>
+          </div>
+          <div class="axiom" data-pattern="MEDIA">
+            <strong>Comprendre, c’est projeter</strong>
+            <span>L’intuition visuelle avant le formalisme.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         k-ui Design Tokens Inspector
+         ============================================================ -->
+    <section>
+      <div class="sec-head">
+        <h2>Design tokens · k-ui</h2>
+        <button class="btn" id="copy-css" style="padding: 5px 10px; font-size: 11px;">Copier :root</button>
+      </div>
+      <div class="tokens-bar" id="tokens-bar"></div>
+    </section>
+
+    <footer>
+      <span>KπX-Labs · AGY Maquette V1 (litote + puzzle π orthogonal)</span>
+      <div style="display:flex; gap:16px;">
+        <a href="https://github.com/kpihx-labs" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://gitlab.com/kpihx-labs" target="_blank" rel="noreferrer">GitLab</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. View & Theme Switching + Live Token Inspector
+       ============================================================ */
+    let currentTheme = "a1";
+    const THEME_TOKENS = [
+      "--bg-root", "--bg-surface", "--bg-raised",
+      "--text-primary", "--text-secondary", "--accent"
+    ];
+
+    function setView(v) {
+      document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+      document.getElementById("view-" + v).classList.add("active");
+      document.getElementById("btn-portal").classList.toggle("active", v === "portal");
+      document.getElementById("btn-portfolio").classList.toggle("active", v === "portfolio");
+      document.getElementById("brand-path").textContent = v === "portal" ? "kpihx-labs.com" : "kpihx-labs.com/kpihx";
+      setPattern(v === "portal" ? "KPIHX" : "X24");
+    }
+
+    function setTheme(t) {
+      currentTheme = t;
+      document.documentElement.setAttribute("data-theme", t);
+      ["a1", "a2", "a3"].forEach(id => {
+        document.getElementById("btn-" + id).classList.toggle("active", id === t);
+      });
+      renderTokens();
+    }
+
+    function renderTokens() {
+      const style = getComputedStyle(document.documentElement);
+      const bar = document.getElementById("tokens-bar");
+      bar.innerHTML = THEME_TOKENS.map(name => {
+        const val = style.getPropertyValue(name).trim();
+        return `<div class="tok">
+          <span class="swatch" style="background:${val}"></span>
+          <div class="tok-meta">
+            <span class="tok-name">${name}</span>
+            <span class="tok-val">${val}</span>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    document.getElementById("copy-css").addEventListener("click", () => {
+      const style = getComputedStyle(document.documentElement);
+      const vars = [
+        "--bg-root", "--bg-surface", "--bg-raised", "--bg-hover",
+        "--border-subtle", "--border-strong", "--text-primary",
+        "--text-secondary", "--text-muted", "--accent", "--radius-sm", "--radius-md"
+      ];
+      const css = `:root {\n` + vars.map(v => `  ${v}: ${style.getPropertyValue(v).trim()};`).join("\n") + `\n}`;
+      navigator.clipboard?.writeText(css);
+      const btn = document.getElementById("copy-css");
+      btn.textContent = "Copié ✓";
+      setTimeout(() => btn.textContent = "Copier :root", 1400);
+    });
+
+    /* Timeline hover detail */
+    document.querySelectorAll(".step").forEach(step => {
+      const activate = () => {
+        document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+        step.classList.add("active");
+        document.getElementById("step-detail").textContent = step.dataset.detail;
+        setPattern(step.dataset.pattern);
+      };
+      step.addEventListener("mouseenter", activate);
+      step.addEventListener("click", activate);
+    });
+
+    /* ============================================================
+       2. Orthogonal π Puzzle Engine
+          - NO full-screen carpet (~85% calm negative space)
+          - NO cursor chasing, NO wavy distortion
+          - Crisp upright 'π' tiles stepping on a strict orthogonal grid
+          - Morphs cleanly between geometric patterns & hovered items
+       ============================================================ */
+    const PATTERNS = {
+      PI: [
+        "11111111111",
+        "11111111111",
+        "00110001100",
+        "00110001100",
+        "00110001100",
+        "00110001100",
+        "00110001100",
+        "01100001110",
+        "11000000111"
+      ],
+      KPIHX: [
+        "100100111110010001",
+        "101000010100001010",
+        "110000010100000100",
+        "101000010100001010",
+        "100100100110010001"
+      ],
+      FLUID: [
+        "1111010001010101110",
+        "1000010001010101001",
+        "1110010001010101001",
+        "1000010001010101001",
+        "1000011101110101110"
+      ],
+      AI: [
+        "01100111",
+        "10010010",
+        "11110010",
+        "10010010",
+        "10010111"
+      ],
+      CLI: [
+        "011101000111",
+        "100001000010",
+        "100001000010",
+        "100001000010",
+        "011101110111"
+      ],
+      MEDIA: [
+        "10001011101100100110",
+        "11011010001010101001",
+        "10101011001010101111",
+        "10001010001010101001",
+        "10001011101100101001"
+      ],
+      LABS: [
+        "10000110011000111",
+        "10001001010101000",
+        "10001111011000110",
+        "10001001010100001",
+        "11101001011001110"
+      ],
+      X24: [
+        "10001011101001",
+        "01010000101001",
+        "00100011101111",
+        "01010010000001",
+        "10001011100001"
+      ],
+      ENSPY: [
+        "11101001001101100101",
+        "10001101010001010101",
+        "11001011001001100010",
+        "10001001000101000010",
+        "11101001011001000010"
+      ],
+      LOKAD: [
+        "10000110010100110110",
+        "10001001011001001101",
+        "10001001010101111101",
+        "10001001010101001101",
+        "11100110010101001110"
+      ],
+      DXO: [
+        "1100100100110",
+        "1010011001001",
+        "1010011001001",
+        "1010100101001",
+        "1100100100110"
+      ],
+      AA: [
+        "011000110",
+        "100101001",
+        "111101111",
+        "100101001",
+        "100101001"
+      ]
+    };
+
+    const canvas = document.getElementById("pi-canvas");
+    const ctx = canvas.getContext("2d");
+    const CELL = 22;
+    const MAX_TILES = 72;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let W = 0, H = 0, cols = 0, rows = 0;
+    let tiles = [];
+    let activePattern = "KPIHX";
+    let hoverLocked = false;
+    let idleCycle = ["KPIHX", "PI", "FLUID", "LABS"];
+    let cycleIdx = 0;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.floor(W / CELL);
+      rows = Math.floor(H / CELL);
+      assignTargets(activePattern, true);
+    }
+
+    function patternPoints(key) {
+      const grid = PATTERNS[key] || PATTERNS.PI;
+      const ph = grid.length;
+      const pw = grid[0].length;
+      // Anchor puzzle in the calm upper-right breathing space
+      const originC = Math.max(2, cols - pw - 4);
+      const originR = Math.max(4, Math.min(9, Math.floor(rows * 0.14)));
+      const pts = [];
+      for (let r = 0; r < ph; r++) {
+        for (let c = 0; c < pw; c++) {
+          if (grid[r][c] === "1") {
+            pts.push({ c: originC + c, r: originR + r });
+          }
+        }
+      }
+      return pts;
+    }
+
+    function initTiles() {
+      tiles = [];
+      for (let i = 0; i < MAX_TILES; i++) {
+        tiles.push({
+          x: 0, y: 0, tx: 0, ty: 0,
+          a: 0, ta: 0,
+          delay: (i % 12) * 0.035
+        });
+      }
+    }
+
+    function assignTargets(key, snap = false) {
+      activePattern = key;
+      const label = document.getElementById("pattern-label");
+      if (label) label.textContent = "motif : " + key;
+      const pts = patternPoints(key);
+      for (let i = 0; i < tiles.length; i++) {
+        const t = tiles[i];
+        if (i < pts.length) {
+          t.tx = pts[i].c * CELL + CELL * 0.5;
+          t.ty = pts[i].r * CELL + CELL * 0.5;
+          t.ta = 1;
+          if (snap) { t.x = t.tx; t.y = t.ty; t.a = 1; }
+        } else {
+          // Unused tiles step off cleanly and fade to 0 — keeping 85% of viewport empty
+          t.ta = 0;
+          if (snap) { t.a = 0; }
+        }
+      }
+    }
+
+    function setPattern(key) {
+      if (!PATTERNS[key]) return;
+      assignTargets(key, false);
+    }
+
+    /* Wire hover morphing on cards & axioms */
+    document.querySelectorAll("[data-pattern]").forEach(el => {
+      el.addEventListener("mouseenter", () => {
+        hoverLocked = true;
+        setPattern(el.dataset.pattern);
+      });
+      el.addEventListener("mouseleave", () => {
+        hoverLocked = false;
+      });
+    });
+
+    /* Gentle autonomous puzzle assembly cycle every 6.5s when idle */
+    if (!reducedMotion) {
+      setInterval(() => {
+        if (hoverLocked) return;
+        cycleIdx = (cycleIdx + 1) % idleCycle.length;
+        setPattern(idleCycle[cycleIdx]);
+      }, 6500);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      const style = getComputedStyle(document.documentElement);
+      const rgb = style.getPropertyValue("--pi-rgb").trim() || "237, 237, 239";
+      const baseAlpha = parseFloat(style.getPropertyValue("--pi-alpha")) || 0.22;
+
+      ctx.font = `500 14px "JetBrains Mono", monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (let i = 0; i < tiles.length; i++) {
+        const t = tiles[i];
+        // Crisp orthogonal step-like easing (X then Y bias for mechanical puzzle feel)
+        const dx = t.tx - t.x;
+        const dy = t.ty - t.y;
+        if (Math.abs(dx) > 1.5) {
+          t.x += dx * 0.14;
+        } else {
+          t.x = t.tx;
+          t.y += dy * 0.14;
+        }
+        if (Math.abs(dy) <= 1.5) t.y = t.ty;
+        t.a += (t.ta - t.a) * 0.12;
+
+        if (t.a > 0.01) {
+          ctx.fillStyle = `rgba(${rgb}, ${(t.a * baseAlpha).toFixed(3)})`;
+          ctx.fillText("π", Math.round(t.x), Math.round(t.y));
+        }
+      }
+      if (!reducedMotion) requestAnimationFrame(draw);
+    }
+
+    initTiles();
+    resize();
+    renderTokens();
+    window.addEventListener("resize", resize);
+    draw();
+  </script>
+</body>
+</html>

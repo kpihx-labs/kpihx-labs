@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Hooded KπX silhouette + laptop (derived from kpihx_logo.png) -->
+  <!-- Outer hood + shoulders silhouette -->
+  <path fill-rule="evenodd" d="M 50 9 C 39 9 32 20 31 32 C 30 39 34 44 37 47 L 26 52 C 20 55 16 64 14 75 C 13 80 17 83 22 83 L 22 86 C 22 89 25 91 29 91 L 71 91 C 75 91 78 89 78 86 L 78 83 C 83 83 87 80 86 75 C 84 64 80 55 74 52 L 63 47 C 66 44 70 39 69 32 C 68 20 61 9 50 9 Z M 50 18 C 57 18 62 26 61 34 C 60 40 56 44 54 47 L 46 47 C 44 44 40 40 39 34 C 38 26 43 18 50 18 Z M 26 56 L 74 56 L 71 82 L 29 82 Z"/>
+  <!-- Deep inner hood shadow (filled) -->
+  <path d="M 50 22 C 55.5 22 59 28 58 34.5 C 57 39.5 54 43 52.5 47 L 47.5 47 C 46 43 43 39.5 42 34.5 C 41 28 44.5 22 50 22 Z"/>
+  <!-- KπX emblem carved inside laptop lid -->
+  <path d="M 35 63 L 38 63 L 38 68 L 42.5 63 L 46 63 L 41 69 L 46.5 76 L 42.8 76 L 38 70.2 L 38 76 L 35 76 Z"/>
+  <path d="M 47.5 64.5 L 57.5 64.5 L 57.5 67 L 55 67 L 54.6 74.5 L 56.5 74.5 L 56.5 76.3 L 52.5 76.3 L 52.8 67 L 50.5 67 L 50 76.3 L 47.8 76.3 L 48.2 67 L 47.5 67 Z"/>
+  <path d="M 59 63 L 62.5 63 L 64.8 67.2 L 67.1 63 L 70.5 63 L 66.5 69.5 L 70.8 76 L 67.2 76 L 64.8 71.5 L 62.4 76 L 58.8 76 L 63.1 69.5 Z"/>
+</svg>

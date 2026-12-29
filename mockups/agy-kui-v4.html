@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="fr" data-theme="d1">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KπX-Labs — Design System · AGY V4 (Îles &amp; Presqu'îles π)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       k-ui V4 — LOCKED Dual Themes: D1 Obsidienne + L1 Brume
+                 + 6 Spatial π Engines (Constant-Area + Islands/Peninsulas)
+       ============================================================ */
+
+    /* LOCKED DARK — D1 Obsidienne (pure neutral monochrome, ZERO blue) */
+    :root,
+    [data-theme="d1"] {
+      --bg-root: #040405;
+      --bg-gradient:
+        radial-gradient(ellipse 75% 62% at 14% 12%, rgba(255, 255, 255, 0.038) 0%, rgba(255, 255, 255, 0.012) 46%, transparent 72%),
+        radial-gradient(ellipse 72% 68% at 88% 22%, rgba(220, 220, 224, 0.048) 0%, rgba(180, 180, 186, 0.016) 50%, transparent 76%),
+        radial-gradient(ellipse 60% 50% at 72% 94%, rgba(212, 161, 94, 0.030) 0%, transparent 64%),
+        linear-gradient(128deg, #030304 0%, #060607 42%, #0a0a0c 75%, #0e0e11 100%);
+      --bg-surface: rgba(14, 14, 16, 0.66);
+      --bg-raised: rgba(21, 21, 24, 0.84);
+      --bg-hover: rgba(29, 29, 33, 0.90);
+      --border-subtle: rgba(255, 255, 255, 0.075);
+      --border-strong: rgba(255, 255, 255, 0.19);
+      --text-primary: #ededef;
+      --text-secondary: #8e8e95;
+      --text-muted: #55555c;
+      --accent: #d4a15e;
+      --btn-bg: #ededef;
+      --btn-fg: #040405;
+      --pi-rgb: 224, 224, 228;
+      --pi-alpha: 0.27;
+      --pi-coast-alpha: 0.14;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* LOCKED LIGHT — L1 Brume Bleutée (Banniere_Pro.png) */
+    [data-theme="l1"] {
+      --bg-root: #d7e7f2;
+      --bg-gradient:
+        radial-gradient(ellipse 72% 62% at 10% 12%, rgba(250, 253, 255, 0.94) 0%, rgba(238, 246, 252, 0.50) 48%, transparent 74%),
+        radial-gradient(ellipse 75% 70% at 92% 20%, rgba(132, 186, 218, 0.44) 0%, rgba(158, 202, 228, 0.18) 54%, transparent 78%),
+        radial-gradient(ellipse 65% 55% at 74% 92%, rgba(164, 206, 228, 0.30) 0%, transparent 66%),
+        linear-gradient(125deg, #f4f9fc 0%, #e2eff7 40%, #cde1ee 74%, #bcd6e7 100%);
+      --bg-surface: rgba(248, 252, 255, 0.58);
+      --bg-raised: rgba(255, 255, 255, 0.74);
+      --bg-hover: rgba(255, 255, 255, 0.88);
+      --border-subtle: rgba(20, 48, 68, 0.11);
+      --border-strong: rgba(20, 48, 68, 0.24);
+      --text-primary: #122230;
+      --text-secondary: #3e586c;
+      --text-muted: #6c879b;
+      --accent: #1d6f96;
+      --btn-bg: #122230;
+      --btn-fg: #eef6fb;
+      --pi-rgb: 66, 138, 176;
+      --pi-alpha: 0.44;
+      --pi-coast-alpha: 0.24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-root);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    #pi-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 28px 96px;
+    }
+
+    /* Sticky Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 0;
+      background: color-mix(in srgb, var(--bg-root) 76%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      backdrop-filter: blur(8px);
+    }
+
+    .seg button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg button:hover { color: var(--text-primary); }
+    .seg button.active {
+      background: var(--bg-raised);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--border-subtle);
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 68px;
+      max-width: 600px;
+    }
+
+    .ascii-mark {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      line-height: 1.15;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      white-space: pre;
+      user-select: none;
+      opacity: 0.88;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4.2vw, 44px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .lead {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 48ch;
+      margin-bottom: 30px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { background: var(--bg-hover); }
+
+    .btn.primary {
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      border-color: var(--btn-bg);
+    }
+    .btn.primary:hover { opacity: 0.9; }
+
+    section {
+      padding: 44px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .sec-note {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Motif quick-tester pills */
+    .motif-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.15s ease;
+    }
+    .pill:hover, .pill.active {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: var(--bg-raised);
+    }
+
+    /* Litote Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 20px 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(10px);
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .card:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .arrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .card:hover .arrow {
+      transform: translate(2px, -2px);
+      color: var(--accent);
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    /* Timeline (/kpihx) */
+    .timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      padding: 8px 0 6px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 39px;
+      height: 1px;
+      background: var(--border-strong);
+    }
+
+    @media (max-width: 720px) {
+      .timeline { grid-template-columns: 1fr; gap: 18px; }
+      .timeline::before { display: none; }
+    }
+
+    .step {
+      position: relative;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease;
+    }
+
+    .step:hover, .step.active {
+      background: var(--bg-surface);
+    }
+
+    .step-date {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      transition: color 0.15s ease;
+    }
+
+    .step:hover .step-date, .step.active .step-date {
+      color: var(--text-primary);
+    }
+
+    .step-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bg-root);
+      border: 1.5px solid var(--border-strong);
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .step:hover .step-dot, .step.active .step-dot {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .step-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .step-detail {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      backdrop-filter: blur(8px);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .step-detail strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    footer {
+      padding-top: 32px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+  <canvas id="pi-canvas" aria-hidden="true"></canvas>
+
+  <div class="shell">
+    <header>
+      <a class="brand" href="#top">
+        <span class="status-dot"></span>
+        <span>kpihx-labs.com</span>
+      </a>
+
+      <div class="controls">
+        <div class="seg" role="tablist" aria-label="Vue">
+          <button type="button" class="active" data-view="portal">Portail</button>
+          <button type="button" data-view="kpihx">/kpihx</button>
+        </div>
+
+        <div class="seg" role="group" aria-label="Thème verrouillé">
+          <button type="button" class="active" data-theme-btn="d1">D1 Obsidienne</button>
+          <button type="button" data-theme-btn="l1">L1 Brume</button>
+        </div>
+
+        <div class="seg" role="group" aria-label="Variantes spatiales π (3 ratios + 3 îles/presqu'îles)">
+          <button type="button" data-spatial="m1">M1 50%</button>
+          <button type="button" data-spatial="m2">M2 68%</button>
+          <button type="button" data-spatial="m3">M3 85%</button>
+          <button type="button" data-spatial="i1">I1 Archipel</button>
+          <button type="button" class="active" data-spatial="i2">I2 Marée</button>
+          <button type="button" data-spatial="i3">I3 Mer</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         VIEW 1 : PORTAIL
+         ============================================================ -->
+    <main id="view-portal" class="view active">
+      <div class="hero">
+        <pre class="ascii-mark" aria-label="KπX-Labs">πππ    πππ               πππ    πππ
+πππ  ππππ    KπX-Labs    πππ  ππππ
+πππ πππ    ππππππππππππ   πππππππ
+ππππππ       πππ  πππ      πππππ
+πππππππ      πππ  πππ     ππππππ
+πππ  πππ     πππ  πππ    ππππππππ
+πππ   ππππ   πππ  πππ    πππ  ππππ
+πππ    ππππ πππ    ππππ  πππ   πππ</pre>
+        <h1>Des systèmes souverains à l'intelligence ambiante.</h1>
+        <p class="lead">Infrastructure auto-hébergée, outils open-source et recherche indépendante.</p>
+        <div class="actions">
+          <button type="button" class="btn primary" id="go-kpihx">Ouvrir /kpihx</button>
+          <a class="btn" href="#ecosystem">Écosystème</a>
+        </div>
+      </div>
+
+      <section id="ecosystem">
+        <div class="sec-head">
+          <h2>Écosystème</h2>
+          <span class="sec-note" id="spatial-hud">I2 Marée · motif : KπX · 0 π</span>
+        </div>
+
+        <div class="motif-bar" aria-label="Tester un motif">
+          <button type="button" class="pill active" data-test-spec="text:KπX">KπX</button>
+          <button type="button" class="pill" data-test-spec="shape:PI">π</button>
+          <button type="button" class="pill" data-test-spec="shape:AFRICA">Afrique</button>
+          <button type="button" class="pill" data-test-spec="shape:EUROPE">Europe</button>
+          <button type="button" class="pill" data-test-spec="text:FLUID">FLUID</button>
+          <button type="button" class="pill" data-test-spec="text:LABS">LABS</button>
+        </div>
+
+        <div class="grid">
+          <a class="card" href="#fluid" data-pi-text="FLUID">
+            <div class="card-top"><h3>Fluid</h3><span class="arrow">↗</span></div>
+            <p>Méta-orchestration P2P des services auto-hébergés.</p>
+          </a>
+
+          <a class="card" href="#ai" data-pi-text="AI">
+            <div class="card-top"><h3>AI Gateway</h3><span class="arrow">↗</span></div>
+            <p>Passerelle unifiée vers l'inférence locale Intel Arc.</p>
+          </a>
+
+          <a class="card" href="#cli" data-pi-text="CLI">
+            <div class="card-top"><h3>Outils &amp; Proxies</h3><span class="arrow">↗</span></div>
+            <p>CLIs souverains publiés sur PyPI, crates.io et npm.</p>
+          </a>
+
+          <a class="card" href="#pi" data-pi-shape="PI">
+            <div class="card-top"><h3>Recherche π</h3><span class="arrow">↗</span></div>
+            <p>Mémoire graphe et apprentissage continu local.</p>
+          </a>
+
+          <a class="card" href="#medias" data-pi-text="MEDIAS">
+            <div class="card-top"><h3>Médias</h3><span class="arrow">↗</span></div>
+            <p>ScienCurious, TechSkills et HypeHorizon.</p>
+          </a>
+
+          <a class="card" href="#homelab" data-pi-text="LABS">
+            <div class="card-top"><h3>Homelab</h3><span class="arrow">↗</span></div>
+            <p>Architecture réseau, Proxmox et gouvernance zéro-trust.</p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         VIEW 2 : PORTFOLIO (/kpihx)
+         ============================================================ -->
+    <main id="view-kpihx" class="view">
+      <div class="hero">
+        <pre class="ascii-mark" aria-label="KπX">πππ    πππ               πππ    πππ
+πππ  ππππ      KπX       πππ  ππππ
+πππ πππ    ππππππππππππ   πππππππ
+ππππππ       πππ  πππ      πππππ
+πππ  πππ     πππ  πππ    ππππππππ
+πππ    ππππ πππ    ππππ  πππ   πππ</pre>
+        <h1>Ivann Harold Kamdem</h1>
+        <p class="lead">System &amp; Ideas Architect — École Polytechnique (X24).</p>
+        <div class="actions">
+          <a class="btn primary" href="#parcours">Parcours</a>
+          <button type="button" class="btn" id="back-portal">← Portail</button>
+        </div>
+      </div>
+
+      <section id="parcours">
+        <div class="sec-head">
+          <h2>Parcours</h2>
+          <span class="sec-note" id="kpihx-hud">motif : AFRIQUE</span>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <div class="step active" data-pi-shape="AFRICA" data-detail="École Nationale Supérieure Polytechnique de Yaoundé — Classes préparatoires &amp; fondements ingénieur.">
+            <div class="step-date">2021–2024</div>
+            <div class="step-dot"></div>
+            <div class="step-name">ENSPY</div>
+          </div>
+
+          <div class="step" data-pi-shape="EUROPE" data-detail="École Polytechnique (Palaiseau) — Cycle ingénieur polytechnicien, promotion X24.">
+            <div class="step-date">2024–2028</div>
+            <div class="step-dot"></div>
+            <div class="step-name">X</div>
+          </div>
+
+          <div class="step" data-pi-text="2024" data-detail="Apprentis d'Auteuil — Formation humaine et engagement éducatif.">
+            <div class="step-date">2024</div>
+            <div class="step-dot"></div>
+            <div class="step-name">Apprentis d'Auteuil</div>
+          </div>
+
+          <div class="step" data-pi-text="LOKAD" data-detail="Lokad — Stage recherche &amp; ingénierie, optimisation quantitative.">
+            <div class="step-date">2025</div>
+            <div class="step-dot"></div>
+            <div class="step-name">Lokad</div>
+          </div>
+
+          <div class="step" data-pi-text="DXO" data-detail="DxO Labs — Stage recherche &amp; vision par ordinateur.">
+            <div class="step-date">2026</div>
+            <div class="step-dot"></div>
+            <div class="step-name">DxO</div>
+          </div>
+        </div>
+
+        <div class="step-detail" id="step-detail">
+          <span><strong>ENSPY</strong> — École Nationale Supérieure Polytechnique de Yaoundé · fondements ingénieur.</span>
+          <span class="sec-note">ENSPY → Afrique · X → Europe</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>KπX-Labs · k-ui v4 (D1 Obsidienne + L1 Brume + 6 moteurs π)</span>
+      <div style="display:flex;gap:16px;">
+        <a href="#top">GitHub</a>
+        <a href="#top">GitLab</a>
+        <a href="#top">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. View, Locked Theme & 6 Spatial Mode Controls
+       ============================================================ */
+    const html = document.documentElement;
+    const viewButtons = document.querySelectorAll("[data-view]");
+    const themeButtons = document.querySelectorAll("[data-theme-btn]");
+    const spatialButtons = document.querySelectorAll("[data-spatial]");
+    const testPills = document.querySelectorAll("[data-test-spec]");
+
+    let currentView = "portal";
+
+    function setView(name) {
+      currentView = name;
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+      viewButtons.forEach(b => b.classList.toggle("active", b.dataset.view === name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (name === "kpihx") {
+        setSpec({ type: "shape", value: "AFRICA", label: "AFRIQUE" });
+      } else {
+        setSpec({ type: "text", value: "KπX", label: "KπX" });
+      }
+    }
+
+    viewButtons.forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+    document.getElementById("go-kpihx").addEventListener("click", () => setView("kpihx"));
+    document.getElementById("back-portal").addEventListener("click", () => setView("portal"));
+
+    themeButtons.forEach(b => b.addEventListener("click", () => {
+      html.setAttribute("data-theme", b.dataset.themeBtn);
+      themeButtons.forEach(x => x.classList.toggle("active", x === b));
+    }));
+
+    /* ============================================================
+       2. Scale-Invariant π Engine (Fixed Glyph Size, Constant Area Ratio!)
+          + 3 Coverage Modes (M1 50%, M2 68%, M3 85%)
+          + 3 Islands & Peninsulas / Sea Modes (I1 Archipel, I2 Marée, I3 Mer)
+            with Edge-Mouse Peninsula Recession!
+       ============================================================ */
+    const SPATIAL_MODES = {
+      m1: { label: "M1 50%",      coverageW: 0.50, coverageH: 0.48, islands: false, seaCells: 0, mouseRecede: false, coastDepth: 0 },
+      m2: { label: "M2 68%",      coverageW: 0.68, coverageH: 0.62, islands: false, seaCells: 0, mouseRecede: false, coastDepth: 0 },
+      m3: { label: "M3 85%",      coverageW: 0.85, coverageH: 0.76, islands: false, seaCells: 0, mouseRecede: false, coastDepth: 0 },
+      i1: { label: "I1 Archipel", coverageW: 0.60, coverageH: 0.56, islands: true,  seaCells: 5, mouseRecede: false, coastDepth: 0.22 },
+      i2: { label: "I2 Marée",    coverageW: 0.62, coverageH: 0.58, islands: true,  seaCells: 5, mouseRecede: true,  coastDepth: 0.25 },
+      i3: { label: "I3 Mer",      coverageW: 0.68, coverageH: 0.64, islands: true,  seaCells: 4, mouseRecede: true,  coastDepth: 0.30 }
+    };
+
+    const canvas = document.getElementById("pi-canvas");
+    const ctx = canvas.getContext("2d");
+    const off = document.createElement("canvas");
+    const octx = off.getContext("2d", { willReadFrequently: true });
+
+    // LOCKED π Dense physical cell & font — NEVER scales up when resizing viewport!
+    const CELL = 15;
+    const FONT_PX = 13.5;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let W = 0, H = 0, COLS = 0, ROWS = 0;
+    let spatialKey = "i2";
+    let currentSpec = { type: "text", value: "KπX", label: "KπX" };
+    let hoverLocked = false;
+
+    // Grid arrays (cell-indexed for crisp orthogonal field — scales cleanly to any monitor!)
+    let targetIsland = new Float32Array(0); // 1 = central island motif
+    let targetCoast  = new Float32Array(0); // 1 = coastal peninsula
+    let curVal       = new Float32Array(0); // animated current opacity weight
+    let isCoastCell  = new Uint8Array(0);   // visual differentiation for subtle depth
+    let tileWeight   = new Float32Array(0); // deterministic micro-porosity per cell
+
+    // Smooth mouse normalized position (only used to gently recede edge peninsulas in I2/I3)
+    let mouse = { nx: 0.5, ny: 0.5, active: false };
+    window.addEventListener("mousemove", e => {
+      mouse.nx = e.clientX / Math.max(1, W);
+      mouse.ny = e.clientY / Math.max(1, H);
+      mouse.active = true;
+    }, { passive: true });
+    window.addEventListener("mouseleave", () => { mouse.active = false; });
+
+    function hash2d(x, y) {
+      const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+      return n - Math.floor(n);
+    }
+
+    /* Smooth organic coastal wave function for believable peninsulas ("presqu'îles") */
+    function coastNoise(u, v) {
+      return (
+        Math.sin(u * 5.2 + v * 2.1) * 0.42 +
+        Math.cos(u * 9.7 - v * 4.3) * 0.28 +
+        Math.sin(u * 17.3 + v * 11.1) * 0.16 +
+        0.5
+      );
+    }
+
+    /* Draw distinct, clean, full-scale silhouettes or text into the offscreen buffer */
+    function renderMask(spec, mode) {
+      off.width = COLS;
+      off.height = ROWS;
+      octx.clearRect(0, 0, COLS, ROWS);
+      octx.fillStyle = "#fff";
+      octx.strokeStyle = "#fff";
+
+      const boxW = Math.floor(COLS * mode.coverageW);
+      const boxH = Math.floor(ROWS * mode.coverageH);
+      const bx = Math.floor((COLS - boxW) * 0.52);
+      const by = Math.floor((ROWS - boxH) * 0.48);
+
+      if (spec.type === "text") {
+        // Auto-fit font size so the text spans the EXACT target coverage width & height!
+        let fs = Math.max(8, Math.floor(boxH * 0.92));
+        octx.font = `700 ${fs}px "Inter", "JetBrains Mono", sans-serif`;
+        const measured = octx.measureText(spec.value).width || 1;
+        if (measured > boxW * 0.96) {
+          fs = Math.max(7, Math.floor(fs * ((boxW * 0.96) / measured)));
+          octx.font = `700 ${fs}px "Inter", "JetBrains Mono", sans-serif`;
+        }
+        octx.textAlign = "center";
+        octx.textBaseline = "middle";
+        octx.fillText(spec.value, bx + boxW / 2, by + boxH / 2 + 0.5);
+      } else if (spec.value === "PI") {
+        const fs = Math.floor(Math.min(boxW, boxH) * 1.05);
+        octx.font = `600 ${fs}px "Georgia", "Times New Roman", serif`;
+        octx.textAlign = "center";
+        octx.textBaseline = "middle";
+        octx.fillText("π", bx + boxW / 2, by + boxH / 2 + fs * 0.04);
+      } else if (spec.value === "AFRICA") {
+        // Recognizable full-scale Africa silhouette (fills target box cleanly!)
+        const s = Math.min(boxW * 0.95, boxH * 1.02);
+        const cx = bx + boxW / 2;
+        const cy = by + boxH / 2;
+        const x0 = cx - s * 0.46;
+        const y0 = cy - s * 0.48;
+        const pts = [
+          [0.24, 0.04], [0.46, 0.02], [0.64, 0.07], [0.76, 0.14],
+          [0.84, 0.25], [0.96, 0.36], [0.92, 0.46], [0.80, 0.56],
+          [0.74, 0.69], [0.66, 0.84], [0.55, 0.96], [0.46, 0.94],
+          [0.41, 0.78], [0.39, 0.62], [0.33, 0.52], [0.16, 0.48],
+          [0.06, 0.36], [0.04, 0.24], [0.12, 0.12]
+        ];
+        octx.beginPath();
+        pts.forEach(([px, py], idx) => {
+          const x = x0 + px * s * 0.92;
+          const y = y0 + py * s * 0.96;
+          if (idx === 0) octx.moveTo(x, y); else octx.lineTo(x, y);
+        });
+        octx.closePath();
+        octx.fill();
+        // Madagascar island accent
+        octx.beginPath();
+        octx.ellipse(x0 + 0.85 * s * 0.92, y0 + 0.76 * s * 0.96, s * 0.045, s * 0.095, 0.28, 0, Math.PI * 2);
+        octx.fill();
+      } else if (spec.value === "EUROPE") {
+        // Recognizable stylized Western/Central Europe + France silhouette (distinct from Africa!)
+        const s = Math.min(boxW * 1.05, boxH * 0.98);
+        const cx = bx + boxW / 2;
+        const cy = by + boxH / 2;
+        const x0 = cx - s * 0.52;
+        const y0 = cy - s * 0.46;
+        const pts = [
+          [0.08, 0.72], [0.05, 0.58], [0.16, 0.50], [0.22, 0.38],
+          [0.34, 0.28], [0.40, 0.12], [0.54, 0.04], [0.64, 0.14],
+          [0.58, 0.26], [0.74, 0.20], [0.92, 0.26], [0.96, 0.44],
+          [0.86, 0.62], [0.76, 0.72], [0.68, 0.84], [0.60, 0.76],
+          [0.54, 0.86], [0.46, 0.72], [0.36, 0.70], [0.26, 0.82],
+          [0.14, 0.84]
+        ];
+        octx.beginPath();
+        pts.forEach(([px, py], idx) => {
+          const x = x0 + px * s * 1.04;
+          const y = y0 + py * s * 0.92;
+          if (idx === 0) octx.moveTo(x, y); else octx.lineTo(x, y);
+        });
+        octx.closePath();
+        octx.fill();
+        // UK / Ireland offshore island
+        octx.beginPath();
+        octx.ellipse(x0 + 0.23 * s * 1.04, y0 + 0.33 * s * 0.92, s * 0.055, s * 0.095, -0.18, 0, Math.PI * 2);
+        octx.fill();
+      }
+
+      return octx.getImageData(0, 0, COLS, ROWS).data;
+    }
+
+    function rebuildField(snap = false) {
+      const mode = SPATIAL_MODES[spatialKey];
+      const total = COLS * ROWS;
+      if (targetIsland.length !== total) {
+        targetIsland = new Float32Array(total);
+        targetCoast  = new Float32Array(total);
+        curVal       = new Float32Array(total);
+        isCoastCell  = new Uint8Array(total);
+        tileWeight   = new Float32Array(total);
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const idx = r * COLS + c;
+            tileWeight[idx] = 0.68 + hash2d(c, r) * 0.38;
+          }
+        }
+      }
+
+      const data = renderMask(currentSpec, mode);
+      let islandCount = 0;
+
+      // 1. Fill central island mask (porous-dense)
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const idx = r * COLS + c;
+          const a = data[idx * 4 + 3];
+          const hit = a > 90 && hash2d(c + 13, r + 7) <= 0.93;
+          targetIsland[idx] = hit ? 1 : 0;
+          if (hit) islandCount++;
+        }
+      }
+
+      // 2. Compute Sea Buffer around the central island (distance transform approximation)
+      //    so coastal peninsulas NEVER collide with the island — a clean sea channel always separates them!
+      targetCoast.fill(0);
+      if (mode.islands) {
+        const seaR = mode.seaCells;
+        const nearIsland = new Uint8Array(total);
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (targetIsland[r * COLS + c] > 0.5) {
+              const r0 = Math.max(0, r - seaR), r1 = Math.min(ROWS - 1, r + seaR);
+              const c0 = Math.max(0, c - seaR), c1 = Math.min(COLS - 1, c + seaR);
+              for (let rr = r0; rr <= r1; rr++) {
+                const dr = rr - r;
+                for (let cc = c0; cc <= c1; cc++) {
+                  const dc = cc - c;
+                  if (dr * dr + dc * dc <= seaR * seaR) {
+                    nearIsland[rr * COLS + cc] = 1;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        // 3. Carve organic coastal peninsulas ("presqu'îles") from all 4 borders
+        for (let r = 0; r < ROWS; r++) {
+          const ny = r / Math.max(1, ROWS - 1);
+          for (let c = 0; c < COLS; c++) {
+            const idx = r * COLS + c;
+            if (targetIsland[idx] > 0.5 || nearIsland[idx]) continue;
+            const nx = c / Math.max(1, COLS - 1);
+
+            // Distance to closest viewport edge (0 at border, 0.5 at center)
+            const edgeDist = Math.min(nx, 1 - nx, ny, 1 - ny);
+            const organicReach = mode.coastDepth * (0.45 + 0.95 * coastNoise(nx * 1.4, ny * 1.4));
+
+            if (edgeDist < organicReach && hash2d(c + 31, r + 5) <= 0.88) {
+              // Soft fade near the shoreline tip of each peninsula
+              const shoreFade = Math.min(1, (organicReach - edgeDist) / 0.06);
+              targetCoast[idx] = shoreFade;
+            }
+          }
+        }
+      }
+
+      if (snap) {
+        for (let i = 0; i < total; i++) {
+          const v = targetIsland[i] > 0 ? 1 : targetCoast[i];
+          curVal[i] = v;
+          isCoastCell[i] = targetIsland[i] > 0 ? 0 : 1;
+        }
+      }
+
+      const hud1 = document.getElementById("spatial-hud");
+      const hud2 = document.getElementById("kpihx-hud");
+      if (hud1) hud1.textContent = `${mode.label} · motif : ${currentSpec.label} · ${islandCount} π`;
+      if (hud2) hud2.textContent = `${mode.label} · motif : ${currentSpec.label}`;
+    }
+
+    function setSpec(spec) {
+      currentSpec = spec;
+      rebuildField(false);
+    }
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      COLS = Math.ceil(W / CELL);
+      ROWS = Math.ceil(H / CELL);
+      rebuildField(true);
+    }
+
+    /* Wire 6 spatial mode buttons */
+    spatialButtons.forEach(b => b.addEventListener("click", () => {
+      spatialKey = b.dataset.spatial;
+      spatialButtons.forEach(x => x.classList.toggle("active", x === b));
+      rebuildField(false);
+    }));
+
+    /* Wire quick motif pills */
+    testPills.forEach(p => p.addEventListener("click", () => {
+      testPills.forEach(x => x.classList.remove("active"));
+      p.classList.add("active");
+      const [type, val] = p.dataset.testSpec.split(":");
+      const label = val === "AFRICA" ? "AFRIQUE" : val === "PI" ? "π" : val;
+      hoverLocked = true;
+      setSpec({ type, value: val, label });
+      setTimeout(() => { hoverLocked = false; }, 4500);
+    }));
+
+    /* Wire cards & timeline steps */
+    document.querySelectorAll("[data-pi-text], [data-pi-shape]").forEach(el => {
+      el.addEventListener("mouseenter", () => {
+        hoverLocked = true;
+        if (el.dataset.piShape) {
+          const v = el.dataset.piShape;
+          const lbl = v === "AFRICA" ? "AFRIQUE" : v === "EUROPE" ? "EUROPE" : "π";
+          setSpec({ type: "shape", value: v, label: lbl });
+        } else {
+          setSpec({ type: "text", value: el.dataset.piText, label: el.dataset.piText });
+        }
+      });
+      el.addEventListener("mouseleave", () => { hoverLocked = false; });
+    });
+
+    document.querySelectorAll(".step").forEach(step => {
+      const activate = () => {
+        document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+        step.classList.add("active");
+        const name = step.querySelector(".step-name").textContent;
+        document.getElementById("step-detail").innerHTML =
+          `<span><strong>${name}</strong> — ${step.dataset.detail}</span><span class="sec-note">ENSPY → Afrique · X → Europe</span>`;
+      };
+      step.addEventListener("mouseenter", activate);
+      step.addEventListener("click", activate);
+    });
+
+    /* Autonomous gentle cycle */
+    const portalSeq = [
+      { type: "text", value: "KπX", label: "KπX" },
+      { type: "shape", value: "PI", label: "π" },
+      { type: "shape", value: "AFRICA", label: "AFRIQUE" },
+      { type: "shape", value: "EUROPE", label: "EUROPE" },
+      { type: "text", value: "FLUID", label: "FLUID" }
+    ];
+    let seqIdx = 0;
+    if (!reducedMotion) {
+      setInterval(() => {
+        if (hoverLocked) return;
+        seqIdx = (seqIdx + 1) % portalSeq.length;
+        setSpec(portalSeq[seqIdx]);
+      }, 7500);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      const style = getComputedStyle(html);
+      const rgb = style.getPropertyValue("--pi-rgb").trim() || "224, 224, 228";
+      const islandAlpha = parseFloat(style.getPropertyValue("--pi-alpha")) || 0.27;
+      const coastAlpha  = parseFloat(style.getPropertyValue("--pi-coast-alpha")) || 0.14;
+      const mode = SPATIAL_MODES[spatialKey];
+
+      ctx.font = `500 ${FONT_PX}px "JetBrains Mono", monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      // Edge-recession strengths (when cursor approaches an edge in I2/I3, that peninsula empties smoothly!)
+      let recLeft = 0, recRight = 0, recTop = 0, recBottom = 0;
+      if (mode.mouseRecede && mouse.active) {
+        const edgeBand = 0.34;
+        recLeft   = Math.max(0, 1 - mouse.nx / edgeBand);
+        recRight  = Math.max(0, 1 - (1 - mouse.nx) / edgeBand);
+        recTop    = Math.max(0, 1 - mouse.ny / edgeBand);
+        recBottom = Math.max(0, 1 - (1 - mouse.ny) / edgeBand);
+      }
+
+      const ox = CELL * 0.5;
+      const oy = CELL * 0.5;
+
+      for (let r = 0; r < ROWS; r++) {
+        const ny = r / Math.max(1, ROWS - 1);
+        const y = r * CELL + oy;
+        for (let c = 0; c < COLS; c++) {
+          const idx = r * COLS + c;
+          let target = targetIsland[idx];
+          let coastFlag = 0;
+
+          if (target <= 0 && targetCoast[idx] > 0) {
+            coastFlag = 1;
+            target = targetCoast[idx];
+
+            // Dynamic peninsula recession when cursor approaches that side/edge
+            if (mode.mouseRecede && mouse.active) {
+              const nx = c / Math.max(1, COLS - 1);
+              let drain = 0;
+              if (recLeft > 0 && nx < 0.36)   drain = Math.max(drain, recLeft * (1 - nx / 0.36) * 1.45);
+              if (recRight > 0 && nx > 0.64)  drain = Math.max(drain, recRight * (1 - (1 - nx) / 0.36) * 1.45);
+              if (recTop > 0 && ny < 0.36)    drain = Math.max(drain, recTop * (1 - ny / 0.36) * 1.45);
+              if (recBottom > 0 && ny > 0.64) drain = Math.max(drain, recBottom * (1 - (1 - ny) / 0.36) * 1.45);
+
+              // Also local gentle sea-clearing halo near cursor over coastal peninsulas
+              const dx = nx - mouse.nx;
+              const dy = (ny - mouse.ny) * (H / Math.max(1, W));
+              const d = Math.hypot(dx, dy);
+              if (d < 0.20) drain = Math.max(drain, (1 - d / 0.20) * 1.35);
+
+              target = Math.max(0, target - drain);
+            }
+          }
+
+          curVal[idx] += (target - curVal[idx]) * 0.13;
+          if (target > 0.02) isCoastCell[idx] = coastFlag;
+
+          const v = curVal[idx];
+          if (v > 0.025) {
+            const base = isCoastCell[idx] ? coastAlpha : islandAlpha;
+            const alpha = Math.min(0.68, v * base * tileWeight[idx]);
+            ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+            ctx.fillText("π", Math.round(c * CELL + ox), Math.round(y));
+          }
+        }
+      }
+
+      if (!reducedMotion) requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    draw();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="fr" data-theme="d1">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KπX-Labs — Design System · AGY V2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       k-ui V2 — Atmospheric Monochrome Design Tokens
+       3 Dark tonalities (transposed atmospheric depth) + L1 Brume bleutée
+       ============================================================ */
+
+    /* D1 — Nuit Abyssale (plus sombre que V1, jamais noir plat : brume bleu-nuit subtile) */
+    :root,
+    [data-theme="d1"] {
+      --bg-root: #05070b;
+      --bg-gradient:
+        radial-gradient(ellipse 74% 62% at 14% 12%, rgba(34, 58, 84, 0.24) 0%, rgba(16, 28, 44, 0.10) 46%, transparent 72%),
+        radial-gradient(ellipse 72% 68% at 88% 22%, rgba(56, 108, 146, 0.20) 0%, rgba(28, 56, 82, 0.08) 50%, transparent 76%),
+        radial-gradient(ellipse 64% 52% at 72% 94%, rgba(74, 118, 148, 0.14) 0%, transparent 64%),
+        linear-gradient(128deg, #05070b 0%, #070b12 42%, #0a1019 74%, #0d1622 100%);
+      --bg-surface: rgba(11, 16, 24, 0.62);
+      --bg-raised: rgba(17, 24, 35, 0.78);
+      --bg-hover: rgba(24, 34, 48, 0.86);
+      --border-subtle: rgba(168, 206, 232, 0.09);
+      --border-strong: rgba(168, 206, 232, 0.22);
+      --text-primary: #edf2f7;
+      --text-secondary: #8ea0b2;
+      --text-muted: #526272;
+      --accent: #6cb4d8;
+      --btn-bg: #edf2f7;
+      --btn-fg: #05070b;
+      --pi-rgb: 118, 178, 214;
+      --pi-alpha: 0.28;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* D2 — Carbone Brumeux (équilibre intermédiaire : ardoise profonde + halo froid/chaud discret) */
+    [data-theme="d2"] {
+      --bg-root: #0b0e14;
+      --bg-gradient:
+        radial-gradient(ellipse 72% 60% at 12% 14%, rgba(52, 74, 98, 0.24) 0%, rgba(26, 38, 52, 0.10) 48%, transparent 74%),
+        radial-gradient(ellipse 75% 70% at 90% 20%, rgba(84, 134, 168, 0.22) 0%, rgba(44, 76, 102, 0.09) 52%, transparent 78%),
+        radial-gradient(ellipse 60% 50% at 68% 92%, rgba(196, 146, 92, 0.08) 0%, transparent 64%),
+        linear-gradient(128deg, #0a0d12 0%, #0f141c 42%, #131b26 75%, #172230 100%);
+      --bg-surface: rgba(18, 24, 34, 0.62);
+      --bg-raised: rgba(25, 33, 46, 0.80);
+      --bg-hover: rgba(34, 44, 60, 0.88);
+      --border-subtle: rgba(186, 214, 236, 0.10);
+      --border-strong: rgba(186, 214, 236, 0.23);
+      --text-primary: #eef2f6;
+      --text-secondary: #98a6b5;
+      --text-muted: #5d6c7c;
+      --accent: #7abce0;
+      --btn-bg: #eef2f6;
+      --btn-fg: #0b0e14;
+      --pi-rgb: 132, 188, 222;
+      --pi-alpha: 0.29;
+    }
+
+    /* D3 — Anthracite Velours (gris sombre relevé neutre-ardoise, esprit Claude adouci + dégradé) */
+    [data-theme="d3"] {
+      --bg-root: #16181e;
+      --bg-gradient:
+        radial-gradient(ellipse 75% 62% at 12% 14%, rgba(86, 98, 114, 0.22) 0%, transparent 70%),
+        radial-gradient(ellipse 70% 66% at 88% 22%, rgba(108, 142, 168, 0.20) 0%, transparent 74%),
+        radial-gradient(ellipse 60% 50% at 72% 94%, rgba(212, 161, 94, 0.08) 0%, transparent 64%),
+        linear-gradient(128deg, #14161b 0%, #191c23 44%, #1e232c 76%, #232a35 100%);
+      --bg-surface: rgba(30, 34, 43, 0.64);
+      --bg-raised: rgba(39, 44, 55, 0.82);
+      --bg-hover: rgba(49, 55, 68, 0.90);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.21);
+      --text-primary: #ecece8;
+      --text-secondary: #a4a9b2;
+      --text-muted: #6c727d;
+      --accent: #d9a15b;
+      --btn-bg: #ecece8;
+      --btn-fg: #16181e;
+      --pi-rgb: 162, 194, 218;
+      --pi-alpha: 0.27;
+    }
+
+    /* L1 — Brume Bleutée (référence validée V1, inspirée de Banniere_Pro.png) */
+    [data-theme="l1"] {
+      --bg-root: #d7e7f2;
+      --bg-gradient:
+        radial-gradient(ellipse 72% 62% at 10% 12%, rgba(250, 253, 255, 0.94) 0%, rgba(238, 246, 252, 0.50) 48%, transparent 74%),
+        radial-gradient(ellipse 75% 70% at 92% 20%, rgba(132, 186, 218, 0.44) 0%, rgba(158, 202, 228, 0.18) 54%, transparent 78%),
+        radial-gradient(ellipse 65% 55% at 74% 92%, rgba(164, 206, 228, 0.30) 0%, transparent 66%),
+        linear-gradient(125deg, #f4f9fc 0%, #e2eff7 40%, #cde1ee 74%, #bcd6e7 100%);
+      --bg-surface: rgba(248, 252, 255, 0.58);
+      --bg-raised: rgba(255, 255, 255, 0.74);
+      --bg-hover: rgba(255, 255, 255, 0.88);
+      --border-subtle: rgba(20, 48, 68, 0.11);
+      --border-strong: rgba(20, 48, 68, 0.24);
+      --text-primary: #122230;
+      --text-secondary: #3e586c;
+      --text-muted: #6c879b;
+      --accent: #1d6f96;
+      --btn-bg: #122230;
+      --btn-fg: #eef6fb;
+      --pi-rgb: 66, 138, 176;
+      --pi-alpha: 0.44;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-root);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    /* Centered Porous-Dense Orthogonal π Puzzle Canvas */
+    #pi-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 28px 96px;
+    }
+
+    /* Sticky Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 0;
+      background: color-mix(in srgb, var(--bg-root) 78%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-decoration: none;
+      padding-left: 2px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      backdrop-filter: blur(8px);
+    }
+
+    .seg button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg button:hover { color: var(--text-primary); }
+    .seg button.active {
+      background: var(--bg-raised);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--border-subtle);
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Hero — Litote */
+    .hero {
+      padding: 88px 0 72px;
+      max-width: 600px;
+    }
+
+    .ascii-mark {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      line-height: 1.15;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+      white-space: pre;
+      user-select: none;
+      opacity: 0.88;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4.2vw, 44px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .lead {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 48ch;
+      margin-bottom: 30px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { background: var(--bg-hover); }
+
+    .btn.primary {
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      border-color: var(--btn-bg);
+    }
+    .btn.primary:hover { opacity: 0.9; }
+
+    /* Sections */
+    section {
+      padding: 44px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .sec-note {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Litote Grid — max 1 title + 1 short line */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 20px 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(10px);
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .card:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .arrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .card:hover .arrow {
+      transform: translate(2px, -2px);
+      color: var(--accent);
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    /* Registry Strip */
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .stat {
+      padding: 16px 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(8px);
+      cursor: default;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .stat:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .stat-lbl {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Timeline (/kpihx) — Dates ABOVE axis, short name BELOW, detail on hover */
+    .timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      padding: 8px 0 6px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 39px;
+      height: 1px;
+      background: var(--border-strong);
+    }
+
+    @media (max-width: 720px) {
+      .timeline { grid-template-columns: 1fr; gap: 18px; }
+      .timeline::before { display: none; }
+    }
+
+    .step {
+      position: relative;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease;
+    }
+
+    .step:hover, .step.active {
+      background: var(--bg-surface);
+    }
+
+    .step-date {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      transition: color 0.15s ease;
+    }
+
+    .step:hover .step-date, .step.active .step-date {
+      color: var(--text-primary);
+    }
+
+    .step-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bg-root);
+      border: 1.5px solid var(--border-strong);
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .step:hover .step-dot, .step.active .step-dot {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .step-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .step-detail {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      backdrop-filter: blur(8px);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .step-detail strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Axioms */
+    .axioms {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .axioms { grid-template-columns: 1fr; }
+    }
+
+    .axiom {
+      padding: 18px 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(8px);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .axiom:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    .axiom-title {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .axiom-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Tokens preview */
+    .tokens {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .chip {
+      width: 22px;
+      height: 22px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .swatch-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .swatch-name { color: var(--text-primary); }
+    .swatch-val { color: var(--text-muted); font-size: 10px; }
+
+    footer {
+      padding-top: 32px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+  <canvas id="pi-canvas" aria-hidden="true"></canvas>
+
+  <div class="shell">
+    <header>
+      <a class="brand" href="#top" id="brand-link">
+        <span class="status-dot"></span>
+        <span>kpihx-labs.com</span>
+      </a>
+
+      <div class="controls">
+        <div class="seg" role="tablist" aria-label="Vue">
+          <button type="button" class="active" data-view="portal">Portail</button>
+          <button type="button" data-view="kpihx">/kpihx</button>
+        </div>
+
+        <div class="seg" role="group" aria-label="Tonalité">
+          <button type="button" class="active" data-theme-btn="d1">D1 Nuit</button>
+          <button type="button" data-theme-btn="d2">D2 Carbone</button>
+          <button type="button" data-theme-btn="d3">D3 Anthracite</button>
+          <button type="button" data-theme-btn="l1">L1 Brume</button>
+        </div>
+
+        <div class="seg" role="group" aria-label="Densité π">
+          <button type="button" data-pi-mode="subtle">π Fin</button>
+          <button type="button" class="active" data-pi-mode="balanced">π Poreux</button>
+          <button type="button" data-pi-mode="bold">π Dense</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         VIEW 1 : PORTAIL (kpihx-labs.com)
+         ============================================================ -->
+    <main id="view-portal" class="view active">
+      <div class="hero">
+        <pre class="ascii-mark" aria-label="KπX-Labs">πππ    πππ               πππ    πππ
+πππ  ππππ    KπX-Labs    πππ  ππππ
+πππ πππ    ππππππππππππ   πππππππ
+ππππππ       πππ  πππ      πππππ
+πππππππ      πππ  πππ     ππππππ
+πππ  πππ     πππ  πππ    ππππππππ
+πππ   ππππ   πππ  πππ    πππ  ππππ
+πππ    ππππ πππ    ππππ  πππ   πππ</pre>
+        <h1>Des systèmes souverains à l'intelligence ambiante.</h1>
+        <p class="lead">Infrastructure auto-hébergée, outils open-source et recherche indépendante.</p>
+        <div class="actions">
+          <button type="button" class="btn primary" id="go-kpihx">Ouvrir /kpihx</button>
+          <a class="btn" href="#ecosystem">Écosystème</a>
+        </div>
+      </div>
+
+      <section id="ecosystem">
+        <div class="sec-head">
+          <h2>Écosystème</h2>
+          <span class="sec-note" id="pattern-label">motif : KπX</span>
+        </div>
+
+        <div class="grid">
+          <a class="card" href="#fluid" data-pi-text="FLUID">
+            <div class="card-top">
+              <h3>Fluid</h3>
+              <span class="arrow">↗</span>
+            </div>
+            <p>Méta-orchestration P2P des services auto-hébergés.</p>
+          </a>
+
+          <a class="card" href="#ai" data-pi-text="AI">
+            <div class="card-top">
+              <h3>AI Gateway</h3>
+              <span class="arrow">↗</span>
+            </div>
+            <p>Passerelle unifiée vers l'inférence locale Intel Arc.</p>
+          </a>
+
+          <a class="card" href="#cli" data-pi-text="CLI">
+            <div class="card-top">
+              <h3>Outils &amp; Proxies</h3>
+              <span class="arrow">↗</span>
+            </div>
+            <p>CLIs souverains publiés sur PyPI, crates.io et npm.</p>
+          </a>
+
+          <a class="card" href="#pi" data-pi-shape="PI">
+            <div class="card-top">
+              <h3>Recherche π</h3>
+              <span class="arrow">↗</span>
+            </div>
+            <p>Mémoire graphe et apprentissage continu local.</p>
+          </a>
+
+          <a class="card" href="#medias" data-pi-text="MEDIAS">
+            <div class="card-top">
+              <h3>Médias</h3>
+              <span class="arrow">↗</span>
+            </div>
+            <p>ScienCurious, TechSkills et HypeHorizon.</p>
+          </a>
+
+          <a class="card" href="#homelab" data-pi-text="LABS">
+            <div class="card-top">
+              <h3>Homelab</h3>
+              <span class="arrow">↗</span>
+            </div>
+            <p>Architecture réseau, Proxmox et gouvernance zéro-trust.</p>
+          </a>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>Registres</h2>
+          <span class="sec-note">synchronisation HITL</span>
+        </div>
+        <div class="strip">
+          <div class="stat" data-pi-text="PYPI">
+            <div class="stat-val">12</div>
+            <div class="stat-lbl">Paquets PyPI</div>
+          </div>
+          <div class="stat" data-pi-text="RUST">
+            <div class="stat-val">3</div>
+            <div class="stat-lbl">Crates Rust</div>
+          </div>
+          <div class="stat" data-pi-text="NPM">
+            <div class="stat-val">2</div>
+            <div class="stat-lbl">Paquets npm</div>
+          </div>
+          <div class="stat" data-pi-text="BUSL">
+            <div class="stat-val">100 %</div>
+            <div class="stat-lbl">Local-first</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>Tokens k-ui actifs</h2>
+          <button type="button" class="btn" id="copy-css" style="padding:5px 10px;font-size:11px;">Copier :root</button>
+        </div>
+        <div class="tokens" id="tokens-grid"></div>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         VIEW 2 : PORTFOLIO (/kpihx)
+         ============================================================ -->
+    <main id="view-kpihx" class="view">
+      <div class="hero">
+        <pre class="ascii-mark" aria-label="KπX">πππ    πππ               πππ    πππ
+πππ  ππππ      KπX       πππ  ππππ
+πππ πππ    ππππππππππππ   πππππππ
+ππππππ       πππ  πππ      πππππ
+πππ  πππ     πππ  πππ    ππππππππ
+πππ    ππππ πππ    ππππ  πππ   πππ</pre>
+        <h1>Ivann Harold Kamdem</h1>
+        <p class="lead">System &amp; Ideas Architect — École Polytechnique (X24).</p>
+        <div class="actions">
+          <a class="btn primary" href="#parcours">Parcours</a>
+          <button type="button" class="btn" id="back-portal">← Portail</button>
+        </div>
+      </div>
+
+      <section id="parcours">
+        <div class="sec-head">
+          <h2>Parcours</h2>
+          <span class="sec-note" id="kpihx-pattern-label">motif : AFRIQUE → FRANCE</span>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <div class="step active" data-pi-shape="MAP" data-detail="École Nationale Supérieure Polytechnique de Yaoundé — Classes préparatoires &amp; fondements ingénieur.">
+            <div class="step-date">2021–2024</div>
+            <div class="step-dot"></div>
+            <div class="step-name">ENSPY</div>
+          </div>
+
+          <div class="step" data-pi-text="X24" data-detail="École Polytechnique (Palaiseau) — Cycle ingénieur polytechnicien, promotion X24.">
+            <div class="step-date">2024–2028</div>
+            <div class="step-dot"></div>
+            <div class="step-name">X</div>
+          </div>
+
+          <div class="step" data-pi-text="2024" data-detail="Apprentis d'Auteuil — Formation humaine et engagement éducatif.">
+            <div class="step-date">2024</div>
+            <div class="step-dot"></div>
+            <div class="step-name">Apprentis d'Auteuil</div>
+          </div>
+
+          <div class="step" data-pi-text="LOKAD" data-detail="Lokad — Stage recherche &amp; ingénierie, optimisation quantitative.">
+            <div class="step-date">2025</div>
+            <div class="step-dot"></div>
+            <div class="step-name">Lokad</div>
+          </div>
+
+          <div class="step" data-pi-text="DXO" data-detail="DxO Labs — Stage recherche &amp; vision par ordinateur.">
+            <div class="step-date">2026</div>
+            <div class="step-dot"></div>
+            <div class="step-name">DxO</div>
+          </div>
+        </div>
+
+        <div class="step-detail" id="step-detail">
+          <span><strong>ENSPY</strong> — École Nationale Supérieure Polytechnique de Yaoundé · fondements ingénieur.</span>
+          <span class="sec-note">survol pour inspecter</span>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>Principes</h2>
+          <span class="sec-note">méthode</span>
+        </div>
+        <div class="axioms">
+          <div class="axiom" data-pi-shape="PI">
+            <div class="axiom-title">Problem First</div>
+            <div class="axiom-sub">Le pourquoi précède toujours le comment.</div>
+          </div>
+          <div class="axiom" data-pi-text="0 TRUST">
+            <div class="axiom-title">0 Trust · 100 % Contrôle</div>
+            <div class="axiom-sub">Aucune boîte noire, aucune magie implicite.</div>
+          </div>
+          <div class="axiom" data-pi-shape="MAP">
+            <div class="axiom-title">Intelligence ambiante</div>
+            <div class="axiom-sub">Des systèmes locaux qui apprennent en continu.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>KπX-Labs · k-ui v2 (AGY)</span>
+      <div style="display:flex;gap:16px;">
+        <a href="#top">GitHub</a>
+        <a href="#top">GitLab</a>
+        <a href="#top">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. View, Theme & Density Controls
+       ============================================================ */
+    const html = document.documentElement;
+    const viewButtons = document.querySelectorAll("[data-view]");
+    const themeButtons = document.querySelectorAll("[data-theme-btn]");
+    const piModeButtons = document.querySelectorAll("[data-pi-mode]");
+
+    let currentView = "portal";
+
+    function setView(name) {
+      currentView = name;
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+      viewButtons.forEach(b => b.classList.toggle("active", b.dataset.view === name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (name === "kpihx") {
+        setShape("MAP", "AFRIQUE → FRANCE");
+      } else {
+        setTextPattern("KπX");
+      }
+    }
+
+    viewButtons.forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+    document.getElementById("go-kpihx").addEventListener("click", () => setView("kpihx"));
+    document.getElementById("back-portal").addEventListener("click", () => setView("portal"));
+
+    function setTheme(theme) {
+      html.setAttribute("data-theme", theme);
+      themeButtons.forEach(b => b.classList.toggle("active", b.dataset.themeBtn === theme));
+      renderTokens();
+    }
+
+    themeButtons.forEach(b => b.addEventListener("click", () => setTheme(b.dataset.themeBtn)));
+
+    const TOKEN_LIST = [
+      ["--bg-root", "Fond base"],
+      ["--bg-surface", "Surface"],
+      ["--bg-raised", "Relief"],
+      ["--border-strong", "Bordure"],
+      ["--text-primary", "Texte"],
+      ["--text-secondary", "Secondaire"],
+      ["--accent", "Accent"],
+      ["--btn-bg", "Action"]
+    ];
+
+    function renderTokens() {
+      const style = getComputedStyle(html);
+      const grid = document.getElementById("tokens-grid");
+      grid.innerHTML = TOKEN_LIST.map(([name, label]) => {
+        const val = style.getPropertyValue(name).trim();
+        return `<div class="swatch">
+          <span class="chip" style="background:${val}"></span>
+          <div class="swatch-meta">
+            <span class="swatch-name">${name}</span>
+            <span class="swatch-val">${val}</span>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    document.getElementById("copy-css").addEventListener("click", () => {
+      const style = getComputedStyle(html);
+      const vars = [
+        "--bg-root", "--bg-gradient", "--bg-surface", "--bg-raised", "--bg-hover",
+        "--border-subtle", "--border-strong", "--text-primary",
+        "--text-secondary", "--text-muted", "--accent", "--pi-rgb", "--pi-alpha"
+      ];
+      const css = `:root {\n` + vars.map(v => `  ${v}: ${style.getPropertyValue(v).trim()};`).join("\n") + `\n}`;
+      navigator.clipboard?.writeText(css);
+      const btn = document.getElementById("copy-css");
+      btn.textContent = "Copié ✓";
+      setTimeout(() => btn.textContent = "Copier :root", 1400);
+    });
+
+    /* ============================================================
+       2. Centered Porous-Dense Orthogonal π Engine (V2)
+          - AUTOMATIC text-to-grid rasterizer (offscreen canvas)
+          - Built-in iconic silhouettes: PI, MAP (Africa → France trajectory!)
+          - Centered in viewport, thicker & porous (architectural depth)
+          - Zero cursor chasing, zero wavy distortion
+       ============================================================ */
+    const canvas = document.getElementById("pi-canvas");
+    const ctx = canvas.getContext("2d");
+    const off = document.createElement("canvas");
+    const octx = off.getContext("2d", { willReadFrequently: true });
+
+    const PI_PRESETS = {
+      subtle:   { cell: 20, font: 12, porosity: 0.72, alphaMult: 0.78 },
+      balanced: { cell: 17, font: 13.5, porosity: 0.84, alphaMult: 1.00 },
+      bold:     { cell: 14, font: 14.5, porosity: 0.94, alphaMult: 1.20 }
+    };
+
+    let piPresetKey = "balanced";
+    const MAX_TILES = 420;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let W = 0, H = 0;
+    let tiles = [];
+    let currentSpec = { type: "text", value: "KπX", label: "KπX" };
+    let hoverLocked = false;
+    let idleSeq = [
+      { type: "text", value: "KπX", label: "KπX" },
+      { type: "shape", value: "PI", label: "π" },
+      { type: "shape", value: "MAP", label: "AFRIQUE → FRANCE" },
+      { type: "text", value: "FLUID", label: "FLUID" }
+    ];
+    let seqIdx = 0;
+
+    /* Deterministic hash for architectural porosity (stable, never flickers) */
+    function hash2d(x, y) {
+      let n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+      return n - Math.floor(n);
+    }
+
+    function rasterizeText(text) {
+      const preset = PI_PRESETS[piPresetKey];
+      const gw = Math.min(46, Math.max(26, Math.floor((W * 0.62) / preset.cell)));
+      const gh = Math.min(20, Math.max(12, Math.floor((H * 0.34) / preset.cell)));
+      off.width = gw * 4;
+      off.height = gh * 4;
+      octx.clearRect(0, 0, off.width, off.height);
+      octx.fillStyle = "#fff";
+      octx.textAlign = "center";
+      octx.textBaseline = "middle";
+      const fontSize = Math.floor(off.height * (text.length <= 3 ? 0.82 : text.length <= 5 ? 0.64 : 0.50));
+      octx.font = `700 ${fontSize}px "Inter", "JetBrains Mono", sans-serif`;
+      octx.fillText(text, off.width / 2, off.height / 2 + 1);
+      return sampleOffscreen(gw, gh, preset);
+    }
+
+    function rasterizeShape(shape) {
+      const preset = PI_PRESETS[piPresetKey];
+      const gw = Math.min(44, Math.max(24, Math.floor((W * 0.56) / preset.cell)));
+      const gh = Math.min(28, Math.max(16, Math.floor((H * 0.50) / preset.cell)));
+      off.width = gw * 4;
+      off.height = gh * 4;
+      const ow = off.width, oh = off.height;
+      octx.clearRect(0, 0, ow, oh);
+      octx.fillStyle = "#fff";
+      octx.strokeStyle = "#fff";
+
+      if (shape === "PI") {
+        // Bold architectural π glyph centered
+        octx.font = `600 ${Math.floor(oh * 0.92)}px "Georgia", "Times New Roman", serif`;
+        octx.textAlign = "center";
+        octx.textBaseline = "middle";
+        octx.fillText("π", ow / 2, oh / 2 + oh * 0.03);
+      } else if (shape === "MAP") {
+        // Stylized Africa → Europe / France silhouette + arc trajectory (echoing Banniere_Pro.png)
+        // Europe / France (upper center-right)
+        octx.beginPath();
+        octx.moveTo(ow * 0.38, oh * 0.14);
+        octx.lineTo(ow * 0.54, oh * 0.10);
+        octx.lineTo(ow * 0.66, oh * 0.17);
+        octx.lineTo(ow * 0.62, oh * 0.28);
+        octx.lineTo(ow * 0.48, oh * 0.32);
+        octx.lineTo(ow * 0.37, oh * 0.28);
+        octx.closePath();
+        octx.fill();
+
+        // Africa (lower center)
+        octx.beginPath();
+        octx.moveTo(ow * 0.33, oh * 0.42);
+        octx.lineTo(ow * 0.52, oh * 0.40);
+        octx.lineTo(ow * 0.64, oh * 0.48);
+        octx.lineTo(ow * 0.67, oh * 0.60);
+        octx.lineTo(ow * 0.59, oh * 0.78);
+        octx.lineTo(ow * 0.52, oh * 0.90);
+        octx.lineTo(ow * 0.45, oh * 0.84);
+        octx.lineTo(ow * 0.43, oh * 0.65);
+        octx.lineTo(ow * 0.31, oh * 0.56);
+        octx.closePath();
+        octx.fill();
+
+        // Subtle trajectory arc from Yaoundé (Cameroon) to Paris (France)
+        octx.lineWidth = Math.max(3, ow * 0.022);
+        octx.beginPath();
+        octx.moveTo(ow * 0.47, oh * 0.62);
+        octx.quadraticCurveTo(ow * 0.25, oh * 0.42, ow * 0.49, oh * 0.22);
+        octx.stroke();
+      }
+      return sampleOffscreen(gw, gh, preset);
+    }
+
+    function sampleOffscreen(gw, gh, preset) {
+      const img = octx.getImageData(0, 0, off.width, off.height).data;
+      const pts = [];
+      const totalW = gw * preset.cell;
+      const totalH = gh * preset.cell;
+      // Centered in viewport (slightly right of center to balance left-aligned editorial text)
+      const ox = Math.round((W - totalW) * 0.56);
+      const oy = Math.round((H - totalH) * 0.44);
+
+      for (let r = 0; r < gh; r++) {
+        for (let c = 0; c < gw; c++) {
+          const sx = Math.min(off.width - 1, Math.floor((c + 0.5) * 4));
+          const sy = Math.min(off.height - 1, Math.floor((r + 0.5) * 4));
+          const alpha = img[(sy * off.width + sx) * 4 + 3];
+          if (alpha > 85) {
+            // Porosity filter: keeps contour/core dense yet breathable
+            const h = hash2d(c, r);
+            if (h <= preset.porosity) {
+              pts.push({
+                x: ox + c * preset.cell,
+                y: oy + r * preset.cell,
+                w: 0.62 + (h * 0.48) // subtle organic tonal variation per tile
+              });
+            }
+          }
+        }
+      }
+      // If more points than MAX_TILES, deterministically thin evenly
+      if (pts.length > MAX_TILES) {
+        const step = pts.length / MAX_TILES;
+        const thinned = [];
+        for (let i = 0; i < MAX_TILES; i++) thinned.push(pts[Math.floor(i * step)]);
+        return thinned;
+      }
+      return pts;
+    }
+
+    function initTiles() {
+      tiles = [];
+      for (let i = 0; i < MAX_TILES; i++) {
+        tiles.push({ x: W / 2, y: H / 2, tx: W / 2, ty: H / 2, a: 0, ta: 0, w: 1 });
+      }
+    }
+
+    function applySpec(spec, snap = false) {
+      currentSpec = spec;
+      const lbl1 = document.getElementById("pattern-label");
+      const lbl2 = document.getElementById("kpihx-pattern-label");
+      if (lbl1) lbl1.textContent = "motif : " + spec.label;
+      if (lbl2) lbl2.textContent = "motif : " + spec.label;
+
+      const pts = spec.type === "shape" ? rasterizeShape(spec.value) : rasterizeText(spec.value);
+      for (let i = 0; i < tiles.length; i++) {
+        const t = tiles[i];
+        if (i < pts.length) {
+          t.tx = pts[i].x;
+          t.ty = pts[i].y;
+          t.w = pts[i].w;
+          t.ta = 1;
+          if (snap) { t.x = t.tx; t.y = t.ty; t.a = 1; }
+        } else {
+          t.ta = 0;
+          if (snap) { t.a = 0; }
+        }
+      }
+    }
+
+    function setTextPattern(text) {
+      applySpec({ type: "text", value: text, label: text }, false);
+    }
+
+    function setShape(shape, label) {
+      applySpec({ type: "shape", value: shape, label: label || shape }, false);
+    }
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (tiles.length === 0) initTiles();
+      applySpec(currentSpec, true);
+    }
+
+    piModeButtons.forEach(b => b.addEventListener("click", () => {
+      piPresetKey = b.dataset.piMode;
+      piModeButtons.forEach(x => x.classList.toggle("active", x === b));
+      applySpec(currentSpec, false);
+    }));
+
+    /* Automatic wiring: ANY element with data-pi-text or data-pi-shape morphs the puzzle! */
+    document.querySelectorAll("[data-pi-text], [data-pi-shape]").forEach(el => {
+      el.addEventListener("mouseenter", () => {
+        hoverLocked = true;
+        if (el.dataset.piShape) {
+          const lbl = el.dataset.piShape === "MAP" ? "AFRIQUE → FRANCE" : "π";
+          setShape(el.dataset.piShape, lbl);
+        } else {
+          setTextPattern(el.dataset.piText);
+        }
+      });
+      el.addEventListener("mouseleave", () => { hoverLocked = false; });
+    });
+
+    /* Timeline detail wiring */
+    document.querySelectorAll(".step").forEach(step => {
+      const activate = () => {
+        document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+        step.classList.add("active");
+        const name = step.querySelector(".step-name").textContent;
+        document.getElementById("step-detail").innerHTML =
+          `<span><strong>${name}</strong> — ${step.dataset.detail}</span><span class="sec-note">survol pour inspecter</span>`;
+      };
+      step.addEventListener("mouseenter", activate);
+      step.addEventListener("click", activate);
+    });
+
+    /* Gentle autonomous cycle when idle */
+    if (!reducedMotion) {
+      setInterval(() => {
+        if (hoverLocked) return;
+        if (currentView === "kpihx") {
+          const kpihxCycle = [
+            { type: "shape", value: "MAP", label: "AFRIQUE → FRANCE" },
+            { type: "text", value: "KπX", label: "KπX" },
+            { type: "shape", value: "PI", label: "π" }
+          ];
+          seqIdx = (seqIdx + 1) % kpihxCycle.length;
+          applySpec(kpihxCycle[seqIdx], false);
+        } else {
+          seqIdx = (seqIdx + 1) % idleSeq.length;
+          applySpec(idleSeq[seqIdx], false);
+        }
+      }, 7000);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      const style = getComputedStyle(html);
+      const rgb = style.getPropertyValue("--pi-rgb").trim() || "118, 178, 214";
+      const baseAlpha = (parseFloat(style.getPropertyValue("--pi-alpha")) || 0.28) * PI_PRESETS[piPresetKey].alphaMult;
+      const fontPx = PI_PRESETS[piPresetKey].font;
+
+      ctx.font = `500 ${fontPx}px "JetBrains Mono", monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (let i = 0; i < tiles.length; i++) {
+        const t = tiles[i];
+        const dx = t.tx - t.x;
+        const dy = t.ty - t.y;
+        // Crisp orthogonal step motion (X then Y bias)
+        if (Math.abs(dx) > 1.8) {
+          t.x += dx * 0.14;
+        } else {
+          t.x = t.tx;
+          t.y += dy * 0.14;
+        }
+        if (Math.abs(dy) <= 1.8) t.y = t.ty;
+        t.a += (t.ta - t.a) * 0.11;
+
+        if (t.a > 0.01) {
+          const alpha = Math.min(0.65, t.a * baseAlpha * t.w);
+          ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+          ctx.fillText("π", Math.round(t.x), Math.round(t.y));
+        }
+      }
+      if (!reducedMotion) requestAnimationFrame(draw);
+    }
+
+    resize();
+    renderTokens();
+    window.addEventListener("resize", resize);
+    draw();
+  </script>
+</body>
+</html>

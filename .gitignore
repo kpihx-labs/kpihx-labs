@@ -1,26 +1,7 @@
-# Python
-__pycache__/
-*.py[cod]
-*.so
-
-# Environnement & Secrets (CRITIQUE)
+node_modules/
+dist/
+.astro/
 .env
-.venv
-env/
-venv/
-
-# Docker
 docker-compose.override.yml
-
-# IDE
-.vscode/
-.idea/
-
-# Base de données locale (si sqlite utilisé temporairement)
-db.sqlite3
-
-# Médias uploadés (on ne versionne pas les images des utilisateurs)
-media/
-
-# Fichiers de contexte pour agents IA
-.agents/
+*.log
+.DS_Store

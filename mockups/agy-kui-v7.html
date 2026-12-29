@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="fr" data-theme="d1" data-contrast="t3">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KπX-Labs — Design System · AGY V7 (Référence Finale · Sans rivage)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       k-ui V5 — LOCKED: D1 Obsidienne + L1 Brume + π Dense + M3 85% + Marée
+       New live axes:
+         - Côtes (5 levels: C4 25% → C3 18% → C2 12% → C1 7% → C0 0%)
+         - Texte / Affirmation (3 levels: T1 Doux · T2 Affirmé · T3 Net)
+         - True full-clearing Marée (recedes peninsulas cleanly to 0!)
+       ============================================================ */
+
+    /* LOCKED DARK — D1 Obsidienne (pure neutral monochrome, ZERO blue) */
+    :root,
+    [data-theme="d1"] {
+      --bg-root: #040405;
+      --bg-gradient:
+        radial-gradient(ellipse 75% 62% at 14% 12%, rgba(255, 255, 255, 0.038) 0%, rgba(255, 255, 255, 0.012) 46%, transparent 72%),
+        radial-gradient(ellipse 72% 68% at 88% 22%, rgba(220, 220, 224, 0.048) 0%, rgba(180, 180, 186, 0.016) 50%, transparent 76%),
+        radial-gradient(ellipse 60% 50% at 72% 94%, rgba(212, 161, 94, 0.030) 0%, transparent 64%),
+        linear-gradient(128deg, #030304 0%, #060607 42%, #0a0a0c 75%, #0e0e11 100%);
+      --bg-surface: rgba(14, 14, 16, 0.72);
+      --bg-raised: rgba(22, 22, 26, 0.88);
+      --bg-hover: rgba(31, 31, 36, 0.94);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --accent: #d4a15e;
+      --btn-bg: #ffffff;
+      --btn-fg: #040405;
+      --pi-rgb: 224, 224, 228;
+      --pi-alpha: 0.25;
+      --pi-coast-alpha: 0.14;
+      --text-shadow: 0 1px 12px rgba(4, 4, 5, 0.65);
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Dark Text Affirmation Levels */
+    [data-theme="d1"][data-contrast="t1"] {
+      --text-primary: #ededef;
+      --text-secondary: #8e8e95;
+      --text-muted: #5c5c64;
+      --text-shadow: none;
+    }
+    [data-theme="d1"][data-contrast="t2"] {
+      --text-primary: #ffffff;
+      --text-secondary: #c2c2ca;
+      --text-muted: #8a8a94;
+      --text-shadow: 0 1px 14px rgba(4, 4, 5, 0.70);
+    }
+    [data-theme="d1"][data-contrast="t3"] {
+      --text-primary: #ffffff;
+      --text-secondary: #dcdce4;
+      --text-muted: #a6a6b0;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.28);
+      --text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+    }
+
+    /* LOCKED LIGHT — L1 Brume Bleutée (Banniere_Pro.png) */
+    [data-theme="l1"] {
+      --bg-root: #d7e7f2;
+      --bg-gradient:
+        radial-gradient(ellipse 72% 62% at 10% 12%, rgba(250, 253, 255, 0.94) 0%, rgba(238, 246, 252, 0.50) 48%, transparent 74%),
+        radial-gradient(ellipse 75% 70% at 92% 20%, rgba(132, 186, 218, 0.44) 0%, rgba(158, 202, 228, 0.18) 54%, transparent 78%),
+        radial-gradient(ellipse 65% 55% at 74% 92%, rgba(164, 206, 228, 0.30) 0%, transparent 66%),
+        linear-gradient(125deg, #f4f9fc 0%, #e2eff7 40%, #cde1ee 74%, #bcd6e7 100%);
+      --bg-surface: rgba(248, 252, 255, 0.64);
+      --bg-raised: rgba(255, 255, 255, 0.80);
+      --bg-hover: rgba(255, 255, 255, 0.92);
+      --border-subtle: rgba(20, 48, 68, 0.12);
+      --border-strong: rgba(20, 48, 68, 0.26);
+      --accent: #1d6f96;
+      --btn-bg: #0b1620;
+      --btn-fg: #f2f8fc;
+      --pi-rgb: 66, 138, 176;
+      --pi-alpha: 0.42;
+      --pi-coast-alpha: 0.24;
+      --text-shadow: 0 1px 10px rgba(244, 249, 252, 0.55);
+    }
+
+    /* Light Text Affirmation Levels */
+    [data-theme="l1"][data-contrast="t1"] {
+      --text-primary: #122230;
+      --text-secondary: #3e586c;
+      --text-muted: #6c879b;
+      --text-shadow: none;
+    }
+    [data-theme="l1"][data-contrast="t2"] {
+      --text-primary: #0a1520;
+      --text-secondary: #243c4f;
+      --text-muted: #4b667a;
+      --text-shadow: 0 1px 10px rgba(244, 249, 252, 0.60);
+    }
+    [data-theme="l1"][data-contrast="t3"] {
+      --text-primary: #050c12;
+      --text-secondary: #152a3a;
+      --text-muted: #355064;
+      --border-subtle: rgba(15, 38, 56, 0.16);
+      --border-strong: rgba(15, 38, 56, 0.34);
+      --text-shadow: 0 1px 14px rgba(250, 253, 255, 0.78);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-root);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.2s ease;
+    }
+
+    #pi-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 28px 96px;
+    }
+
+    /* Sticky Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 0;
+      background: color-mix(in srgb, var(--bg-root) 78%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      backdrop-filter: blur(8px);
+    }
+
+    .seg button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg button:hover { color: var(--text-primary); }
+    .seg button.active {
+      background: var(--bg-raised);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--border-subtle);
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 68px;
+      max-width: 600px;
+    }
+
+    .ascii-mark {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      line-height: 1.15;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      white-space: pre;
+      user-select: none;
+      text-shadow: var(--text-shadow);
+    }
+
+    h1 {
+      font-size: clamp(30px, 4.2vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      text-shadow: var(--text-shadow);
+    }
+
+    .lead {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 48ch;
+      margin-bottom: 30px;
+      text-shadow: var(--text-shadow);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { background: var(--bg-hover); }
+
+    .btn.primary {
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      border-color: var(--btn-bg);
+    }
+    .btn.primary:hover { opacity: 0.9; }
+
+    section {
+      padding: 44px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-shadow: var(--text-shadow);
+    }
+
+    .sec-note {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 3px;
+      background: color-mix(in srgb, var(--bg-root) 65%, transparent);
+    }
+
+    /* Motif quick-tester pills */
+    .motif-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.15s ease;
+    }
+    .pill:hover, .pill.active {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: var(--bg-raised);
+    }
+
+    /* Litote Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 20px 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(10px);
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .card:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .arrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .card:hover .arrow {
+      transform: translate(2px, -2px);
+      color: var(--accent);
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    /* Timeline (/kpihx) */
+    .timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      padding: 8px 0 6px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 39px;
+      height: 1px;
+      background: var(--border-strong);
+    }
+
+    @media (max-width: 720px) {
+      .timeline { grid-template-columns: 1fr; gap: 18px; }
+      .timeline::before { display: none; }
+    }
+
+    .step {
+      position: relative;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease;
+    }
+
+    .step:hover, .step.active {
+      background: var(--bg-surface);
+    }
+
+    .step-date {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      transition: color 0.15s ease;
+    }
+
+    .step:hover .step-date, .step.active .step-date {
+      color: var(--text-primary);
+    }
+
+    .step-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bg-root);
+      border: 1.5px solid var(--border-strong);
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .step:hover .step-dot, .step.active .step-dot {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .step-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .step-detail {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      backdrop-filter: blur(8px);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .step-detail strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    footer {
+      padding-top: 32px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+  <canvas id="pi-canvas" aria-hidden="true"></canvas>
+
+  <div class="shell">
+    <header>
+      <a class="brand" href="#top">
+        <span class="status-dot"></span>
+        <span>kpihx-labs.com</span>
+      </a>
+
+      <div class="controls">
+        <div class="seg" role="tablist" aria-label="Vue">
+          <button type="button" class="active" data-view="portal">Portail</button>
+          <button type="button" data-view="kpihx">/kpihx</button>
+        </div>
+
+        <div class="seg" role="group" aria-label="Thème verrouillé">
+          <button type="button" class="active" data-theme-btn="d1">D1 Obsidienne</button>
+          <button type="button" data-theme-btn="l1">L1 Brume</button>
+        </div>
+
+        <div class="seg" role="group" aria-label="Rivage">
+          <button type="button" class="active" data-shore="none">Sans rivage</button>
+          <button type="button" data-shore="sharp">Rivage Net</button>
+          <button type="button" data-shore="soft">Rivage Fondu</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         VIEW 1 : PORTAIL
+         ============================================================ -->
+    <main id="view-portal" class="view active">
+      <div class="hero">
+        <pre class="ascii-mark" aria-label="KπX-Labs">πππ    πππ               πππ    πππ
+πππ  ππππ    KπX-Labs    πππ  ππππ
+πππ πππ    ππππππππππππ   πππππππ
+ππππππ       πππ  πππ      πππππ
+πππππππ      πππ  πππ     ππππππ
+πππ  πππ     πππ  πππ    ππππππππ
+πππ   ππππ   πππ  πππ    πππ  ππππ
+πππ    ππππ πππ    ππππ  πππ   πππ</pre>
+        <h1>Des systèmes souverains à l'intelligence ambiante.</h1>
+        <p class="lead">Infrastructure auto-hébergée, outils open-source et recherche indépendante.</p>
+        <div class="actions">
+          <button type="button" class="btn primary" id="go-kpihx">Ouvrir /kpihx</button>
+          <a class="btn" href="#ecosystem">Écosystème</a>
+        </div>
+      </div>
+
+      <section id="ecosystem">
+        <div class="sec-head">
+          <h2>Écosystème</h2>
+          <span class="sec-note" id="spatial-hud">M3 85% · Marée · Côte 12% · KπX</span>
+        </div>
+
+        <div class="motif-bar" aria-label="Tester un motif">
+          <button type="button" class="pill active" data-test-spec="text:KπX">KπX</button>
+          <button type="button" class="pill" data-test-spec="shape:PI">π</button>
+          <button type="button" class="pill" data-test-spec="shape:AFRICA">Afrique</button>
+          <button type="button" class="pill" data-test-spec="shape:EUROPE">Europe</button>
+          <button type="button" class="pill" data-test-spec="text:FLUID">FLUID</button>
+          <button type="button" class="pill" data-test-spec="text:LABS">LABS</button>
+        </div>
+
+        <div class="grid">
+          <a class="card" href="#fluid" data-pi-text="FLUID">
+            <div class="card-top"><h3>Fluid</h3><span class="arrow">↗</span></div>
+            <p>Méta-orchestration P2P des services auto-hébergés.</p>
+          </a>
+
+          <a class="card" href="#ai" data-pi-text="AI">
+            <div class="card-top"><h3>AI Gateway</h3><span class="arrow">↗</span></div>
+            <p>Passerelle unifiée vers l'inférence locale Intel Arc.</p>
+          </a>
+
+          <a class="card" href="#cli" data-pi-text="CLI">
+            <div class="card-top"><h3>Outils &amp; Proxies</h3><span class="arrow">↗</span></div>
+            <p>CLIs souverains publiés sur PyPI, crates.io et npm.</p>
+          </a>
+
+          <a class="card" href="#pi" data-pi-shape="PI">
+            <div class="card-top"><h3>Recherche π</h3><span class="arrow">↗</span></div>
+            <p>Mémoire graphe et apprentissage continu local.</p>
+          </a>
+
+          <a class="card" href="#medias" data-pi-text="MEDIAS">
+            <div class="card-top"><h3>Médias</h3><span class="arrow">↗</span></div>
+            <p>ScienCurious, TechSkills et HypeHorizon.</p>
+          </a>
+
+          <a class="card" href="#homelab" data-pi-text="LABS">
+            <div class="card-top"><h3>Homelab</h3><span class="arrow">↗</span></div>
+            <p>Architecture réseau, Proxmox et gouvernance zéro-trust.</p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         VIEW 2 : PORTFOLIO (/kpihx)
+         ============================================================ -->
+    <main id="view-kpihx" class="view">
+      <div class="hero">
+        <pre class="ascii-mark" aria-label="KπX">πππ    πππ               πππ    πππ
+πππ  ππππ      KπX       πππ  ππππ
+πππ πππ    ππππππππππππ   πππππππ
+ππππππ       πππ  πππ      πππππ
+πππ  πππ     πππ  πππ    ππππππππ
+πππ    ππππ πππ    ππππ  πππ   πππ</pre>
+        <h1>Ivann Harold Kamdem</h1>
+        <p class="lead">System &amp; Ideas Architect — École Polytechnique (X24).</p>
+        <div class="actions">
+          <a class="btn primary" href="#parcours">Parcours</a>
+          <button type="button" class="btn" id="back-portal">← Portail</button>
+        </div>
+      </div>
+
+      <section id="parcours">
+        <div class="sec-head">
+          <h2>Parcours</h2>
+          <span class="sec-note" id="kpihx-hud">M3 85% · Marée · AFRIQUE</span>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <div class="step active" data-pi-shape="AFRICA" data-detail="École Nationale Supérieure Polytechnique de Yaoundé — Classes préparatoires &amp; fondements ingénieur.">
+            <div class="step-date">2021–2024</div>
+            <div class="step-dot"></div>
+            <div class="step-name">ENSPY</div>
+          </div>
+
+          <div class="step" data-pi-shape="EUROPE" data-detail="École Polytechnique (Palaiseau) — Cycle ingénieur polytechnicien, promotion X24.">
+            <div class="step-date">2024–2028</div>
+            <div class="step-dot"></div>
+            <div class="step-name">X</div>
+          </div>
+
+          <div class="step" data-pi-text="2024" data-detail="Apprentis d'Auteuil — Formation humaine et engagement éducatif.">
+            <div class="step-date">2024</div>
+            <div class="step-dot"></div>
+            <div class="step-name">Apprentis d'Auteuil</div>
+          </div>
+
+          <div class="step" data-pi-text="LOKAD" data-detail="Lokad — Stage recherche &amp; ingénierie, optimisation quantitative.">
+            <div class="step-date">2025</div>
+            <div class="step-dot"></div>
+            <div class="step-name">Lokad</div>
+          </div>
+
+          <div class="step" data-pi-text="DXO" data-detail="DxO Labs — Stage recherche &amp; vision par ordinateur.">
+            <div class="step-date">2026</div>
+            <div class="step-dot"></div>
+            <div class="step-name">DxO</div>
+          </div>
+        </div>
+
+        <div class="step-detail" id="step-detail">
+          <span><strong>ENSPY</strong> — École Nationale Supérieure Polytechnique de Yaoundé · fondements ingénieur.</span>
+          <span class="sec-note">ENSPY → Afrique · X → Europe</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>KπX-Labs · k-ui v7 (Référence verrouillée : D1 Obsidienne · L1 Brume · M3 85% · T3 Net · Sans rivage)</span>
+      <div style="display:flex;gap:16px;">
+        <a href="#top">GitHub</a>
+        <a href="#top">GitLab</a>
+        <a href="#top">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. View, Theme, Coastal Reach & Text Affirmation Controls
+       ============================================================ */
+    const html = document.documentElement;
+    const viewButtons = document.querySelectorAll("[data-view]");
+    const themeButtons = document.querySelectorAll("[data-theme-btn]");
+    const shoreButtons = document.querySelectorAll("[data-shore]");
+    const testPills = document.querySelectorAll("[data-test-spec]");
+
+    let currentView = "portal";
+
+    function setView(name) {
+      currentView = name;
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+      viewButtons.forEach(b => b.classList.toggle("active", b.dataset.view === name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (name === "kpihx") {
+        setSpec({ type: "shape", value: "AFRICA", label: "AFRIQUE" });
+      } else {
+        setSpec({ type: "text", value: "KπX", label: "KπX" });
+      }
+    }
+
+    viewButtons.forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+    document.getElementById("go-kpihx").addEventListener("click", () => setView("kpihx"));
+    document.getElementById("back-portal").addEventListener("click", () => setView("portal"));
+
+    themeButtons.forEach(b => b.addEventListener("click", () => {
+      html.setAttribute("data-theme", b.dataset.themeBtn);
+      themeButtons.forEach(x => x.classList.toggle("active", x === b));
+    }));
+
+    /* ============================================================
+       2. LOCKED M3 85% + True Full-Clearing Marée Engine (V5)
+          - Fixed crisp π size (13.5px, CELL=15px) — scale-invariant!
+          - 5 Coastal Peninsula Reach Levels: C4 25% → C3 18% → C2 12% → C1 7% → C0 0%
+          - True Full-Clearing Tide:
+            Approaching any edge smoothly & COMPLETELY empties that side's
+            peninsula (down to 0!) with an organic retreating shoreline +
+            a crisp sea-clearing halo around the cursor.
+       ============================================================ */
+    // LOCKED M3 85% + T3 Net + Sans rivage (default); optional 1-click compare with sharp/soft 7% coast
+    const COAST_DEPTH = 0.07;
+    const SEA_CELLS = 4;
+    let shoreMode = "none";
+
+    // LOCKED M3 coverage (generous, constant-area across any viewport size)
+    const COVERAGE_W = 0.85;
+    const COVERAGE_H = 0.76;
+    const CELL = 15;
+    const FONT_PX = 13.5;
+
+    const canvas = document.getElementById("pi-canvas");
+    const ctx = canvas.getContext("2d");
+    const off = document.createElement("canvas");
+    const octx = off.getContext("2d", { willReadFrequently: true });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let W = 0, H = 0, COLS = 0, ROWS = 0;
+    let currentSpec = { type: "text", value: "KπX", label: "KπX" };
+    let hoverLocked = false;
+
+    let targetIsland = new Float32Array(0);
+    let targetCoast  = new Float32Array(0);
+    let curVal       = new Float32Array(0);
+    let isCoastCell  = new Uint8Array(0);
+    let tileWeight   = new Float32Array(0);
+
+    // Smoothly tracked mouse + tide recession factors per edge
+    let mouse = { nx: 0.5, ny: 0.5, active: false };
+    let tide = { left: 0, right: 0, top: 0, bottom: 0 };
+
+    window.addEventListener("mousemove", e => {
+      mouse.nx = e.clientX / Math.max(1, W);
+      mouse.ny = e.clientY / Math.max(1, H);
+      mouse.active = true;
+    }, { passive: true });
+    window.addEventListener("mouseleave", () => { mouse.active = false; });
+
+    function hash2d(x, y) {
+      const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+      return n - Math.floor(n);
+    }
+
+    function coastNoise(u, v) {
+      return (
+        Math.sin(u * 5.2 + v * 2.1) * 0.42 +
+        Math.cos(u * 9.7 - v * 4.3) * 0.28 +
+        Math.sin(u * 17.3 + v * 11.1) * 0.16 +
+        0.5
+      );
+    }
+
+    function renderMask(spec) {
+      off.width = COLS;
+      off.height = ROWS;
+      octx.clearRect(0, 0, COLS, ROWS);
+      octx.fillStyle = "#fff";
+      octx.strokeStyle = "#fff";
+
+      const boxW = Math.floor(COLS * COVERAGE_W);
+      const boxH = Math.floor(ROWS * COVERAGE_H);
+      const bx = Math.floor((COLS - boxW) * 0.50);
+      const by = Math.floor((ROWS - boxH) * 0.48);
+
+      if (spec.type === "text") {
+        let fs = Math.max(8, Math.floor(boxH * 0.88));
+        octx.font = `700 ${fs}px "Inter", "JetBrains Mono", sans-serif`;
+        const measured = octx.measureText(spec.value).width || 1;
+        if (measured > boxW * 0.94) {
+          fs = Math.max(7, Math.floor(fs * ((boxW * 0.94) / measured)));
+          octx.font = `700 ${fs}px "Inter", "JetBrains Mono", sans-serif`;
+        }
+        octx.textAlign = "center";
+        octx.textBaseline = "middle";
+        octx.fillText(spec.value, bx + boxW / 2, by + boxH / 2 + 0.5);
+      } else if (spec.value === "PI") {
+        const fs = Math.floor(Math.min(boxW, boxH) * 1.02);
+        octx.font = `600 ${fs}px "Georgia", "Times New Roman", serif`;
+        octx.textAlign = "center";
+        octx.textBaseline = "middle";
+        octx.fillText("π", bx + boxW / 2, by + boxH / 2 + fs * 0.04);
+      } else if (spec.value === "AFRICA") {
+        const s = Math.min(boxW * 0.94, boxH * 1.00);
+        const cx = bx + boxW / 2;
+        const cy = by + boxH / 2;
+        const x0 = cx - s * 0.46;
+        const y0 = cy - s * 0.48;
+        const pts = [
+          [0.24, 0.04], [0.46, 0.02], [0.64, 0.07], [0.76, 0.14],
+          [0.84, 0.25], [0.96, 0.36], [0.92, 0.46], [0.80, 0.56],
+          [0.74, 0.69], [0.66, 0.84], [0.55, 0.96], [0.46, 0.94],
+          [0.41, 0.78], [0.39, 0.62], [0.33, 0.52], [0.16, 0.48],
+          [0.06, 0.36], [0.04, 0.24], [0.12, 0.12]
+        ];
+        octx.beginPath();
+        pts.forEach(([px, py], idx) => {
+          const x = x0 + px * s * 0.92;
+          const y = y0 + py * s * 0.96;
+          if (idx === 0) octx.moveTo(x, y); else octx.lineTo(x, y);
+        });
+        octx.closePath();
+        octx.fill();
+        octx.beginPath();
+        octx.ellipse(x0 + 0.85 * s * 0.92, y0 + 0.76 * s * 0.96, s * 0.045, s * 0.095, 0.28, 0, Math.PI * 2);
+        octx.fill();
+      } else if (spec.value === "EUROPE") {
+        const s = Math.min(boxW * 1.02, boxH * 0.96);
+        const cx = bx + boxW / 2;
+        const cy = by + boxH / 2;
+        const x0 = cx - s * 0.52;
+        const y0 = cy - s * 0.46;
+        const pts = [
+          [0.08, 0.72], [0.05, 0.58], [0.16, 0.50], [0.22, 0.38],
+          [0.34, 0.28], [0.40, 0.12], [0.54, 0.04], [0.64, 0.14],
+          [0.58, 0.26], [0.74, 0.20], [0.92, 0.26], [0.96, 0.44],
+          [0.86, 0.62], [0.76, 0.72], [0.68, 0.84], [0.60, 0.76],
+          [0.54, 0.86], [0.46, 0.72], [0.36, 0.70], [0.26, 0.82],
+          [0.14, 0.84]
+        ];
+        octx.beginPath();
+        pts.forEach(([px, py], idx) => {
+          const x = x0 + px * s * 1.04;
+          const y = y0 + py * s * 0.92;
+          if (idx === 0) octx.moveTo(x, y); else octx.lineTo(x, y);
+        });
+        octx.closePath();
+        octx.fill();
+        octx.beginPath();
+        octx.ellipse(x0 + 0.23 * s * 1.04, y0 + 0.33 * s * 0.92, s * 0.055, s * 0.095, -0.18, 0, Math.PI * 2);
+        octx.fill();
+      }
+
+      return octx.getImageData(0, 0, COLS, ROWS).data;
+    }
+
+    function rebuildField(snap = false) {
+      const total = COLS * ROWS;
+      if (targetIsland.length !== total) {
+        targetIsland = new Float32Array(total);
+        targetCoast  = new Float32Array(total);
+        curVal       = new Float32Array(total);
+        isCoastCell  = new Uint8Array(total);
+        tileWeight   = new Float32Array(total);
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            tileWeight[r * COLS + c] = 0.70 + hash2d(c, r) * 0.34;
+          }
+        }
+      }
+
+      const data = renderMask(currentSpec);
+      let islandCount = 0;
+
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const idx = r * COLS + c;
+          const hit = data[idx * 4 + 3] > 90 && hash2d(c + 13, r + 7) <= 0.93;
+          targetIsland[idx] = hit ? 1 : 0;
+          if (hit) islandCount++;
+        }
+      }
+
+      targetCoast.fill(0);
+      if (shoreMode !== "none") {
+        const nearIsland = new Uint8Array(total);
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (targetIsland[r * COLS + c] > 0.5) {
+              const r0 = Math.max(0, r - SEA_CELLS), r1 = Math.min(ROWS - 1, r + SEA_CELLS);
+              const c0 = Math.max(0, c - SEA_CELLS), c1 = Math.min(COLS - 1, c + SEA_CELLS);
+              for (let rr = r0; rr <= r1; rr++) {
+                const dr = rr - r;
+                for (let cc = c0; cc <= c1; cc++) {
+                  const dc = cc - c;
+                  if (dr * dr + dc * dc <= SEA_CELLS * SEA_CELLS) nearIsland[rr * COLS + cc] = 1;
+                }
+              }
+            }
+          }
+        }
+
+        for (let r = 0; r < ROWS; r++) {
+          const ny = r / Math.max(1, ROWS - 1);
+          for (let c = 0; c < COLS; c++) {
+            const idx = r * COLS + c;
+            if (targetIsland[idx] > 0.5 || nearIsland[idx]) continue;
+            const nx = c / Math.max(1, COLS - 1);
+            const edgeDist = Math.min(nx, 1 - nx, ny, 1 - ny);
+            const organicReach = COAST_DEPTH * (0.42 + 0.96 * coastNoise(nx * 1.45, ny * 1.45));
+            if (edgeDist < organicReach && hash2d(c + 31, r + 5) <= 0.92) {
+              targetCoast[idx] = shoreMode === "sharp"
+                ? 1.0
+                : Math.min(1, (organicReach - edgeDist) / 0.045);
+            }
+          }
+        }
+      }
+
+      if (snap) {
+        for (let i = 0; i < total; i++) {
+          curVal[i] = targetIsland[i] > 0 ? 1 : targetCoast[i];
+          isCoastCell[i] = targetIsland[i] > 0 ? 0 : 1;
+        }
+      }
+
+      const shoreLabel = shoreMode === "none" ? "Sans rivage" : shoreMode === "sharp" ? "Rivage Net" : "Rivage Fondu";
+      const hud1 = document.getElementById("spatial-hud");
+      const hud2 = document.getElementById("kpihx-hud");
+      if (hud1) hud1.textContent = `M3 85% · ${shoreLabel} · ${currentSpec.label} (${islandCount} π)`;
+      if (hud2) hud2.textContent = `M3 85% · ${shoreLabel} · ${currentSpec.label}`;
+    }
+
+    function setSpec(spec) {
+      currentSpec = spec;
+      rebuildField(false);
+    }
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      COLS = Math.ceil(W / CELL);
+      ROWS = Math.ceil(H / CELL);
+      rebuildField(true);
+    }
+
+    shoreButtons.forEach(b => b.addEventListener("click", () => {
+      shoreMode = b.dataset.shore;
+      shoreButtons.forEach(x => x.classList.toggle("active", x === b));
+      rebuildField(false);
+    }));
+
+    testPills.forEach(p => p.addEventListener("click", () => {
+      testPills.forEach(x => x.classList.remove("active"));
+      p.classList.add("active");
+      const [type, val] = p.dataset.testSpec.split(":");
+      const label = val === "AFRICA" ? "AFRIQUE" : val === "PI" ? "π" : val;
+      hoverLocked = true;
+      setSpec({ type, value: val, label });
+      setTimeout(() => { hoverLocked = false; }, 5000);
+    }));
+
+    document.querySelectorAll("[data-pi-text], [data-pi-shape]").forEach(el => {
+      el.addEventListener("mouseenter", () => {
+        hoverLocked = true;
+        if (el.dataset.piShape) {
+          const v = el.dataset.piShape;
+          const lbl = v === "AFRICA" ? "AFRIQUE" : v === "EUROPE" ? "EUROPE" : "π";
+          setSpec({ type: "shape", value: v, label: lbl });
+        } else {
+          setSpec({ type: "text", value: el.dataset.piText, label: el.dataset.piText });
+        }
+      });
+      el.addEventListener("mouseleave", () => { hoverLocked = false; });
+    });
+
+    document.querySelectorAll(".step").forEach(step => {
+      const activate = () => {
+        document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+        step.classList.add("active");
+        const name = step.querySelector(".step-name").textContent;
+        document.getElementById("step-detail").innerHTML =
+          `<span><strong>${name}</strong> — ${step.dataset.detail}</span><span class="sec-note">ENSPY → Afrique · X → Europe</span>`;
+      };
+      step.addEventListener("mouseenter", activate);
+      step.addEventListener("click", activate);
+    });
+
+    const portalSeq = [
+      { type: "text", value: "KπX", label: "KπX" },
+      { type: "shape", value: "PI", label: "π" },
+      { type: "shape", value: "AFRICA", label: "AFRIQUE" },
+      { type: "shape", value: "EUROPE", label: "EUROPE" },
+      { type: "text", value: "FLUID", label: "FLUID" }
+    ];
+    let seqIdx = 0;
+    if (!reducedMotion) {
+      setInterval(() => {
+        if (hoverLocked) return;
+        seqIdx = (seqIdx + 1) % portalSeq.length;
+        setSpec(portalSeq[seqIdx]);
+      }, 7500);
+    }
+
+    function smoothstep(edge0, edge1, x) {
+      const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+      return t * t * (3 - 2 * t);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      const style = getComputedStyle(html);
+      const rgb = style.getPropertyValue("--pi-rgb").trim() || "224, 224, 228";
+      const islandAlpha = parseFloat(style.getPropertyValue("--pi-alpha")) || 0.25;
+      const coastAlpha  = parseFloat(style.getPropertyValue("--pi-coast-alpha")) || 0.14;
+
+      // True Full-Clearing Tide:
+      // Approaching any edge (within 38% of viewport) drives that side's tide smoothly to 1.0,
+      // COMPLETELY emptying that border's peninsula cleanly to 0!
+      const tLeft   = mouse.active ? smoothstep(0.40, 0.14, mouse.nx) : 0;
+      const tRight  = mouse.active ? smoothstep(0.60, 0.86, mouse.nx) : 0;
+      const tTop    = mouse.active ? smoothstep(0.38, 0.12, mouse.ny) : 0;
+      const tBottom = mouse.active ? smoothstep(0.62, 0.88, mouse.ny) : 0;
+
+      // Fast clean ebb, gentle organic flood return
+      tide.left   += (tLeft   - tide.left)   * (tLeft   > tide.left   ? 0.22 : 0.08);
+      tide.right  += (tRight  - tide.right)  * (tRight  > tide.right  ? 0.22 : 0.08);
+      tide.top    += (tTop    - tide.top)    * (tTop    > tide.top    ? 0.22 : 0.08);
+      tide.bottom += (tBottom - tide.bottom) * (tBottom > tide.bottom ? 0.22 : 0.08);
+
+      ctx.font = `500 ${FONT_PX}px "JetBrains Mono", monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      const ox = CELL * 0.5;
+      const oy = CELL * 0.5;
+      const aspect = H / Math.max(1, W);
+
+      for (let r = 0; r < ROWS; r++) {
+        const ny = r / Math.max(1, ROWS - 1);
+        const y = r * CELL + oy;
+        for (let c = 0; c < COLS; c++) {
+          const idx = r * COLS + c;
+          let target = targetIsland[idx];
+          let coastFlag = 0;
+
+          if (target <= 0 && targetCoast[idx] > 0) {
+            coastFlag = 1;
+            target = targetCoast[idx];
+
+            const nx = c / Math.max(1, COLS - 1);
+            // Edge-side clearing (completely wipes the approached border's peninsula!)
+            let mask = 0;
+            if (tide.left > 0.01 && nx < 0.42) {
+              // Spread along vertical axis weighted toward cursor Y, full clear near cursor
+              const ySpan = 1 - Math.min(1, Math.abs(ny - mouse.ny) * 0.9);
+              mask = Math.max(mask, tide.left * (0.65 + 0.55 * ySpan) * smoothstep(0.42, 0.18, nx));
+            }
+            if (tide.right > 0.01 && nx > 0.58) {
+              const ySpan = 1 - Math.min(1, Math.abs(ny - mouse.ny) * 0.9);
+              mask = Math.max(mask, tide.right * (0.65 + 0.55 * ySpan) * smoothstep(0.58, 0.82, nx));
+            }
+            if (tide.top > 0.01 && ny < 0.42) {
+              const xSpan = 1 - Math.min(1, Math.abs(nx - mouse.nx) * 0.9);
+              mask = Math.max(mask, tide.top * (0.65 + 0.55 * xSpan) * smoothstep(0.42, 0.18, ny));
+            }
+            if (tide.bottom > 0.01 && ny > 0.58) {
+              const xSpan = 1 - Math.min(1, Math.abs(nx - mouse.nx) * 0.9);
+              mask = Math.max(mask, tide.bottom * (0.65 + 0.55 * xSpan) * smoothstep(0.58, 0.82, ny));
+            }
+
+            // Crisp local sea-clearing bubble around cursor over any peninsula
+            if (mouse.active) {
+              const d = Math.hypot(nx - mouse.nx, (ny - mouse.ny) * aspect);
+              if (d < 0.24) {
+                mask = Math.max(mask, smoothstep(0.24, 0.08, d) * 1.25);
+              }
+            }
+
+            target = Math.max(0, target * (1 - Math.min(1, mask * 1.35)));
+          }
+
+          const speed = target < curVal[idx] ? 0.22 : 0.10;
+          curVal[idx] += (target - curVal[idx]) * speed;
+          if (target > 0.02) isCoastCell[idx] = coastFlag;
+
+          const v = curVal[idx];
+          if (v > 0.02) {
+            const isCoast = isCoastCell[idx] === 1;
+            const base = isCoast
+              ? (shoreMode === "sharp" ? islandAlpha * 0.88 : coastAlpha)
+              : islandAlpha;
+            const weight = (isCoast && shoreMode === "sharp") ? 1.0 : tileWeight[idx];
+            const alpha = Math.min(0.68, v * base * weight);
+            ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+            ctx.fillText("π", Math.round(c * CELL + ox), Math.round(y));
+          }
+        }
+      }
+
+      if (!reducedMotion) requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    draw();
+  </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import catalog from "../k-ui/pi-catalog.json";
+import site from "../../content/site.json";
+import profile from "../../content/profile.json";
+
+const marks = catalog.marks as Record<string, Record<string, string>>;
+const asciiBanner = marks[profile.asciiMark.key]?.[profile.asciiMark.size] || "";
+const firstStep = profile.timeline[0];
+---
+<BaseLayout
+  title={profile.title}
+  description={profile.description}
+  defaultTheme={profile.defaultTheme as "dark" | "light"}
+  piDefault={profile.piDefault}
+  piCycle={profile.piCycle}
+  footerLabel={site.footerProfile}
+  currentPath="/kpihx"
+  brandIcon="brand-hood"
+>
+  <section class="k-hero" data-pi-section={profile.piDefault}>
+    <pre class="k-ascii-mark" aria-label={profile.title}>{asciiBanner}</pre>
+    <h1 class="k-h1">{profile.hero.heading}</h1>
+    <p class="k-lead">{profile.hero.lead}</p>
+    <div class="k-actions">
+      <a class="k-btn k-btn-primary" href={profile.hero.primaryAction.href}>
+        {profile.hero.primaryAction.label}
+      </a>
+      <a class="k-btn" href={profile.hero.secondaryAction.href}>
+        {profile.hero.secondaryAction.label}
+      </a>
+    </div>
+  </section>
+
+  <section class="k-section" id="parcours" data-pi-section="shape:africa">
+    <div class="k-sec-head">
+      <h2 class="k-h2">Parcours</h2>
+    </div>
+
+    <div class="k-timeline" id="k-timeline">
+      {profile.timeline.map((step, idx) => (
+        <div
+          class="k-step"
+          tabindex="0"
+          data-active={idx === 0 ? "true" : "false"}
+          data-pi={step.pi}
+          data-name={step.name}
+          data-detail={step.detail}
+        >
+          <div class="k-step-date">{step.date}</div>
+          <div class="k-step-dot"></div>
+          <div class="k-step-name">{step.name}</div>
+        </div>
+      ))}
+    </div>
+
+    <div class="k-step-detail" id="k-step-detail">
+      <span><strong>{firstStep.name}</strong> - {firstStep.detail}</span>
+    </div>
+  </section>
+
+  <section class="k-section" id="principes" data-pi-section="shape:pi">
+    <div class="k-sec-head">
+      <h2 class="k-h2">Principes</h2>
+    </div>
+
+    <div class="k-axioms">
+      {profile.principles.map((item) => (
+        <div class="k-axiom" tabindex="0" data-pi={item.pi}>
+          <div class="k-axiom-title">{item.title}</div>
+          <div class="k-axiom-sub">{item.summary}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const steps = Array.from(document.querySelectorAll<HTMLElement>(".k-step"));
+    const detailEl = document.getElementById("k-step-detail");
+
+    function activate(step: HTMLElement) {
+      steps.forEach((s) => s.setAttribute("data-active", s === step ? "true" : "false"));
+      if (detailEl) {
+        const name = step.dataset.name || "";
+        const detail = step.dataset.detail || "";
+        detailEl.innerHTML = `<span><strong>${name}</strong> - ${detail}</span>`;
+      }
+    }
+
+    steps.forEach((step) => {
+      step.addEventListener("mouseenter", () => activate(step));
+      step.addEventListener("focus", () => activate(step));
+      step.addEventListener("click", () => activate(step));
+    });
+  </script>
+</BaseLayout>

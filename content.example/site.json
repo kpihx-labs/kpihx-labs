@@ -1,0 +1,13 @@
+{
+  "brand": "example-labs.org",
+  "footerPortal": "Example Labs",
+  "footerProfile": "Example",
+  "lang": "en",
+  "nav": [
+    { "label": "Portal", "href": "/" },
+    { "label": "Profile", "href": "/kpihx" }
+  ],
+  "socials": [
+    { "name": "GitHub", "icon": "github", "href": "https://github.com/example" }
+  ]
+}
