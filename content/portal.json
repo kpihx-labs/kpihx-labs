@@ -4,7 +4,7 @@
   "defaultTheme": "dark",
   "asciiMark": { "key": "KPIHX-LABS", "size": "S8" },
   "piDefault": "text:KπX-Labs",
-  "piCycle": "text:KπX-Labs,shape:bulb,shape:pi,text:KπX,shape:kpihx-hood",
+  "piCycle": "text:KπX-Labs,shape:bulb,shape:pi,text:KπX,shape:kpihx-hood,shape:cameroon,shape:africa,shape:world,shape:globe",
   "hero": {
     "heading": "Des systèmes souverains à l'intelligence ambiante.",
     "lead": "Infrastructure auto-hébergée, outils open-source et recherche indépendante.",
