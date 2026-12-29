@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>:root{--logo-ink:#050c12;--logo-accent:#1d6f96}@media(prefers-color-scheme:dark){:root{--logo-ink:#ffffff;--logo-accent:#d4a15e}}</style>
+  <!-- KπX-Labs: Architectural neural-graph lightbulb (2-token adaptive SVG) -->
+  <g stroke="var(--logo-ink, currentColor)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 47h18M25.5 52.5h13M28.5 57.5h7"/>
+    <path d="M32 7C20.4 7 12 15.6 12 26.5c0 7 3.8 11.4 7.5 15.6 1.5 1.7 2.5 3.1 2.8 4.9h19.4c.3-1.8 1.3-3.2 2.8-4.9C48.2 37.9 52 33.5 52 26.5 52 15.6 43.6 7 32 7Z"/>
+    <!-- Neural stems -->
+    <path d="M28.5 47v-9l-5-4.5M35.5 47v-9l5-4.5M32 47V31"/>
+  </g>
+  <!-- Neural graph edges & nodes in surgical accent -->
+  <g stroke="var(--logo-accent, #d4a15e)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23.5 23.5 32 16l8.5 7.5-3.5 9.5H27l-3.5-9.5Z"/>
+    <path d="M23.5 23.5 37 33M40.5 23.5 27 33M32 16v15"/>
+  </g>
+  <g fill="var(--logo-accent, #d4a15e)">
+    <circle cx="32" cy="16" r="2.4"/>
+    <circle cx="23.5" cy="23.5" r="2.2"/>
+    <circle cx="40.5" cy="23.5" r="2.2"/>
+    <circle cx="27" cy="33" r="2.2"/>
+    <circle cx="37" cy="33" r="2.2"/>
+    <circle cx="32" cy="26" r="2.5"/>
+  </g>
+</svg>

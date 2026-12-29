@@ -78,11 +78,11 @@
       "pi": "text:HypeHorizon"
     },
     {
-      "title": "k-ui",
-      "summary": "Noyau visuel monochrome partagé entre web, slides et documents.",
-      "detail": "Tokens CSS · LaTeX · Python · moteur π",
-      "href": "https://github.com/kpihx-labs/k-ui",
-      "pi": "shape:pi"
+      "title": "Skills & Kernel",
+      "summary": "Architecture modulaire de savoir-faire : systèmes, documents, présentations et interfaces.",
+      "detail": "Déclinaisons k-fluid · k-ui · k-presentation · k-tex",
+      "href": "https://github.com/kpihx-labs",
+      "pi": "shape:bulb"
     }
   ],
   "registries": [
