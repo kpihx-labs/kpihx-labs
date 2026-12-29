@@ -2,6 +2,8 @@
 import "../k-ui/tokens.css";
 import "../k-ui/primitives.css";
 import { renderIcon } from "../k-ui/icons";
+import labsLogo from "../k-ui/logos/labs.svg?raw";
+import kpihxLogo from "../k-ui/logos/kpihx.svg?raw";
 import site from "../../content/site.json";
 
 export interface Props {
@@ -30,7 +32,7 @@ const sunIcon = renderIcon("sun", 16);
 const moonIcon = renderIcon("moon", 16);
 const menuIcon = renderIcon("menu", 17);
 const closeIcon = renderIcon("close", 17);
-const headerMark = renderIcon(brandIcon, 20);
+const headerMark = brandIcon === "brand-hood" ? kpihxLogo : labsLogo;
 ---
 <!doctype html>
 <html lang={site.lang} data-theme={defaultTheme} data-default-theme={defaultTheme}>
@@ -161,7 +163,16 @@ const headerMark = renderIcon(brandIcon, 20);
     .k-brand-icon {
       display: inline-flex;
       align-items: center;
-      color: var(--k-accent);
+      width: 22px;
+      height: 22px;
+      --logo-ink: var(--k-text-primary);
+      --logo-accent: var(--k-accent);
+      color: var(--k-text-primary);
+    }
+    .k-brand-icon :global(svg) {
+      width: 22px;
+      height: 22px;
+      display: block;
     }
   </style>
 

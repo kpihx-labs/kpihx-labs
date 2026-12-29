@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- HypeHorizon: Precision geometric horizon + rising sun rays (zero generic AI purple/orange) -->
+  <g stroke="var(--logo-ink, currentColor)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Horizon line -->
+    <path d="M7 36h50"/>
+    <!-- Calm perspective reflection waves below horizon -->
+    <path d="M13 43h38"/>
+    <path d="M20 49.5h24"/>
+    <path d="M27 56h10"/>
+    <!-- Geometric outer sun rays -->
+    <path d="M32 9v8M16.5 15.5l5.5 5.5M47.5 15.5 42 21M9.5 28h7.5M47 28h7.5"/>
+  </g>
+  <!-- Rising half-sun core in surgical accent -->
+  <path d="M20 36a12 12 0 0 1 24 0" stroke="var(--logo-accent, #1d6f96)" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M25.5 36a6.5 6.5 0 0 1 13 0" fill="var(--logo-accent, #1d6f96)"/>
+</svg>
