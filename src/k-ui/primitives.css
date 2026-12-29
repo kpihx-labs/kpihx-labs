@@ -388,6 +388,11 @@ html, body {
   transform: translateY(-1px);
 }
 
+.k-card:hover,
+.k-card:focus-visible {
+  border-color: var(--k-accent);
+}
+
 .k-card-top {
   display: flex;
   align-items: center;
