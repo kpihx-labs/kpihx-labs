@@ -3,12 +3,8 @@ include:
     file: '/assets/ci-templates/docker-compose.yml'
 
 variables:
-  CI_RUNNER_TAG: "kpihx-pve-debian"
   FLUID_CARRIERS: "kpihx-pve-debian,kpihx-ubuntu"
   FLUID_STACK: "kpihx-labs"
-  FLUID_PLACEMENT: "single-writer"
-  FLUID_REPLICATION_MODE: "none"
   FLUID_HEALTH_CONTAINER: "kpihx-portal"
   FLUID_DESCRIPTION: "KpihX-Labs portal (kpihx-labs.com)"
   COMPOSE_PROJECT: "fluid-kpihx-labs"
-  COMPOSE_FILE: "docker-compose.yml"
