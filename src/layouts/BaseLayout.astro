@@ -85,7 +85,7 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
 
   <header class="k-header">
     <div class="k-header-inner">
-      <a class="k-brand" href="/">
+      <a class="k-brand" href="/" data-pi-transition="text:LABS">
         <span class="k-brand-icon" set:html={headerMark} />
         <span>{site.brand}</span>
       </a>
@@ -96,6 +96,7 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
             <a
               href={item.href}
               aria-current={currentPath === item.href ? "page" : undefined}
+              data-pi-transition={item.href === "/kpihx" ? "shape:kpihx-hood" : "text:LABS"}
             >
               {item.label}
             </a>
@@ -152,7 +153,7 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
   <div class="k-drawer-backdrop" id="k-drawer-backdrop" data-open="false"></div>
   <aside class="k-drawer" id="k-drawer" data-open="false" aria-label="Mobile menu">
     <div class="k-drawer-head">
-      <a class="k-brand" href="/">
+      <a class="k-brand" href="/" data-pi-transition="text:LABS">
         <span class="k-brand-icon" set:html={headerMark} />
         <span>{site.brand}</span>
       </a>
@@ -165,6 +166,7 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
         <a
           href={item.href}
           aria-current={currentPath === item.href ? "page" : undefined}
+          data-pi-transition={item.href === "/kpihx" ? "shape:kpihx-hood" : "text:LABS"}
         >
           {item.label}
         </a>
@@ -195,11 +197,20 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
 
   <script>
     import { initPiField } from "../k-ui/pi-field";
+    import { initPiTransitions } from "../k-ui/pi-transition.js";
 
     const canvas = document.getElementById("pi-canvas") as HTMLCanvasElement | null;
     if (canvas) {
       initPiField({ canvas, shapesBaseUrl: "/shapes" });
     }
+    initPiTransitions({
+      durationMs: 680,
+      setSpec: (spec: string) => {
+        // Trigger pi-field hover morph via synthetic focus/pointer on a hidden trigger if needed
+        const target = document.querySelector(`[data-pi="${spec}"], [data-pi-transition="${spec}"]`);
+        if (target) target.dispatchEvent(new MouseEvent("mouseenter", { bubbles: true }));
+      },
+    });
 
     // Intuitive Icon Theme Switcher
     const toggleBtn = document.getElementById("k-theme-toggle");

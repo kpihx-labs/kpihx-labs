@@ -27,7 +27,7 @@ const cardLogos: Record<string, string> = { "sciencurious.svg": sciencuriousLogo
     <h1 class="k-h1">{portal.hero.heading}</h1>
     <p class="k-lead">{portal.hero.lead}</p>
     <div class="k-actions">
-      <a class="k-btn k-btn-primary" href={portal.hero.primaryAction.href}>
+      <a class="k-btn k-btn-primary" href={portal.hero.primaryAction.href} data-pi="shape:kpihx-hood" data-pi-transition="shape:kpihx-hood">
         {portal.hero.primaryAction.label}
       </a>
       <a class="k-btn" href={portal.hero.secondaryAction.href}>
@@ -49,6 +49,7 @@ const cardLogos: Record<string, string> = { "sciencurious.svg": sciencuriousLogo
           target={item.href.startsWith("http") ? "_blank" : undefined}
           rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
           data-pi={item.pi}
+          data-pi-transition={item.pi}
         >
           <div class="k-card-top">
             <h3>{item.title}</h3>
@@ -82,6 +83,7 @@ const cardLogos: Record<string, string> = { "sciencurious.svg": sciencuriousLogo
           target={slide.href.startsWith("http") ? "_blank" : undefined}
           rel={slide.href.startsWith("http") ? "noopener noreferrer" : undefined}
           data-pi={slide.pi}
+          data-pi-transition={slide.pi}
         >
           <div class="k-card-top">
             <div class="k-card-heading">
