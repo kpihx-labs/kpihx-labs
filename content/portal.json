@@ -4,7 +4,7 @@
   "defaultTheme": "dark",
   "asciiMark": { "key": "KPIHX-LABS", "size": "S8" },
   "piDefault": "text:KπX-Labs",
-  "piCycle": "text:KπX-Labs,shape:bulb,shape:pi,text:KπX,shape:kpihx-hood,shape:cameroon,shape:africa,shape:world,shape:globe",
+  "piCycle": "text:KπX-Labs,shape:bulb,text:FLUID,text:AI,shape:pi,shape:world",
   "hero": {
     "heading": "Reducing friction between ideas and reality.",
     "lead": "Self-hosted infrastructure, open-source tools, independent research.",

@@ -3,8 +3,8 @@
   "description": "Ideas & System Architect...",
   "defaultTheme": "light",
   "asciiMark": { "key": "KPIHX", "size": "S8" },
-  "piDefault": "shape:kpihx-hood",
-  "piCycle": "shape:kpihx-hood,shape:bulb,shape:pi,text:KπX,shape:cameroon,shape:africa,shape:world,shape:globe",
+  "piDefault": "text:KπX",
+  "piCycle": "text:KπX,shape:kpihx-hood,shape:pi,shape:cameroon,shape:africa,shape:globe",
   "hero": {
     "heading": "Ivann Harold Kamdem",
     "lead": "Ideas & System Architect...",

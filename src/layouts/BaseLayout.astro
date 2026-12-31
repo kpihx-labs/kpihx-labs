@@ -85,7 +85,7 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
 
   <header class="k-header">
     <div class="k-header-inner">
-      <a class="k-brand" href="/" data-pi-transition="text:LABS">
+      <a class="k-brand" href="/" data-pi-transition="text:KπX-Labs">
         <span class="k-brand-icon" set:html={headerMark} />
         <span>{site.brand}</span>
       </a>
@@ -96,7 +96,7 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
             <a
               href={item.href}
               aria-current={currentPath === item.href ? "page" : undefined}
-              data-pi-transition={item.href === "/kpihx" ? "shape:kpihx-hood" : "text:LABS"}
+              data-pi-transition={item.href === "/kpihx" ? "text:KπX" : "text:KπX-Labs"}
             >
               {item.label}
             </a>
@@ -153,7 +153,7 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
   <div class="k-drawer-backdrop" id="k-drawer-backdrop" data-open="false"></div>
   <aside class="k-drawer" id="k-drawer" data-open="false" aria-label="Mobile menu">
     <div class="k-drawer-head">
-      <a class="k-brand" href="/" data-pi-transition="text:LABS">
+      <a class="k-brand" href="/" data-pi-transition="text:KπX-Labs">
         <span class="k-brand-icon" set:html={headerMark} />
         <span>{site.brand}</span>
       </a>
@@ -196,52 +196,87 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
   </style>
 
   <script>
-    import { initPiField } from "../k-ui/pi-field";
+    import { initPiField, setPiSpec, resumePiField, setPiCycle } from "../k-ui/pi-field.js";
     import { initPiTransitions } from "../k-ui/pi-transition.js";
 
     const canvas = document.getElementById("pi-canvas") as HTMLCanvasElement | null;
     if (canvas) {
-      initPiField({ canvas, shapesBaseUrl: "/shapes" });
-    }
-    initPiTransitions({
-      durationMs: 680,
-      setSpec: (spec: string) => {
-        // Trigger pi-field hover morph via synthetic focus/pointer on a hidden trigger if needed
-        const target = document.querySelector(`[data-pi="${spec}"], [data-pi-transition="${spec}"]`);
-        if (target) target.dispatchEvent(new MouseEvent("mouseenter", { bubbles: true }));
-      },
-    });
-
-    // Intuitive Icon Theme Switcher
-    const toggleBtn = document.getElementById("k-theme-toggle");
-    toggleBtn?.addEventListener("click", () => {
-      const html = document.documentElement;
-      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      html.setAttribute("data-theme", next);
-      try {
-        localStorage.setItem("pi-ui-theme", next);
-      } catch {}
-    });
-
-    // Responsive Mobile Drawer
-    const openBtn = document.getElementById("k-menu-open");
-    const closeBtn = document.getElementById("k-menu-close");
-    const drawer = document.getElementById("k-drawer");
-    const backdrop = document.getElementById("k-drawer-backdrop");
-
-    function setDrawer(open: boolean) {
-      const val = open ? "true" : "false";
-      drawer?.setAttribute("data-open", val);
-      backdrop?.setAttribute("data-open", val);
-      openBtn?.setAttribute("aria-expanded", val);
+      initPiField({ canvas, shapesBaseUrl: "/shapes", logosBaseUrl: "/logos" });
     }
 
-    openBtn?.addEventListener("click", () => setDrawer(true));
-    closeBtn?.addEventListener("click", () => setDrawer(false));
-    backdrop?.addEventListener("click", () => setDrawer(false));
-    drawer?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
+    function bindChrome() {
+      const toggleBtn = document.getElementById("k-theme-toggle");
+      if (toggleBtn && !(toggleBtn as any)._piBound) {
+        (toggleBtn as any)._piBound = true;
+        toggleBtn.addEventListener("click", () => {
+          const html = document.documentElement;
+          const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          html.setAttribute("data-theme", next);
+          try {
+            localStorage.setItem("pi-ui-theme", next);
+          } catch {}
+        });
+      }
+
+      const openBtn = document.getElementById("k-menu-open");
+      const closeBtn = document.getElementById("k-menu-close");
+      const drawer = document.getElementById("k-drawer");
+      const backdrop = document.getElementById("k-drawer-backdrop");
+
+      function setDrawer(open: boolean) {
+        const val = open ? "true" : "false";
+        drawer?.setAttribute("data-open", val);
+        backdrop?.setAttribute("data-open", val);
+        openBtn?.setAttribute("aria-expanded", val);
+      }
+
+      if (openBtn && !(openBtn as any)._piBound) {
+        (openBtn as any)._piBound = true;
+        openBtn.addEventListener("click", () => setDrawer(true));
+      }
+      if (closeBtn && !(closeBtn as any)._piBound) {
+        (closeBtn as any)._piBound = true;
+        closeBtn.addEventListener("click", () => setDrawer(false));
+      }
+      if (backdrop && !(backdrop as any)._piBound) {
+        (backdrop as any)._piBound = true;
+        backdrop.addEventListener("click", () => setDrawer(false));
+      }
+      drawer?.querySelectorAll("a").forEach((a) => {
+        if (!(a as any)._piBound) {
+          (a as any)._piBound = true;
+          a.addEventListener("click", () => setDrawer(false));
+        }
+      });
+
+      const track = document.getElementById("k-carousel");
+      const prev = document.getElementById("k-car-prev");
+      const nextBtn = document.getElementById("k-car-next");
+      const step = () => Math.max(260, (track?.clientWidth || 500) * 0.52);
+      if (prev && !(prev as any)._piBound) {
+        (prev as any)._piBound = true;
+        prev.addEventListener("click", () => track?.scrollBy({ left: -step(), behavior: "smooth" }));
+      }
+      if (nextBtn && !(nextBtn as any)._piBound) {
+        (nextBtn as any)._piBound = true;
+        nextBtn.addEventListener("click", () => track?.scrollBy({ left: step(), behavior: "smooth" }));
+      }
+    }
+
+    bindChrome();
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setDrawer(false);
+      if (e.key === "Escape") {
+        document.getElementById("k-drawer")?.setAttribute("data-open", "false");
+        document.getElementById("k-drawer-backdrop")?.setAttribute("data-open", "false");
+      }
+    });
+
+    initPiTransitions({
+      setSpec: setPiSpec,
+      resumeSpec: resumePiField,
+      setCycle: setPiCycle,
+      morphMs: 1150,
+      onAfterSwap: bindChrome,
     });
   </script>
 </body>
