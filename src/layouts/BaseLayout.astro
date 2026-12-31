@@ -49,13 +49,28 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script is:inline>
     (function () {
-      try {
-        var key = "kui-theme:" + location.pathname;
-        var saved = localStorage.getItem(key);
-        if (saved === "dark" || saved === "light") {
-          document.documentElement.setAttribute("data-theme", saved);
+      var KEY = "pi-ui-theme";
+      var root = document.documentElement;
+      var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      function readSaved() {
+        try {
+          var saved = localStorage.getItem(KEY);
+          return saved === "dark" || saved === "light" ? saved : null;
+        } catch (e) {
+          return null;
         }
-      } catch (e) {}
+      }
+      function osTheme() {
+        return mq && !mq.matches ? "light" : "dark";
+      }
+      root.setAttribute("data-theme", readSaved() || osTheme());
+      if (mq) {
+        var onOsChange = function () {
+          if (!readSaved()) root.setAttribute("data-theme", osTheme());
+        };
+        if (mq.addEventListener) mq.addEventListener("change", onOsChange);
+        else if (mq.addListener) mq.addListener(onOsChange);
+      }
     })();
   </script>
 </head>
@@ -193,7 +208,7 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
       const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
       html.setAttribute("data-theme", next);
       try {
-        localStorage.setItem("kui-theme:" + location.pathname, next);
+        localStorage.setItem("pi-ui-theme", next);
       } catch {}
     });
 
