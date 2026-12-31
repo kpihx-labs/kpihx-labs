@@ -198,14 +198,17 @@ html, body {
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(300px, 82vw);
+  width: min(300px, 84vw);
   z-index: 50;
-  background: var(--k-bg-raised);
-  border-left: 1px solid var(--k-border-strong);
-  padding: 20px;
+  background: color-mix(in srgb, var(--k-bg-root) 92%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-left: 1px solid var(--k-border-subtle);
+  padding: 18px 16px 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.36);
   transform: translateX(100%);
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -218,35 +221,59 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 12px;
+  padding: 2px 4px 14px;
   border-bottom: 1px solid var(--k-border-subtle);
 }
 
 .k-drawer-nav {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
-.k-drawer-nav a {
+.k-drawer-nav a,
+.k-drawer-nav button {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
   font-family: var(--k-font-mono);
-  font-size: 14px;
-  color: var(--k-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--k-text-secondary);
+  background: transparent;
   text-decoration: none;
-  padding: 12px 10px;
+  padding: 10px 12px;
   border-radius: var(--k-radius-sm);
   border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .k-drawer-nav a:hover,
-.k-drawer-nav a[aria-current="page"] {
+.k-drawer-nav button:hover {
+  color: var(--k-text-primary);
+  background: var(--k-bg-surface);
+}
+
+.k-drawer-nav a[aria-current="page"],
+.k-drawer-nav button.active {
+  color: var(--k-text-primary);
   background: var(--k-bg-surface);
   border-color: var(--k-border-subtle);
+  box-shadow: inset 2px 0 0 var(--k-accent);
 }
 
 @media (max-width: 680px) {
   .k-nav { display: none; }
   .k-menu-toggle { display: inline-flex; }
+  .k-header .k-icon-btn { width: 44px; height: 44px; }
 }
 
 /* ============================================================================

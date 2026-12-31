@@ -152,10 +152,10 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
   <div class="k-drawer-backdrop" id="k-drawer-backdrop" data-open="false"></div>
   <aside class="k-drawer" id="k-drawer" data-open="false" aria-label="Mobile menu">
     <div class="k-drawer-head">
-      <span class="k-brand">
+      <a class="k-brand" href="/">
         <span class="k-brand-icon" set:html={headerMark} />
         <span>{site.brand}</span>
-      </span>
+      </a>
       <button type="button" class="k-icon-btn" id="k-menu-close" aria-label="Close menu">
         <span set:html={closeIcon} />
       </button>
