@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>π Morph Lab - KπX-Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="dark"] {
+      --k-bg-root: #040405;
+      --k-bg-gradient:
+        radial-gradient(ellipse 75% 62% at 14% 12%, rgba(255,255,255,0.038) 0%, rgba(255,255,255,0.012) 46%, transparent 72%),
+        radial-gradient(ellipse 72% 68% at 88% 20%, rgba(255,255,255,0.024) 0%, transparent 66%),
+        linear-gradient(160deg, #0e0e11 0%, #08080a 32%, #050506 66%, #030304 100%);
+      --k-bg-surface: rgba(255,255,255,0.036);
+      --k-bg-raised: rgba(255,255,255,0.075);
+      --k-border-subtle: rgba(255,255,255,0.09);
+      --k-border-strong: rgba(255,255,255,0.18);
+      --k-text-primary: #ffffff;
+      --k-text-secondary: #dcdce4;
+      --k-text-muted: #a6a6b0;
+      --k-accent: #d4a15e;
+      --k-pi-rgb: 238, 238, 246;
+      --k-pi-alpha: 0.22;
+      --k-btn-bg: #ffffff;
+      --k-btn-fg: #040405;
+    }
+    [data-theme="light"] {
+      --k-bg-root: #d7e7f2;
+      --k-bg-gradient:
+        radial-gradient(ellipse 72% 62% at 10% 12%, rgba(250,253,255,0.94) 0%, rgba(238,246,252,0.5) 48%, transparent 74%),
+        radial-gradient(ellipse 75% 70% at 92% 20%, rgba(164,198,220,0.44) 0%, transparent 68%),
+        linear-gradient(155deg, #f4f9fc 0%, #e2eff7 36%, #cde1ee 72%, #bcd6e7 100%);
+      --k-bg-surface: rgba(255,255,255,0.62);
+      --k-bg-raised: rgba(255,255,255,0.84);
+      --k-border-subtle: rgba(22,52,74,0.14);
+      --k-border-strong: rgba(22,52,74,0.28);
+      --k-text-primary: #050c12;
+      --k-text-secondary: #152a3a;
+      --k-text-muted: #355064;
+      --k-accent: #1d6f96;
+      --k-pi-rgb: 66, 138, 176;
+      --k-pi-alpha: 0.34;
+      --k-btn-bg: #050c12;
+      --k-btn-fg: #f4f9fc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background-color: var(--k-bg-root);
+      background-image: var(--k-bg-gradient);
+      background-attachment: fixed;
+      color: var(--k-text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: clip;
+    }
+    #pi-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .lab-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 12px clamp(16px, 3vw, 32px);
+      background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--k-bg-root) 78%, transparent) 12%, color-mix(in srgb, var(--k-bg-root) 86%, transparent) 50%, color-mix(in srgb, var(--k-bg-root) 78%, transparent) 88%, transparent 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--k-border-subtle);
+    }
+    .bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .bar-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--k-text-muted);
+      margin-right: 4px;
+    }
+    .pill {
+      appearance: none;
+      background: var(--k-bg-surface);
+      color: var(--k-text-secondary);
+      border: 1px solid var(--k-border-subtle);
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .pill:hover {
+      border-color: var(--k-border-strong);
+      color: var(--k-text-primary);
+    }
+    .pill.active {
+      background: var(--k-bg-raised);
+      border-color: var(--k-accent);
+      color: var(--k-text-primary);
+    }
+    .hero-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: clamp(56px, 9vh, 96px) clamp(20px, 4vw, 40px) 72px;
+    }
+    .k-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--k-accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      max-width: 18ch;
+      margin-bottom: 16px;
+    }
+    .lead {
+      font-size: 16px;
+      color: var(--k-text-secondary);
+      max-width: 52ch;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 56px;
+    }
+    .btn-primary {
+      background: var(--k-btn-bg);
+      color: var(--k-btn-fg);
+      border: 1px solid var(--k-btn-bg);
+      border-radius: 4px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      background: var(--k-bg-surface);
+      color: var(--k-text-primary);
+      border: 1px solid var(--k-border-subtle);
+      border-radius: 4px;
+      padding: 10px 18px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--k-bg-surface);
+      border: 1px solid var(--k-border-subtle);
+      border-radius: 8px;
+      padding: 18px;
+      backdrop-filter: blur(4px);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .card:hover {
+      border-color: var(--k-accent);
+      background: var(--k-bg-raised);
+    }
+    .card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 13.5px;
+      color: var(--k-text-muted);
+      line-height: 1.5;
+    }
+    .hud {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 30;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--k-text-muted);
+      background: var(--k-bg-surface);
+      border: 1px solid var(--k-border-subtle);
+      border-radius: 4px;
+      padding: 6px 10px;
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="pi-canvas" aria-hidden="true"></canvas>
+
+  <header class="lab-bar">
+    <div class="bar-group" id="mode-group">
+      <span class="bar-label">Focus BG (M1 Flux Fluide)</span>
+      <button class="pill active" data-fmode="v1">V1 · Coins Nets</button>
+      <button class="pill" data-fmode="v2">V2 · Coins Dégradés</button>
+      <button class="pill" data-fmode="v3">V3 · Périmètre Dégradé</button>
+      <button class="pill" data-fmode="off">OFF</button>
+    </div>
+
+    <div class="bar-group" id="shape-group">
+      <span class="bar-label">Motif</span>
+      <button class="pill active" data-shape="shape:bulb">Ampoule</button>
+      <button class="pill" data-shape="shape:pi">π</button>
+      <button class="pill" data-shape="shape:kpihx-hood">Capuche</button>
+      <button class="pill" data-shape="shape:africa">Afrique</button>
+      <button class="pill" data-shape="shape:europe">Europe</button>
+      <button class="pill" data-shape="text:KπX-Labs">KπX-Labs</button>
+    </div>
+
+    <div class="bar-group">
+      <button class="pill active" id="btn-cycle">Auto: ON</button>
+      <button class="pill" id="btn-speed">Vitesse: Normale</button>
+      <button class="pill" id="btn-theme">L1 Brume</button>
+    </div>
+  </header>
+
+  <main class="hero-shell">
+    <div class="k-eyebrow" id="mode-caption">M1 · Flux Fluide - les mêmes π voyagent le long d'arcs organiques</div>
+    <h1>Des systèmes souverains à l'intelligence ambiante.</h1>
+    <p class="lead">Survole les cartes ci-dessous ou clique un motif en haut pour voir les mêmes glyphes π se déplacer et se réorganiser en temps réel.</p>
+    <div class="actions">
+      <button class="btn-primary" id="btn-next">Motif suivant</button>
+      <button class="btn-ghost" data-hover-shape="shape:kpihx-hood">Ouvrir /kpihx</button>
+    </div>
+
+    <section class="grid">
+      <article class="card" tabindex="0" data-hover-shape="shape:bulb">
+        <h3>KπX-Labs</h3>
+        <p>Architecture souveraine et laboratoire open-source.</p>
+      </article>
+      <article class="card" tabindex="0" data-hover-shape="shape:africa">
+        <h3>Racines</h3>
+        <p>De l'Afrique à l'Europe, rigueur et bâtisseurs.</p>
+      </article>
+      <article class="card" tabindex="0" data-hover-shape="shape:europe">
+        <h3>École Polytechnique</h3>
+        <p>X24 · systèmes, IA ambiante et infrastructure.</p>
+      </article>
+      <article class="card" tabindex="0" data-hover-shape="shape:pi">
+        <h3>Projet π</h3>
+        <p>Mémoire vive et intelligence locale continue.</p>
+      </article>
+    </section>
+  </main>
+
+  <div class="hud" id="hud">particules: 0 · mode: spring</div>
+
+  <script>
+  (() => {
+    const canvas = document.getElementById('pi-canvas');
+    const ctx = canvas.getContext('2d');
+    const hud = document.getElementById('hud');
+    const caption = document.getElementById('mode-caption');
+
+    const CELL = 15;
+    const GLYPH = 13.5;
+    const COVERAGE_W = 0.72;
+    const COVERAGE_H = 0.72;
+
+    const CAPTIONS = {
+      v1: "V1 · Coins Nets - fond π 100% uniforme & fixe + équerres nettes aux 4 coins au focus",
+      v2: "V2 · Coins Dégradés - fond π 100% uniforme & fixe + coins nets qui s'estompent vers le centre des bords",
+      v3: "V3 · Périmètre Dégradé - fond π 100% uniforme & fixe + cadre complet fort aux coins et doux au milieu",
+      off: "OFF - fond π 100% uniforme & fixe, morphing M1 uniquement"
+    };
+
+    let mode = 'spring';
+    let frameMode = 'v1'; // 'v1' | 'v2' | 'v3' | 'off'
+    let hoveredRect = null;
+    let speedMult = 1.0;
+    let autoCycle = true;
+    const CYCLE = ['shape:bulb', 'shape:pi', 'shape:kpihx-hood', 'shape:africa', 'shape:europe', 'text:KπX-Labs'];
+    let cycleIdx = 0;
+    let currentSpec = CYCLE[0];
+
+    const svgCache = new Map();
+    const maskCache = new Map();
+
+    let W = 0, H = 0, DPR = 1;
+    let particles = [];
+    let morphStart = performance.now();
+    let morphDur = 1400;
+
+    function getThemeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const rgb = (cs.getPropertyValue('--k-pi-rgb') || '238, 238, 246').trim();
+      const alpha = parseFloat(cs.getPropertyValue('--k-pi-alpha') || '0.22');
+      return { rgb, alpha };
+    }
+
+    async function loadSvgPaths(name) {
+      if (svgCache.has(name)) return svgCache.get(name);
+      const res = await fetch(`./${name}.svg`);
+      const text = await res.text();
+      const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+      const svg = doc.querySelector('svg');
+      const vb = (svg?.getAttribute('viewBox') || '0 0 100 100').split(/[\s,]+/).map(Number);
+      const paths = Array.from(doc.querySelectorAll('path')).map(p => ({
+        d: p.getAttribute('d') || '',
+        fillRule: p.getAttribute('fill-rule') || 'evenodd'
+      })).filter(p => p.d);
+      const info = { vb, paths };
+      svgCache.set(name, info);
+      return info;
+    }
+
+    async function samplePoints(spec) {
+      const cols = Math.max(12, Math.floor(W / CELL));
+      const rows = Math.max(10, Math.floor(H / CELL));
+      const key = `${spec}@${cols}x${rows}`;
+      if (maskCache.has(key)) return maskCache.get(key);
+
+      const off = document.createElement('canvas');
+      off.width = cols;
+      off.height = rows;
+      const octx = off.getContext('2d');
+      octx.clearRect(0, 0, cols, rows);
+
+      const boxW = cols * COVERAGE_W;
+      const boxH = rows * COVERAGE_H;
+      const ox = (cols - boxW) / 2;
+      const oy = (rows - boxH) / 2;
+
+      if (spec.startsWith('shape:')) {
+        const name = spec.slice(6);
+        try {
+          const { vb, paths } = await loadSvgPaths(name);
+          const [, , vw, vh] = vb;
+          const scale = Math.min(boxW / vw, boxH / vh);
+          const tx = ox + (boxW - vw * scale) / 2 - vb[0] * scale;
+          const ty = oy + (boxH - vh * scale) / 2 - vb[1] * scale;
+          octx.save();
+          octx.translate(tx, ty);
+          octx.scale(scale, scale);
+          octx.fillStyle = '#fff';
+          for (const p of paths) {
+            const path2d = new Path2D(p.d);
+            octx.fill(path2d, p.fillRule === 'evenodd' ? 'evenodd' : 'nonzero');
+          }
+          octx.restore();
+        } catch (e) {
+          console.warn('SVG load failed:', name, e);
+        }
+      } else {
+        const label = spec.startsWith('text:') ? spec.slice(5) : spec;
+        octx.fillStyle = '#fff';
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+        let fs = Math.floor(boxH * 0.65);
+        octx.font = `700 ${fs}px "JetBrains Mono", monospace`;
+        const measured = octx.measureText(label).width || 1;
+        if (measured > boxW * 0.94) fs = Math.max(8, Math.floor(fs * (boxW * 0.94) / measured));
+        octx.font = `700 ${fs}px "JetBrains Mono", monospace`;
+        octx.fillText(label, cols / 2, rows / 2);
+      }
+
+      const data = octx.getImageData(0, 0, cols, rows).data;
+      const pts = [];
+      const padX = (W - cols * CELL) / 2 + CELL / 2;
+      const padY = (H - rows * CELL) / 2 + CELL / 2;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const a = data[(r * cols + c) * 4 + 3];
+          if (a > 96) {
+            pts.push({
+              x: padX + c * CELL,
+              y: padY + r * CELL,
+              w: 1.0
+            });
+          }
+        }
+      }
+      maskCache.set(key, pts);
+      return pts;
+    }
+
+    function spatialSort(pts) {
+      // Band-quantized spatial sort so matched particles travel along short coherent lanes
+      const cx = W / 2, cy = H / 2;
+      return pts.slice().sort((a, b) => {
+        if (mode === 'wave') {
+          const da = a.x * 1.0 + a.y * 0.35;
+          const db = b.x * 1.0 + b.y * 0.35;
+          return da - db;
+        }
+        if (mode === 'vortex') {
+          const aa = Math.atan2(a.y - cy, a.x - cx);
+          const ab = Math.atan2(b.y - cy, b.x - cx);
+          if (Math.abs(aa - ab) > 0.08) return aa - ab;
+          return Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy);
+        }
+        const bandA = Math.floor(a.y / (CELL * 3));
+        const bandB = Math.floor(b.y / (CELL * 3));
+        return bandA !== bandB ? bandA - bandB : a.x - b.x;
+      });
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    async function morphTo(spec) {
+      currentSpec = spec;
+      const targetRaw = await samplePoints(spec);
+      const targets = spatialSort(targetRaw);
+      const now = performance.now();
+
+      // Snapshot current live positions of active particles
+      const alive = particles.filter(p => p.role !== 'retire').map(p => ({
+        x: p.x, y: p.y, alpha: p.alpha
+      }));
+
+      if (alive.length === 0) {
+        // First paint: spawn directly on target grid
+        particles = targets.map((t, i) => ({
+          sx: t.x, sy: t.y,
+          tx: t.x, ty: t.y,
+          x: t.x, y: t.y,
+          sa: 0, ta: t.w, alpha: 0,
+          curl: 0, delay: (i / Math.max(1, targets.length)) * 220,
+          phase: (i * 0.37) % (Math.PI * 2),
+          role: 'keep'
+        }));
+        morphStart = now;
+        morphDur = 900 / speedMult;
+        hud.textContent = `particules: ${targets.length} · mode: ${mode} · motif: ${spec}`;
+        return;
+      }
+
+      const sources = spatialSort(alive);
+      const next = [];
+      const N = sources.length;
+      const M = targets.length;
+      const cx = W / 2, cy = H / 2;
+
+      for (let i = 0; i < M; i++) {
+        const t = targets[i];
+        // Map index proportionally so all particles reorganize fluidly (mitosis if M > N)
+        const sIdx = Math.min(N - 1, Math.floor((i * N) / M));
+        const s = sources[sIdx];
+        const dx = t.x - s.x;
+        const dy = t.y - s.y;
+        const dist = Math.hypot(dx, dy);
+
+        let delay = 0;
+        let curl = 0;
+        if (mode === 'spring') {
+          curl = ((i % 2 === 0 ? 1 : -1) * Math.min(72, dist * 0.22));
+          delay = Math.min(260, (dist / Math.max(W, 1)) * 240 + (i % 7) * 14);
+        } else if (mode === 'wave') {
+          const normX = Math.max(0, Math.min(1, s.x / Math.max(W, 1)));
+          delay = normX * 520;
+          curl = Math.sin(normX * Math.PI) * 28;
+        } else if (mode === 'vortex') {
+          const normR = Math.hypot(s.x - cx, s.y - cy) / Math.max(1, Math.hypot(cx, cy));
+          delay = normR * 320;
+          curl = 110;
+        }
+
+        next.push({
+          sx: s.x, sy: s.y,
+          tx: t.x, ty: t.y,
+          x: s.x, y: s.y,
+          sa: s.alpha, ta: t.w, alpha: s.alpha,
+          curl,
+          delay: delay / speedMult,
+          phase: (i * 0.41) % (Math.PI * 2),
+          role: 'keep'
+        });
+      }
+
+      // If N > M, gracefully merge extra source particles into nearby target particles
+      if (N > M && M > 0) {
+        const step = N / (N - M);
+        for (let k = 0; k < N - M; k++) {
+          const sIdx = Math.min(N - 1, Math.floor(k * step));
+          const s = sources[sIdx];
+          const t = targets[Math.min(M - 1, Math.floor((sIdx * M) / N))];
+          next.push({
+            sx: s.x, sy: s.y,
+            tx: t.x, ty: t.y,
+            x: s.x, y: s.y,
+            sa: s.alpha, ta: 0, alpha: s.alpha,
+            curl: (k % 2 === 0 ? 1 : -1) * 32,
+            delay: ((k % 9) * 18) / speedMult,
+            phase: k * 0.5,
+            role: 'retire'
+          });
+        }
+      }
+
+      particles = next;
+      morphStart = now;
+      morphDur = (mode === 'wave' ? 1150 : mode === 'vortex' ? 1550 : 1350) / speedMult;
+      hud.textContent = `particules: ${M} · mode: ${mode} · motif: ${spec}`;
+    }
+
+    function perimeterPoints(rect, count, style = 'v1') {
+      const pts = [];
+      const pad = 14, step = 15;
+      if (style === 'v1' || style === 'v2') {
+        const arm = style === 'v2' ? 5 : 3;
+        const corners = [
+          { x: rect.left - pad, y: rect.top - pad, dx: 1, dy: 1 },
+          { x: rect.right + pad, y: rect.top - pad, dx: -1, dy: 1 },
+          { x: rect.right + pad, y: rect.bottom + pad, dx: -1, dy: -1 },
+          { x: rect.left - pad, y: rect.bottom + pad, dx: 1, dy: -1 }
+        ];
+        for (const c of corners) {
+          pts.push({ x: c.x, y: c.y, af: 1.0 });
+          for (let k = 1; k <= arm; k++) {
+            const af = style === 'v2' ? Math.max(0.18, 1.0 - (k / (arm + 0.6)) * 0.85) : 1.0;
+            pts.push({ x: c.x + c.dx * k * step, y: c.y, af });
+            pts.push({ x: c.x, y: c.y + c.dy * k * step, af });
+          }
+        }
+        return pts;
+      }
+      // v3: Full perimeter, crisp at the 4 corners, gently tapering toward edge centers
+      const x0 = rect.left - pad, y0 = rect.top - pad;
+      const w = rect.width + pad * 2, h = rect.height + pad * 2;
+      const nx = Math.max(6, Math.round(w / step));
+      const ny = Math.max(4, Math.round(h / step));
+      const cornerFactor = (u) => {
+        // u in [0, 1] along an edge: 1.0 at ends (corners), 0.22 at center (0.5)
+        const d = Math.abs(u - 0.5) * 2;
+        return 0.22 + 0.78 * (d * d);
+      };
+      for (let i = 0; i <= nx; i++) {
+        const u = i / nx;
+        const af = cornerFactor(u);
+        pts.push({ x: x0 + u * w, y: y0, af });
+        pts.push({ x: x0 + u * w, y: y0 + h, af });
+      }
+      for (let j = 1; j < ny; j++) {
+        const u = j / ny;
+        const af = cornerFactor(u);
+        pts.push({ x: x0, y: y0 + u * h, af });
+        pts.push({ x: x0 + w, y: y0 + u * h, af });
+      }
+      return pts;
+    }
+
+    function attachToCard(rect) {
+      if (frameMode === 'off' || !rect) return;
+      hoveredRect = rect;
+      const keep = particles.filter(p => p.role !== 'retire');
+      if (keep.length === 0) return;
+      const rcx = rect.left + rect.width / 2;
+      const rcy = rect.top + rect.height / 2;
+      const baseCount = Math.min(Math.max(22, Math.floor((rect.width + rect.height) / 20)), Math.floor(keep.length * 0.25));
+      const perim = perimeterPoints(rect, baseCount, frameMode);
+      const count = Math.min(perim.length, keep.length);
+      const ranked = keep.slice().sort((a, b) =>
+        Math.hypot(a.tx - rcx, a.ty - rcy) - Math.hypot(b.tx - rcx, b.ty - rcy)
+      );
+      const chosen = ranked.slice(0, count);
+      chosen.forEach((p, idx) => {
+        p.homeTx = p.homeTx ?? p.tx;
+        p.homeTy = p.homeTy ?? p.ty;
+        p.detached = true;
+        p.frameIdx = idx;
+        p.frameCount = count;
+        p.fx = perim[idx].x;
+        p.fy = perim[idx].y;
+        p.faf = perim[idx].af ?? 0.95;
+        p.ft = 0;
+        p.fsx = p.x;
+        p.fsy = p.y;
+      });
+    }
+
+    function releaseCard() {
+      hoveredRect = null;
+      for (const p of particles) {
+        if (p.detached) {
+          p.detached = false;
+          p.returning = true;
+          p.fsx = p.x;
+          p.fsy = p.y;
+          p.ft = 0;
+        }
+      }
+    }
+
+    function render(now) {
+      ctx.clearRect(0, 0, W, H);
+      const { rgb, alpha: baseAlpha } = getThemeColors();
+      const accentRgb = document.documentElement.dataset.theme === 'light' ? '29, 111, 150' : '212, 161, 94';
+      ctx.font = `500 ${GLYPH}px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const cx = W / 2, cy = H / 2;
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const elapsed = now - morphStart - p.delay;
+        const rawT = Math.max(0, Math.min(1, elapsed / morphDur));
+        const t = easeInOutCubic(rawT);
+
+        let bx, by;
+        if (rawT < 1) {
+          if (mode === 'vortex') {
+            const lx = p.sx + (p.tx - p.sx) * t;
+            const ly = p.sy + (p.ty - p.sy) * t;
+            const swirl = Math.sin(t * Math.PI);
+            const ang = swirl * 0.85;
+            const pull = 1 - swirl * 0.24;
+            const rx = (lx - cx) * pull;
+            const ry = (ly - cy) * pull;
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            bx = cx + rx * ca - ry * sa;
+            by = cy + rx * sa + ry * ca;
+          } else {
+            const mx = (p.sx + p.tx) / 2;
+            const my = (p.sy + p.ty) / 2;
+            const dx = p.tx - p.sx;
+            const dy = p.ty - p.sy;
+            const len = Math.hypot(dx, dy) || 1;
+            const nx = -dy / len;
+            const ny = dx / len;
+            const cpx = mx + nx * p.curl;
+            const cpy = my + ny * p.curl;
+            const inv = 1 - t;
+            bx = inv * inv * p.sx + 2 * inv * t * cpx + t * t * p.tx;
+            by = inv * inv * p.sy + 2 * inv * t * cpy + t * t * p.ty;
+          }
+          p.alpha = p.sa + (p.ta - p.sa) * t;
+        } else {
+          bx = p.tx;
+          by = p.ty;
+          p.alpha = p.ta;
+        }
+
+        if (p.detached && hoveredRect) {
+          p.ft = Math.min(1, (p.ft || 0) + 0.055 * speedMult);
+          const et = easeInOutCubic(p.ft);
+          p.x = p.fsx + (p.fx - p.fsx) * et;
+          p.y = p.fsy + (p.fy - p.fsy) * et;
+          const a = Math.min(1, baseAlpha * (p.faf ?? 1.0));
+          ctx.fillStyle = `rgba(${rgb}, ${a.toFixed(3)})`;
+          ctx.fillText('π', p.x, p.y);
+          continue;
+        } else if (p.returning) {
+          p.ft = Math.min(1, (p.ft || 0) + 0.05 * speedMult);
+          const et = easeInOutCubic(p.ft);
+          p.x = p.fsx + (bx - p.fsx) * et;
+          p.y = p.fsy + (by - p.fsy) * et;
+          if (p.ft >= 1) p.returning = false;
+        } else {
+          p.x = bx;
+          p.y = by;
+        }
+
+        if (p.alpha <= 0.01) continue;
+        // 100% uniform crisp background π opacity, ZERO shimmer, ZERO mouse displacement
+        const a = Math.min(1, p.alpha * baseAlpha);
+        ctx.fillStyle = `rgba(${rgb}, ${a.toFixed(3)})`;
+        ctx.fillText('π', p.x, p.y);
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    function resize() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * DPR);
+      canvas.height = Math.floor(H * DPR);
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      maskCache.clear();
+      morphTo(currentSpec);
+    }
+
+    // Wire UI controls
+    document.querySelectorAll('#mode-group .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#mode-group .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        frameMode = btn.dataset.fmode;
+        caption.textContent = CAPTIONS[frameMode];
+        if (frameMode === 'off') releaseCard();
+      });
+    });
+
+    function syncShapeButtons(spec) {
+      document.querySelectorAll('#shape-group .pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.shape === spec);
+      });
+    }
+
+    document.querySelectorAll('#shape-group .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const spec = btn.dataset.shape;
+        syncShapeButtons(spec);
+        morphTo(spec);
+      });
+    });
+
+    document.querySelectorAll('.card, .btn-primary, .btn-ghost').forEach(el => {
+      el.addEventListener('mouseenter', () => attachToCard(el.getBoundingClientRect()));
+      el.addEventListener('mouseleave', () => releaseCard());
+      el.addEventListener('focus', () => attachToCard(el.getBoundingClientRect()));
+      el.addEventListener('blur', () => releaseCard());
+      el.addEventListener('click', () => {
+        const spec = el.dataset.hoverShape;
+        if (spec) {
+          syncShapeButtons(spec);
+          morphTo(spec);
+        }
+      });
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      cycleIdx = (cycleIdx + 1) % CYCLE.length;
+      syncShapeButtons(CYCLE[cycleIdx]);
+      morphTo(CYCLE[cycleIdx]);
+    });
+
+    const btnCycle = document.getElementById('btn-cycle');
+    btnCycle.addEventListener('click', () => {
+      autoCycle = !autoCycle;
+      btnCycle.classList.toggle('active', autoCycle);
+      btnCycle.textContent = autoCycle ? 'Auto: ON' : 'Auto: OFF';
+    });
+
+    const speeds = [
+      { label: 'Vitesse: Lente', mult: 0.65 },
+      { label: 'Vitesse: Normale', mult: 1.0 },
+      { label: 'Vitesse: Vive', mult: 1.55 }
+    ];
+    let speedIdx = 1;
+    const btnSpeed = document.getElementById('btn-speed');
+    btnSpeed.addEventListener('click', () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      speedMult = speeds[speedIdx].mult;
+      btnSpeed.textContent = speeds[speedIdx].label;
+    });
+
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => {
+      const root = document.documentElement;
+      const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = nextTheme;
+      btnTheme.textContent = nextTheme === 'dark' ? 'L1 Brume' : 'D1 Obsidienne';
+    });
+
+    setInterval(() => {
+      if (!autoCycle) return;
+      cycleIdx = (cycleIdx + 1) % CYCLE.length;
+      syncShapeButtons(CYCLE[cycleIdx]);
+      morphTo(CYCLE[cycleIdx]);
+    }, 4600);
+
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(render);
+  })();
+  </script>
+</body>
+</html>

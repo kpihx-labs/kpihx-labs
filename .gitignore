@@ -5,3 +5,4 @@ dist/
 docker-compose.override.yml
 *.log
 .DS_Store
+.wrangler/
