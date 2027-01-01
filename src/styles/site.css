@@ -215,7 +215,15 @@
 }
 @media (max-width: 720px) {
   .k-contact-pill span:last-child { display: none; }
-  .k-contact-pill { padding: 8px; }
+  .k-contact-pill span:first-child { display: inline-flex; align-items: center; justify-content: center; }
+  .k-contact-pill {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: var(--k-radius-sm);
+  }
 }
 
 /* Generous page rhythm & headers */
