@@ -157,32 +157,22 @@ export function initPiTransitions({
       try { onAfterSwap(doc); } catch {}
     }
 
-    // 6. Materialize new page smoothly out of the π mist (failsafe prevents stuck blur on mobile)
+    // 6. Materialize new page smoothly out of the π mist (same total duration, zero abrupt push)
     htmlEl.classList.add("pi-transition-entering");
     htmlEl.classList.remove("pi-transition-leaving");
+    // Force layout flush so the initial entering state (opacity:0, blur:8px) is painted before animating in
     void htmlEl.offsetWidth;
-    let settled = false;
-    const finishEnter = () => {
-      if (settled) return;
-      settled = true;
-      htmlEl.classList.remove("pi-transition-leaving", "pi-transition-entering", "pi-transition-settled");
-      if (typeof resumeSpec === "function") {
-        try { resumeSpec(); } catch {}
-      }
-      busy = false;
-    };
     requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        htmlEl.classList.add("pi-transition-settled");
-        htmlEl.classList.remove("pi-transition-entering");
-        window.setTimeout(finishEnter, 520);
-      });
+      htmlEl.classList.add("pi-transition-settled");
+      htmlEl.classList.remove("pi-transition-entering");
+      window.setTimeout(() => {
+        htmlEl.classList.remove("pi-transition-settled");
+        if (typeof resumeSpec === "function") {
+          try { resumeSpec(); } catch {}
+        }
+        busy = false;
+      }, 540);
     });
-    // Hard failsafe: never leave page blurred on mobile even if rAF is throttled
-    window.setTimeout(() => {
-      htmlEl.classList.remove("pi-transition-leaving", "pi-transition-entering");
-      window.setTimeout(finishEnter, 520);
-    }, 120);
   }
 
   function trigger(spec, onComplete) {
@@ -252,11 +242,6 @@ export function initPiTransitions({
   window.addEventListener("popstate", () => {
     const spec = inferSpecFromPath(window.location.pathname);
     void navigateSameOrigin(window.location.href, spec, false);
-  });
-
-  window.addEventListener("pageshow", () => {
-    document.documentElement.classList.remove("pi-transition-leaving", "pi-transition-entering", "pi-transition-settled");
-    busy = false;
   });
 
   return { trigger, navigate: navigateSameOrigin };

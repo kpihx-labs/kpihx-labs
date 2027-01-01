@@ -510,9 +510,9 @@ const navTransition = (href: string) => {
       const openBtn = document.getElementById("k-menu-open");
       const closeBtn = document.getElementById("k-menu-close");
       function setDrawer(open: boolean) {
-        drawer?.setAttribute("data-open", String(open));
-        backdrop?.setAttribute("data-open", String(open));
-        openBtn?.setAttribute("aria-expanded", String(open));
+        document.getElementById("k-drawer")?.setAttribute("data-open", String(open));
+        document.getElementById("k-drawer-backdrop")?.setAttribute("data-open", String(open));
+        document.getElementById("k-menu-open")?.setAttribute("aria-expanded", String(open));
       }
       if (openBtn && !(openBtn as any)._piBound) {
         (openBtn as any)._piBound = true;
@@ -526,6 +526,11 @@ const navTransition = (href: string) => {
         (backdrop as any)._piBound = true;
         backdrop.addEventListener("click", () => setDrawer(false));
       }
+      drawer?.querySelectorAll<HTMLElement>("a[href]").forEach((a) => {
+        if ((a as any)._piDrawerBound) return;
+        (a as any)._piDrawerBound = true;
+        a.addEventListener("click", () => setDrawer(false));
+      });
 
       const openContact = document.getElementById("k-open-contact");
       if (openContact && !(openContact as any)._piBound) {
