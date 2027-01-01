@@ -1,0 +1,85 @@
+{
+  "title": "AI & Studio · KπX",
+  "description": "Ambient AI (π), Multimodal AI Studio, OpenCode runtimes, vision research.",
+  "defaultTheme": "dark",
+  "piDefault": "text:AI",
+  "piCycle": "text:AI,shape:pi,text:AMBIENT,text:KπX",
+  "hero": {
+    "heading": "Local-first AI, from math to runtimes.",
+    "lead": "Ambient intelligence, multimodal inference, agent orchestration, and vision research."
+  },
+  "pillars": [
+    {
+      "id": "ambient",
+      "title": "π · Ambient AI",
+      "tag": "Live Research",
+      "summary": "Always-on personal AI: streaming voice, user-owned graph memory, continual learning aligned with JEPA world models.",
+      "metrics": ["Streaming voice", "Graph memory", "JEPA"],
+      "links": [
+        { "label": "kpihx-labs/pi", "href": "https://github.com/kpihx-labs/pi" },
+        { "label": "Research", "href": "/research#pi" }
+      ]
+    },
+    {
+      "id": "inference",
+      "title": "AI Studio · Multimodal",
+      "tag": "Intel Arc · Bearer Token",
+      "summary": "Multimodal studio: Reasoning (OpenVINO), STT/TTS, Vision (ComfyUI, remove bg), Docs & Video (OCR, PDF & Video digest), LLM detectors.",
+      "metrics": ["OpenVINO · Intel Arc", "STT/TTS · Vision", "OCR · Detectors"],
+      "links": [
+        { "label": "Open Studio", "href": "https://ai.kpihx-labs.com/studio" },
+        { "label": "kpihx-labs/k-ais", "href": "https://github.com/kpihx-labs/k-ais" },
+        { "label": "confyui", "href": "https://pypi.org/project/confyui/" }
+      ]
+    },
+    {
+      "id": "agents",
+      "title": "OpenCode Ecosystem",
+      "tag": "npm · TypeScript",
+      "summary": "Agent plugins: safety hooks, tmux HITL elevation, live web-stream, math rendering, and browser/desktop proxies.",
+      "metrics": ["10+ npm", "HITL gates", "browser-proxy"],
+      "links": [
+        { "label": "GitLab OpenCode", "href": "https://gitlab.com/kpihx-labs/opencode" },
+        { "label": "npm @kpihx/*", "href": "https://www.npmjs.com/~kpihx" },
+        { "label": "web-stream", "href": "https://github.com/kpihx-labs/opencode-web-stream" }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Vision, RAG & Competitive ML",
+      "tag": "DxO · Lokad · X24",
+      "summary": "DxO eye-state CNN (F1 0.93) & blur detection (F1 0.86), Lokad Envision RAG, Neural ODEs, Kaggle & hackathons.",
+      "metrics": ["F1 0.93 / 0.86", "IPAI 3rd · HI! PARIS", "Kaggle & HF"],
+      "links": [
+        { "label": "Research Pole", "href": "/research" },
+        { "label": "GitLab Envision RAG", "href": "https://gitlab.com/kpihx-academic/k-x/envision" },
+        { "label": "Kaggle", "href": "https://www.kaggle.com/ivannkamdem" }
+      ]
+    },
+    {
+      "id": "hackathons",
+      "title": "Hackathons · Sapient & Stock AI",
+      "tag": "IPAI 3rd · Supply Chain",
+      "summary": "Proactive school-comms AI (Sapient AI) and omnichannel WhatsApp/VoIP HITL order intake (Stock AI).",
+      "metrics": ["IPAI 3rd", "Read-only Demos", "TypeScript · Python"],
+      "links": [
+        { "label": "GitLab Hackathons", "href": "https://gitlab.com/kpihx-labs/hackathons" },
+        { "label": "Sapient AI", "href": "https://github.com/KpihX/sapient-ai" },
+        { "label": "Stock AI", "href": "https://github.com/KpihX/stock-ai" },
+        { "label": "Live Demos", "href": "/demos" }
+      ]
+    },
+    {
+      "id": "proxies",
+      "title": "MCPs & Sovereign Proxies",
+      "tag": "PyPI · npm",
+      "summary": "Local proxies for Browser, Desktop, Mail, Telegram, WhatsApp, LinkedIn, and TickTick.",
+      "metrics": ["PyPI", "npm", "Zero-secret"],
+      "links": [
+        { "label": "GitLab Proxies", "href": "https://gitlab.com/kpihx-labs/proxies" },
+        { "label": "PyPI", "href": "https://pypi.org/user/KpihX/" },
+        { "label": "npm", "href": "https://www.npmjs.com/~kpihx" }
+      ]
+    }
+  ]
+}

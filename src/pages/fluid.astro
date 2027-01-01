@@ -1,0 +1,122 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { renderIcon } from "../k-ui/icons";
+import { renderBadgeIcon } from "../lib/badges";
+import site from "../../content/site.json";
+import fluid from "../../content/fluid.json";
+
+const arrowUpRight = renderIcon("arrow-up-right", 14);
+const firstNode = fluid.nodes[2];
+---
+<BaseLayout
+  title={fluid.title}
+  description={fluid.description}
+  defaultTheme={fluid.defaultTheme as "dark" | "light"}
+  piDefault={fluid.piDefault}
+  piCycle={fluid.piCycle}
+  footerLabel={site.footerPortal}
+  currentPath="/fluid"
+>
+  <section class="k-page-head">
+    <h1 class="k-h1">Live sovereign circuit across carriers.</h1>
+    <p class="k-lead">Click any carrier to inspect its services or simulate a mesh failover.</p>
+    <div class="k-actions">
+      <button type="button" class="k-btn k-btn-primary" id="k-sim-failover" data-failover="false">
+        <span set:html={renderBadgeIcon("fluid", 16)} />
+        <span>Simulate Failover</span>
+      </button>
+      <a class="k-btn" href={fluid.repo.github} target="_blank" rel="noopener noreferrer">
+        <span set:html={renderBadgeIcon("github", 16)} />
+        <span>kpihx-labs/fluid</span>
+      </a>
+      <a class="k-btn" href={fluid.repo.board} target="_blank" rel="noopener noreferrer">
+        <span set:html={renderBadgeIcon("fluid", 16)} />
+        <span>Fluid Board Live</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="k-circuit-wrap">
+    <div class="k-circuit-toolbar">
+      <span class="k-circuit-status" id="k-circuit-status"></span>
+      <div class="k-zoom-btns">
+        <button type="button" class="k-btn k-btn-sm" id="k-zoom-out">-</button>
+        <button type="button" class="k-btn k-btn-sm" id="k-zoom-reset">100%</button>
+        <button type="button" class="k-btn k-btn-sm" id="k-zoom-in">+</button>
+      </div>
+    </div>
+
+    <div class="k-circuit-viewport" id="k-circuit-viewport">
+      <div class="k-circuit-board" id="k-circuit-board">
+        <svg class="k-circuit-wires" viewBox="0 0 920 450" preserveAspectRatio="none" aria-hidden="true">
+          <path class="k-wire k-wire-live" d="M 275 225 C 315 225, 325 225, 360 225" />
+          <path class="k-wire k-wire-live k-wire-primary" d="M 555 215 C 605 215, 605 105, 660 105" />
+          <path class="k-wire k-wire-live" d="M 555 225 C 605 225, 610 245, 660 245" />
+          <path class="k-wire k-wire-live" d="M 555 238 C 605 238, 605 385, 660 385" />
+          <path class="k-wire k-wire-failover" id="k-wire-failover" d="M 755 150 C 785 180, 785 190, 755 215" />
+        </svg>
+
+        {fluid.nodes.map((node) => (
+          <button
+            type="button"
+            class={`k-node k-node-${node.kind}`}
+            style={`left:${node.x}px;top:${node.y}px`}
+            data-node-id={node.id}
+            data-active={node.id === firstNode.id ? "true" : "false"}
+          >
+            <div class="k-node-head">
+              <span class="k-node-logo" set:html={renderBadgeIcon(node.logo, 17)} />
+              <span class="k-node-title">{node.title}</span>
+              <span class="k-node-dot"></span>
+            </div>
+            <div class="k-node-sub">{node.subtitle}</div>
+            <div class="k-node-count">{node.services.length}+ services</div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="k-section" id="k-carrier-panel">
+    <div class="k-sec-head">
+      <div>
+        <h2 class="k-h2" id="k-node-title">{firstNode.title}</h2>
+      </div>
+    </div>
+    <p class="k-node-desc" id="k-node-desc">{firstNode.description}</p>
+    <div class="k-grid" id="k-node-services">
+      {firstNode.services.map((svc) => (
+        <div class="k-card k-svc-card">
+          <div class="k-card-top">
+            <h3>{svc.name}</h3>
+            <span class="k-mini-tag">{svc.type}</span>
+          </div>
+          <p>{svc.role}</p>
+          {(svc.url || svc.repo || (svc as any).repos?.length) && (
+            <div class="k-svc-links">
+              {svc.url && (
+                <a
+                  class="k-btn k-btn-sm"
+                  href={svc.url}
+                  target={svc.url.startsWith("http") ? "_blank" : undefined}
+                  rel={svc.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                >
+                  <span>Open Live</span>
+                  <span set:html={arrowUpRight} />
+                </a>
+              )}
+              {svc.repo && (
+                <a class="k-btn k-btn-sm" href={svc.repo} target="_blank" rel="noopener noreferrer">Repo</a>
+              )}
+              {((svc as any).repos || []).map((r: any) => (
+                <a class="k-btn k-btn-sm" href={r.href} target="_blank" rel="noopener noreferrer">{r.label}</a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <script id="k-fluid-data" type="application/json" set:html={JSON.stringify(fluid)} />
+</BaseLayout>

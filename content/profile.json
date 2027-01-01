@@ -1,62 +1,202 @@
 {
-  "title": "Ivann Harold Kamdem · KπX",
-  "description": "Ideas & System Architect...",
+  "title": "Ivann H. Kamdem P. · KπX",
+  "description": "Ideas & System Architect · École Polytechnique X24 (Applied Maths & AI).",
   "defaultTheme": "light",
   "asciiMark": { "key": "KPIHX", "size": "S8" },
   "piDefault": "text:KπX",
   "piCycle": "text:KπX,shape:kpihx-hood,shape:pi,shape:cameroon,shape:africa,shape:globe",
   "hero": {
     "heading": "Ivann Harold Kamdem",
-    "lead": "Ideas & System Architect...",
-    "primaryAction": { "label": "Timeline", "href": "#timeline" },
-    "secondaryAction": { "label": "Portal", "href": "/" }
+    "lead": "Ideas & System Architect · École Polytechnique (X24). Bridging applied mathematics, AI research, and sovereign local-first systems.",
+    "primaryAction": {
+      "label": "Download CV (PDF)",
+      "href": "/CV_KAMDEM_Ivann.pdf",
+      "icon": "file"
+    },
+    "secondaryAction": {
+      "label": "Explore Projects",
+      "href": "/projects",
+      "icon": "grid"
+    },
+    "tertiaryAction": {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/ivann-kamdem/",
+      "icon": "linkedin"
+    }
+  },
+  "timelineRange": {
+    "start": "2021-10",
+    "end": "2028-06",
+    "years": [2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028]
   },
   "timeline": [
     {
-      "date": "2021-2024",
-      "name": "ENSPY",
-      "detail": "École Nationale Supérieure Polytechnique de Yaoundé. Math and engineering foundations.",
+      "id": "enspy",
+      "track": "academic",
+      "kind": "span",
+      "start": "2021-10",
+      "end": "2024-06",
+      "dateLabel": "Oct 2021 - Jun 2024",
+      "name": "ENSPY · Yaoundé",
+      "short": "ENSPY",
+      "role": "National Advanced School of Engineering of Yaoundé",
+      "detail": "2 years common core in Mathematics, Physics & IT (ranked 2nd/400) + 1 year Computer Engineering specialization (ranked 1st/94).",
       "pi": "shape:cameroon"
     },
     {
-      "date": "2024-2028",
-      "name": "X",
-      "detail": "École Polytechnique (Palaiseau). Engineering degree, class of X24.",
+      "id": "x24",
+      "track": "academic",
+      "kind": "span",
+      "start": "2024-09",
+      "end": "2028-06",
+      "dateLabel": "Sep 2024 - Jun 2028",
+      "name": "École Polytechnique · X24",
+      "short": "École Polytechnique (X24)",
+      "role": "Master-level Engineering Degree · Applied Math & Computer Science",
+      "detail": "Palaiseau, France. Applied Mathematics, Machine Learning & Systems track (expected 2028). Encompasses FH internship, Lokad PSC, international hackathons, and DxO research internship.",
       "pi": "shape:globe"
     },
     {
-      "date": "2024",
+      "id": "apprentis",
+      "track": "pro",
+      "kind": "span",
+      "start": "2024-09",
+      "end": "2025-04",
+      "dateLabel": "Sep 2024 - Apr 2025",
       "name": "Apprentis d'Auteuil",
-      "detail": "Human development and educational support.",
+      "short": "Apprentis d'Auteuil",
+      "role": "Human Development Internship (FH) · Marcoussis",
+      "detail": "7-month educational immersion at Lycée horticole Saint-Antoine: boarding supervision, physics lab & study tutoring, team cohesion.",
       "pi": "shape:world"
     },
     {
-      "date": "2025",
-      "name": "Lokad",
-      "detail": "Research and engineering internship in quantitative optimization.",
+      "id": "lokad",
+      "track": "pro",
+      "kind": "span",
+      "start": "2025-09",
+      "end": "2026-05",
+      "dateLabel": "Sep 2025 - May 2026",
+      "name": "Lokad · PSC",
+      "short": "Lokad (PSC)",
+      "role": "Scientific Research Project · AI & Supply Chain",
+      "detail": "Architected a modular RAG pipeline (Parsing, Chunking, Embeddings, Retrieval) enabling Supply Chain Scientists to query complex DSL codebases.",
       "pi": "text:LOKAD"
     },
     {
-      "date": "2026",
-      "name": "DxO",
-      "detail": "DxO Labs. Research internship in computer vision and image processing.",
+      "id": "hiparis",
+      "track": "pro",
+      "kind": "point",
+      "start": "2025-11",
+      "end": "2025-11",
+      "dateLabel": "Nov 2025 (48h)",
+      "name": "HI! PARIS Hackathon",
+      "short": "HI! PARIS",
+      "role": "Best Scientific Approach Award · Palaiseau",
+      "detail": "48-hour AI & Data Science hackathon: large-scale regression on a 1M-row dataset and gamified ed-tech platform.",
+      "pi": "text:AI"
+    },
+    {
+      "id": "ipai",
+      "track": "pro",
+      "kind": "point",
+      "start": "2026-03",
+      "end": "2026-03",
+      "dateLabel": "Mar 2026 (50h)",
+      "name": "IPAI Foundation",
+      "short": "IPAI · 3rd",
+      "role": "3rd Prize / 10 Teams · Heilbronn, Germany",
+      "detail": "50-hour 'Rethink Education' hackathon: built Sapient.AI, unifying school communications and automated timetable orchestration.",
+      "pi": "text:SAPIENT"
+    },
+    {
+      "id": "dxo",
+      "track": "pro",
+      "kind": "span",
+      "start": "2026-06",
+      "end": "2026-08",
+      "dateLabel": "Jun 2026 - Aug 2026",
+      "name": "DxO Labs",
+      "short": "DxO Labs",
+      "role": "Image Research Internship · Assisted Image Culling",
+      "detail": "Eye-state geometric detector + 6-class CNN (macro-F1 0.93) and provenance-balanced blur-detection pipeline (4,728 images, macro-F1 0.86) with interpretable blur/bokeh maps.",
       "pi": "text:DXO"
+    }
+  ],
+  "stack": [
+    {
+      "group": "Languages",
+      "items": [
+        "Python",
+        "TypeScript",
+        "Rust",
+        "C",
+        "Java",
+        "Bash",
+        "SQL",
+        "LaTeX"
+      ]
+    },
+    {
+      "group": "AI & Science",
+      "items": ["PyTorch", "JAX", "OpenVINO", "Hugging Face", "NumPy", "SciPy"]
+    },
+    {
+      "group": "Systems & Infra",
+      "items": [
+        "Linux",
+        "Docker",
+        "Traefik",
+        "Tailscale",
+        "Cloudflare",
+        "GitLab CI",
+        "Neovim"
+      ]
+    }
+  ],
+  "highlights": [
+    {
+      "title": "AI & Ambient Lab",
+      "logo": "ai.svg",
+      "tag": "AI Research",
+      "summary": "Local Intel Arc inference, OpenCode plugins, Neural ODEs, and π.",
+      "href": "/ai"
+    },
+    {
+      "title": "Research Pole",
+      "logo": "file",
+      "tag": "Research",
+      "summary": "Foundational papers, X24 reports, DxO vision, Lokad RAG, and π.",
+      "href": "/research"
+    },
+    {
+      "title": "Fluid",
+      "logo": "fluid.svg",
+      "tag": "Infra · Open Source",
+      "summary": "P2P Docker Compose meta-placement with live mesh failover.",
+      "href": "/fluid"
+    },
+    {
+      "title": "Project Constellation",
+      "logo": "kpihx.svg",
+      "tag": "45+ Projects",
+      "summary": "Explore every repo, crate, PyPI and npm package in 3D Orbit.",
+      "href": "/projects"
     }
   ],
   "principles": [
     {
       "title": "Problem First",
-      "summary": "Why before how.",
+      "summary": "Ideas before systems. Why before how. Visualization before formalism.",
       "pi": "shape:pi"
     },
     {
       "title": "0 Trust · 100% Control",
-      "summary": "No black boxes, no hidden magic.",
+      "summary": "0 Magic, 0 Hardcoding, 100% Transparency and local sovereignty.",
       "pi": "text:VISION"
     },
     {
       "title": "Ambient Intelligence",
-      "summary": "Local systems that learn continuously.",
+      "summary": "Always-on local personal AI with continuous learning and user-owned memory.",
       "pi": "text:AMBIENT"
     }
   ]

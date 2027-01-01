@@ -1,0 +1,161 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { renderIcon } from "../k-ui/icons";
+import { renderBadgeIcon } from "../lib/badges";
+import site from "../../content/site.json";
+import data from "../../content/projects.json";
+
+const arrowUpRight = renderIcon("arrow-up-right", 14);
+const languages = ["All", "Python", "TypeScript", "Rust", "C", "Java", "Bash", "LaTeX"];
+const registries = ["All", "GitHub", "GitLab", "PyPI", "npm", "crates.io", "Kaggle", "Hugging Face", "Live"];
+---
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  defaultTheme={data.defaultTheme as "dark" | "light"}
+  piDefault={data.piDefault}
+  piCycle={data.piCycle}
+  footerLabel={site.footerPortal}
+  currentPath="/projects"
+>
+  <section class="k-page-head">
+    <h1 class="k-h1">3D Orbit &amp; Catalog.</h1>
+    <p class="k-lead">Explore every project across Python, TypeScript, Rust, C, Java, Bash, LaTeX, and Android.</p>
+  </section>
+
+  <!-- Airy Controls Panel -->
+  <section class="k-controls-panel">
+    <div class="k-controls-top">
+      <div class="k-mode-tabs" role="tablist" aria-label="View mode">
+        <button type="button" class="k-tab" data-view="3d" data-active="true">
+          <span set:html={renderBadgeIcon("grid", 14)} />
+          <span>3D Orbit</span>
+        </button>
+        <button type="button" class="k-tab" data-view="catalog" data-active="false">
+          <span set:html={renderBadgeIcon("labs", 14)} />
+          <span>Catalog</span>
+        </button>
+      </div>
+
+      <div class="k-search-box">
+        <input type="search" id="k-proj-search" placeholder="Search projects, slugs, stacks..." aria-label="Search projects" />
+      </div>
+
+      <select id="k-reg-filter" class="k-select" aria-label="Filter by registry">
+        {registries.map((r) => <option value={r}>{r === "All" ? "All registries" : r}</option>)}
+      </select>
+    </div>
+
+    <div class="k-filter-row">
+      <span class="k-filter-lbl">Language</span>
+      <div class="k-pills" id="k-lang-pills">
+        {languages.map((lang) => (
+          <button type="button" class="k-pill" data-lang={lang} data-active={lang === "All" ? "true" : "false"}>
+            {lang !== "All" && <span set:html={renderBadgeIcon(lang, 14)} />}
+            <span>{lang}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="k-filter-row">
+      <span class="k-filter-lbl">Origin</span>
+      <div class="k-pills" id="k-origin-pills">
+        {["All", "KπX-Labs", "Academic", "Pro", "Hackathons"].map((orig) => (
+          <button type="button" class="k-pill" data-origin={orig} data-active={orig === "All" ? "true" : "false"}>
+            <span>{orig === "All" ? "All origins" : orig}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="k-filter-row">
+      <span class="k-filter-lbl">Cluster</span>
+      <div class="k-pills" id="k-cluster-pills">
+        <button type="button" class="k-pill" data-cluster="All" data-active="true">All clusters</button>
+        {data.clusters.map((c) => (
+          <button type="button" class="k-pill" data-cluster={c.id} data-active="false">
+            <i class="k-dot" style={`background:${c.color}`}></i>
+            <span>{c.label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 3D Orbit Stage + Side Inspector -->
+  <section class="k-graph-shell" id="k-graph-shell">
+    <div class="k-stage-wrap">
+      <div class="k-stage-bar">
+        <div class="k-mode-tabs" role="group" aria-label="Color nodes by">
+          <button type="button" class="k-tab" data-color-by="cluster" data-active="true">Color: Cluster</button>
+          <button type="button" class="k-tab" data-color-by="language" data-active="false">Color: Language</button>
+        </div>
+      </div>
+      <canvas id="k-constellation" class="k-constellation"></canvas>
+      <div class="k-stage-hud">
+        <span>Drag to orbit 360° · Scroll to zoom</span>
+        <span id="k-match-count">{data.projects.length} / {data.projects.length}+ shown</span>
+      </div>
+    </div>
+
+    <aside class="k-inspector" id="k-proj-inspector" aria-live="polite">
+      <div id="k-insp-body">
+        <div class="k-insp-kicker">Node Inspector</div>
+        <h3>Fluid</h3>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Airy Catalog Grid View -->
+  <section class="k-catalog-grid" id="k-catalog-grid" hidden>
+    {data.projects.map((p) => (
+      <article
+        class="k-card k-proj-card"
+        id={p.id}
+        data-id={p.id}
+        data-cluster={p.cluster}
+        data-origin={p.origin || "KπX-Labs"}
+        data-langs={p.languages.join(",")}
+        data-regs={p.registries.join(",")}
+        data-text={`${p.name} ${p.slug} ${p.summary} ${p.languages.join(" ")} ${p.registries.join(" ")}`.toLowerCase()}
+      >
+        <div class="k-card-top">
+          <div class="k-card-heading">
+            <span class="k-card-logo" set:html={renderBadgeIcon(p.logo, 19)} />
+            <div>
+              <h3>{p.name}</h3>
+              <div class="k-proj-slug">{p.slug}</div>
+            </div>
+          </div>
+          {p.featured && <span class="k-feat-tag">Flagship</span>}
+        </div>
+        <p>{p.summary}</p>
+        <div class="k-card-meta">
+          {p.languages.map((l) => (
+            <span class="k-mini-tag">
+              <span set:html={renderBadgeIcon(l, 12)} />
+              <span>{l}</span>
+            </span>
+          ))}
+          {p.registries.map((r) => <span class="k-mini-tag k-mini-reg">{r}</span>)}
+        </div>
+        <div class="k-card-links">
+          {Object.entries(p.links).map(([k, href]) => (
+            <a
+              class="k-inline-link"
+              href={href as string}
+              target={(href as string).startsWith("http") ? "_blank" : undefined}
+              rel={(href as string).startsWith("http") ? "noopener noreferrer" : undefined}
+            >
+              <span>{k}</span>
+              <span set:html={arrowUpRight} />
+            </a>
+          ))}
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <script id="k-projects-data" type="application/json" set:html={JSON.stringify(data)} />
+</BaseLayout>

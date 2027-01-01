@@ -1,0 +1,36 @@
+{
+  "title": "Skills & Kernel · KπX-Labs",
+  "description": "Modular agent skills: public open-source skills on GitHub and high-potential private skills available on request.",
+  "defaultTheme": "dark",
+  "piDefault": "shape:bulb",
+  "piCycle": "shape:bulb,shape:pi,text:LABS,text:KπX-Labs",
+  "publicSkills": [
+    { "name": "k-skill-creator", "icon": "labs", "domain": "Governance", "summary": "Create, standardize, audit, and benchmark sovereign agent skills.", "href": "https://github.com/kpihx-labs/k-skill-creator" },
+    { "name": "k-project", "icon": "python", "domain": "Architecture", "summary": "Agnostic Python (uv) and TypeScript (bun) project scaffolding & config discipline.", "href": "https://github.com/kpihx-labs/k-project" },
+    { "name": "k-docker", "icon": "docker", "domain": "Infrastructure", "summary": "Multi-stage Dockerfiles, Compose prod/override, Traefik labels, and GitLab CI.", "href": "https://github.com/kpihx-labs/k-docker" },
+    { "name": "k-presentation", "icon": "labs", "domain": "Visuals", "summary": "Hybrid slide engine: canonical Markdown -> native π-ui HTML decks or python-pptx.", "href": "https://github.com/kpihx-labs/k-presentation" },
+    { "name": "k-tex", "icon": "latex", "domain": "Documents", "summary": "Reproducible LaTeX compilation (latexmk), academic reports, and revision sheets.", "href": "https://github.com/kpihx-labs/k-tex" },
+    { "name": "k-pdf", "icon": "file", "domain": "Documents", "summary": "PDF audit, Docling extraction, structural analysis, and semantic form filling.", "href": "https://github.com/kpihx-labs/k-pdf" },
+    { "name": "k-openvino", "icon": "openvino", "domain": "AI Runtime", "summary": "Local Qwen3 IR serving on Intel Arc iGPU with async tool-calling and reasoning.", "href": "https://github.com/kpihx-labs/k-openvino" },
+    { "name": "k-loom", "icon": "rust", "domain": "Code Search", "summary": "Persistent cross-session code graph indexing and blast-radius queries.", "href": "https://github.com/kpihx-labs/k-loom" },
+    { "name": "k-uv", "icon": "python", "domain": "Python", "summary": "uv-first Python toolchain, managed versions, and isolated virtual environments.", "href": "https://github.com/kpihx-labs/k-uv" },
+    { "name": "k-node", "icon": "typescript", "domain": "JavaScript", "summary": "Bun, fnm, and TypeScript workspace governance.", "href": "https://github.com/kpihx-labs/k-node" },
+    { "name": "k-git-pages", "icon": "cloudflare", "domain": "Publishing", "summary": "Static documentation sites, Docsify, and automated Pages pipelines.", "href": "https://github.com/kpihx-labs/k-git-pages" },
+    { "name": "k-desk", "icon": "linux", "domain": "Automation", "summary": "Linux Wayland/X11 desktop control, OCR find, and HITL safety via desk-proxy.", "href": "https://github.com/kpihx-labs/k-desk" },
+    { "name": "k-link", "icon": "linkedin", "domain": "Productivity", "summary": "LinkedIn automation and outreach workflows via link-proxy CLI.", "href": "https://github.com/kpihx-labs/k-link" },
+    { "name": "k-tg", "icon": "terminal", "domain": "Messaging", "summary": "Telegram admin proxy CLI for bot/channel operations and notifications.", "href": "https://github.com/kpihx-labs/k-tg" }
+  ],
+  "privateSkills": [
+    { "name": "k-ui", "icon": "labs", "domain": "Design System", "summary": "Complete π-ui graphic kernel: Obsidienne/Brume tokens, π-art engine, adaptive logos, and Lavoisier transitions." },
+    { "name": "k-fluid", "icon": "fluid", "domain": "Meta-Placement", "summary": "Operational runbooks and multi-carrier placement specs for Fluid fleets and Traefik failover." },
+    { "name": "k-browser", "icon": "typescript", "domain": "Web Automation", "summary": "Site memory playbooks, presets, and HITL patterns for browser-proxy across 25+ portals." },
+    { "name": "k-opencode", "icon": "ai", "domain": "Agent Runtime", "summary": "OpenCode V2 kernel hooks, provider fallback chains, and autonomous verification pipelines." },
+    { "name": "k-hermes", "icon": "ai", "domain": "Memory Daemon", "summary": "Zero-trust headless cron executor and cross-session persistent memory layer." },
+    { "name": "k-bw", "icon": "shield", "domain": "Security", "summary": "AI-blind Vaultwarden integration patterns and zero-touch secret injection workflows." },
+    { "name": "k-mail", "icon": "mail", "domain": "Productivity", "summary": "Unified multi-account IMAP/SMTP triage and digest automation via mail-proxy." },
+    { "name": "k-whats", "icon": "terminal", "domain": "Messaging", "summary": "WhatsApp group monitoring and structured briefings via whats-proxy." },
+    { "name": "k-tick", "icon": "target", "domain": "Planning", "summary": "TickTick tasks, projects, and habits orchestration via tick-proxy." },
+    { "name": "k-ink", "icon": "file", "domain": "Handwriting", "summary": "Saber handwritten vault conversion and OCR ingestion into local semantic search." },
+    { "name": "k-code", "icon": "neovim", "domain": "Editors", "summary": "VS Code-family profile snapshots, extensions, and workspace recovery." }
+  ]
+}

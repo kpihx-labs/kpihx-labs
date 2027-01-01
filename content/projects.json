@@ -1,0 +1,1323 @@
+{
+  "title": "Projects · KπX-Labs",
+  "description": "Interactive 3D project constellation and filterable catalog across Python, TypeScript, Rust, C, Java, Bash, LaTeX, and Android.",
+  "defaultTheme": "dark",
+  "piDefault": "shape:world",
+  "piCycle": "shape:world,text:FLUID,text:AI,shape:pi,text:LABS",
+  "langColors": {
+    "Python": "#e0a050",
+    "TypeScript": "#4c9aff",
+    "Rust": "#e07a5f",
+    "C": "#9fb3c8",
+    "Java": "#f59e0b",
+    "Bash": "#52b788",
+    "LaTeX": "#38bdf8",
+    "Go": "#00add8",
+    "Kotlin": "#a97bff",
+    "Lua": "#5b8def",
+    "JavaScript": "#f7df1e"
+  },
+  "clusters": [
+    {
+      "id": "fluid",
+      "label": "Fluid & Infra",
+      "color": "#d4a15e",
+      "lightColor": "#1d6f96"
+    },
+    {
+      "id": "ai",
+      "label": "AI & Ambient",
+      "color": "#e07a5f",
+      "lightColor": "#b84b31"
+    },
+    {
+      "id": "proxies",
+      "label": "Proxies & CLI",
+      "color": "#6bb8a8",
+      "lightColor": "#1b7a68"
+    },
+    {
+      "id": "opencode",
+      "label": "OpenCode & Agents",
+      "color": "#8f9ce6",
+      "lightColor": "#4554b5"
+    },
+    {
+      "id": "games",
+      "label": "UI & Android",
+      "color": "#c9b36e",
+      "lightColor": "#8c6d1f"
+    },
+    {
+      "id": "academic",
+      "label": "Academic & Research",
+      "color": "#7fb3d5",
+      "lightColor": "#246691"
+    }
+  ],
+  "projects": [
+    {
+      "id": "fluid",
+      "name": "Fluid",
+      "slug": "kpihx-labs/fluid",
+      "cluster": "fluid",
+      "featured": true,
+      "logo": "fluid.svg",
+      "summary": "P2P Docker Compose meta-placement engine with live Tailscale/Traefik failover across sovereign carriers.",
+      "languages": [
+        "Python",
+        "Bash"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "Live"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/fluid",
+        "gitlab": "https://gitlab.com/kpihx-labs/fluid",
+        "live": "/fluid"
+      },
+      "related": [
+        "ai-gateway",
+        "backup-restore-sh",
+        "fluid-board",
+        "kk",
+        "kpihx-labs-site",
+        "nextcloud-hub-android",
+        "techskills",
+        "vault-proxy",
+        "vm-lab"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "fluid-board",
+      "name": "Fluid Board",
+      "slug": "kpihx-labs/fluid-board",
+      "cluster": "fluid",
+      "featured": true,
+      "logo": "fluid.svg",
+      "summary": "Real-time sovereign control plane and service telemetry dashboard for Fluid fleets.",
+      "languages": [
+        "Python",
+        "JavaScript"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "Live"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/fluid-board",
+        "live": "https://fluid.kpihx-labs.com",
+        "gitlab": "https://gitlab.com/kpihx-labs/fluid-board",
+        "demo": "https://fluid.kpihx-labs.com/demo"
+      },
+      "related": [
+        "fluid",
+        "pi-ui"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "nextcloud-hub-android",
+      "name": "Nextcloud Hub Android",
+      "slug": "kpihx-labs/nextcloud-hub-android",
+      "cluster": "games",
+      "featured": true,
+      "logo": "cloud.svg",
+      "summary": "Dedicated Android companion app (v2.2.0) for sovereign Nextcloud Hub files, calendar, and sync.",
+      "languages": [
+        "Kotlin"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "Live"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/nextcloud-hub-android",
+        "apk": "https://github.com/kpihx-labs/nextcloud-hub-android/releases/latest",
+        "live": "https://cloud.kpihx-labs.com",
+        "gitlab": "https://gitlab.com/kpihx-labs/nextcloud-hub-android"
+      },
+      "related": [
+        "fluid",
+        "pi-ui-android"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "pi-ui-android",
+      "name": "π-ui Android",
+      "slug": "kpihx-labs/pi-ui-android",
+      "cluster": "games",
+      "featured": false,
+      "logo": "labs.svg",
+      "summary": "Standalone Android app (v1.3.2) delivering live π-field dynamic wallpapers and design studio.",
+      "languages": [
+        "Kotlin"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/pi-ui-android",
+        "apk": "https://github.com/kpihx-labs/pi-ui-android/releases/latest",
+        "gitlab": "https://gitlab.com/kpihx-labs/pi-ui-android"
+      },
+      "related": [
+        "nextcloud-hub-android",
+        "pi-ui"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "vault-proxy",
+      "name": "Vault Proxy",
+      "slug": "kpihx-labs/kpihx-bw",
+      "cluster": "fluid",
+      "featured": false,
+      "logo": "shield",
+      "summary": "AI-blind sovereign Vaultwarden / Bitwarden CLI & MCP proxy with zero secret leakage.",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "PyPI"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/kpihx-bw",
+        "pypi": "https://pypi.org/project/kpihx-bw/",
+        "gitlab": "https://gitlab.com/kpihx-labs/kpihx-bw"
+      },
+      "related": [
+        "browser-proxy",
+        "fluid",
+        "sui"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "backup-restore-sh",
+      "name": "Phoenix Backup",
+      "slug": "kpihx-labs/backup-restore-sh",
+      "cluster": "fluid",
+      "featured": false,
+      "logo": "bash",
+      "summary": "Workstation backup & restore suite (tar+zstd, systemd timers, atomic verification).",
+      "languages": [
+        "Bash"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/backup-restore-sh",
+        "gitlab": "https://gitlab.com/kpihx-labs/backup-restore-sh"
+      },
+      "related": [
+        "clean-sh",
+        "fluid"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "clean-sh",
+      "name": "Clean Suite",
+      "slug": "kpihx-labs/clean-sh",
+      "cluster": "fluid",
+      "featured": false,
+      "logo": "bash",
+      "summary": "Automated weekly Ubuntu hygiene suite with systemd timers, journald logs, and alerts.",
+      "languages": [
+        "Bash"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/clean-sh",
+        "gitlab": "https://gitlab.com/kpihx-labs/clean-sh"
+      },
+      "related": [
+        "backup-restore-sh",
+        "sui"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "sui",
+      "name": "Sudo UI",
+      "slug": "kpihx-labs/sui",
+      "cluster": "fluid",
+      "featured": false,
+      "logo": "linux",
+      "summary": "Graphical sudo elevation gateway working seamlessly over local sessions and SSH.",
+      "languages": [
+        "Bash"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/sui",
+        "gitlab": "https://gitlab.com/kpihx-labs/sui"
+      },
+      "related": [
+        "clean-sh",
+        "vault-proxy"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "pi-ui",
+      "name": "π-ui Studio",
+      "slug": "kpihx-labs/pi-ui",
+      "cluster": "games",
+      "featured": true,
+      "logo": "labs.svg",
+      "summary": "Dual-theme graphic studio (Obsidienne / Brume), π-field animation engine, and Lavoisier transitions.",
+      "languages": [
+        "TypeScript",
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "npm",
+        "Live"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/pi-ui",
+        "npm": "https://www.npmjs.com/package/@kpihx/pi-ui",
+        "live": "https://ui.kpihx-labs.com",
+        "gitlab": "https://gitlab.com/kpihx-labs/pi-ui"
+      },
+      "related": [
+        "fluid-board",
+        "kpihx-labs-site",
+        "nobg",
+        "pi-ui-android"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "kpihx-labs-site",
+      "name": "KπX-Labs Portal",
+      "slug": "kpihx-labs/kpihx-labs",
+      "cluster": "games",
+      "featured": true,
+      "logo": "kpihx.svg",
+      "summary": "Sovereign portal, interactive 3D project constellation, Research pole, Fluid circuit, and /kpihx portfolio.",
+      "languages": [
+        "TypeScript"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "Live"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/kpihx-labs",
+        "live": "https://kpihx-labs.com",
+        "gitlab": "https://gitlab.com/kpihx-labs/kpihx-labs"
+      },
+      "related": [
+        "fluid",
+        "pi-ui",
+        "sciencurious",
+        "techskills"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "pi-ambient",
+      "name": "π Ambient AI",
+      "slug": "kpihx-labs/pi",
+      "cluster": "ai",
+      "featured": true,
+      "logo": "ai.svg",
+      "summary": "Always-on local personal AI architecture: streaming voice, user-owned graph memory, continuous learning.",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "Live"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/pi",
+        "live": "/research#pi",
+        "gitlab": "https://gitlab.com/kpihx-labs/ai/pi"
+      },
+      "related": [
+        "ai-gateway",
+        "atlas",
+        "neural-ode",
+        "opencode-stream",
+        "pi-ear"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "pi-ear",
+      "name": "π Ear",
+      "slug": "kpihx-labs/pi-ear",
+      "cluster": "ai",
+      "featured": false,
+      "logo": "ai.svg",
+      "summary": "Reusable local streaming voice and speaker recognition backend for π Ambient AI.",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/pi-ear",
+        "gitlab": "https://gitlab.com/kpihx-labs/ai/pi-ear"
+      },
+      "related": [
+        "openvino-server",
+        "pi-ambient"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "ai-gateway",
+      "name": "AI Studio",
+      "slug": "kpihx-labs/k-ais",
+      "cluster": "ai",
+      "featured": true,
+      "logo": "ai.svg",
+      "summary": "Multimodal studio: Reasoning, STT/TTS, Vision (ComfyUI, remove bg), Docs & Video (OCR, PDF & Video digest), LLM detectors.",
+      "languages": [
+        "Go"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "Live"
+      ],
+      "links": {
+        "studio": "https://ai.kpihx-labs.com/studio",
+        "github": "https://github.com/kpihx-labs/k-ais",
+        "gitlab": "https://gitlab.com/kpihx-labs/ai/ai"
+      },
+      "related": [
+        "confyui",
+        "envision-copilot",
+        "fluid",
+        "openvino-server",
+        "pi-ambient",
+        "sapient-ai",
+        "stock-ai"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "openvino-server",
+      "name": "OpenVINO Server",
+      "slug": "kpihx-labs/openvino",
+      "cluster": "ai",
+      "featured": false,
+      "logo": "openvino",
+      "summary": "OpenVINO GenAI OpenAI-compatible local LLM server & CLI running Qwen3 IR on Intel Arc iGPU.",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/openvino",
+        "gitlab": "https://gitlab.com/kpihx-labs/ai/openvino"
+      },
+      "related": [
+        "ai-gateway",
+        "confyui",
+        "pi-ear"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "confyui",
+      "name": "ConfyUI",
+      "slug": "kpihx-labs/confyui",
+      "cluster": "ai",
+      "featured": false,
+      "logo": "ai.svg",
+      "summary": "ComfyUI daemon & CLI over Intel Arc XPU with lazy start and automatic idle shutdown.",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "PyPI"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/confyui",
+        "pypi": "https://pypi.org/project/confyui/",
+        "gitlab": "https://gitlab.com/kpihx-labs/ai/confyui"
+      },
+      "related": [
+        "ai-gateway",
+        "nobg",
+        "openvino-server"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "nobg",
+      "name": "NoBG",
+      "slug": "kpihx-labs/nobg",
+      "cluster": "ai",
+      "featured": false,
+      "logo": "ai.svg",
+      "summary": "Fast local AI background removal CLI for clean assets and visual pipelines.",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "PyPI"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/nobg",
+        "pypi": "https://pypi.org/user/KpihX/",
+        "gitlab": "https://gitlab.com/kpihx-labs/ai/nobg"
+      },
+      "related": [
+        "confyui",
+        "pi-ui"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "slug": "KpihX/atlas",
+      "cluster": "ai",
+      "featured": false,
+      "logo": "ai.svg",
+      "summary": "Ambient multi-agent collaboration system with live shared memory and structured worker lifecycles.",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/KpihX/atlas",
+        "gitlab": "https://gitlab.com/kpihx-pro/atlas"
+      },
+      "related": [
+        "opencode-stream",
+        "pi-ambient"
+      ],
+      "origin": "Pro"
+    },
+    {
+      "id": "envision-copilot",
+      "name": "Envision Copilot",
+      "slug": "KpihX/envision-copilot",
+      "cluster": "academic",
+      "featured": true,
+      "logo": "latex",
+      "summary": "Lokad PSC: modular RAG pipeline + LaTeX report & deck for querying complex Supply Chain DSL codebases.",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/KpihX/envision-copilot",
+        "report": "https://github.com/KpihX/envision-copilot-report",
+        "research": "/research#envision-copilot",
+        "gitlab": "https://gitlab.com/kpihx-academic/k-x/envision/envision-copilot"
+      },
+      "related": [
+        "ai-gateway",
+        "neural-ode"
+      ],
+      "origin": "Academic"
+    },
+    {
+      "id": "neural-ode",
+      "name": "Neural ODEs",
+      "slug": "KpihX/neural-ode",
+      "cluster": "academic",
+      "featured": true,
+      "logo": "pytorch",
+      "summary": "Continuous-depth neural networks, adjoint sensitivity, LaTeX report & deck (X24 CSC_51076).",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/KpihX/neural-ode",
+        "report": "https://github.com/KpihX/neural-ode-report",
+        "research": "/research#neural-ode",
+        "gitlab": "https://gitlab.com/kpihx-academic/k-x/neural-ode"
+      },
+      "related": [
+        "envision-copilot",
+        "pi-ambient",
+        "proxskip-review",
+        "rocket-durability",
+        "sciencurious",
+        "transformers-lab"
+      ],
+      "origin": "Academic"
+    },
+    {
+      "id": "proxskip-review",
+      "name": "ProxSkip Review",
+      "slug": "KpihX/proxskip-article-review",
+      "cluster": "academic",
+      "featured": false,
+      "logo": "latex",
+      "summary": "Critical LaTeX reading note on ProxSkip communication acceleration under graph topology (APM 51178).",
+      "languages": [
+        "LaTeX"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/KpihX/proxskip-article-review",
+        "research": "/research#distributed-opt",
+        "gitlab": "https://gitlab.com/kpihx-academic/k-x/proxskip-article-review"
+      },
+      "related": [
+        "decentralisation-privacy",
+        "neural-ode"
+      ],
+      "origin": "Academic"
+    },
+    {
+      "id": "decentralisation-privacy",
+      "name": "Decentralized Privacy",
+      "slug": "KpihX/decentralisation-privacy-presentation",
+      "cluster": "academic",
+      "featured": false,
+      "logo": "python",
+      "summary": "Collaborative learning study on privacy amplification by decentralization (APM 51178).",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/KpihX/decentralisation-privacy-presentation",
+        "research": "/research#distributed-opt",
+        "gitlab": "https://gitlab.com/kpihx-academic/k-x/decentralisation-privacy-presentation"
+      },
+      "related": [
+        "proxskip-review"
+      ],
+      "origin": "Academic"
+    },
+    {
+      "id": "transformers-lab",
+      "name": "Transformers & Transfer",
+      "slug": "KpihX/transformers-presentation",
+      "cluster": "academic",
+      "featured": false,
+      "logo": "pytorch",
+      "summary": "Self-attention dissection and transfer learning presentation (X24 CSC_51054).",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/KpihX/transformers-presentation",
+        "research": "/research#transformers",
+        "gitlab": "https://gitlab.com/kpihx-academic/k-x/transformers-presentation"
+      },
+      "related": [
+        "kaggle-llm",
+        "neural-ode"
+      ],
+      "origin": "Academic"
+    },
+    {
+      "id": "kaggle-llm",
+      "name": "Name That LLM",
+      "slug": "KpihX/name-that-llm",
+      "cluster": "ai",
+      "featured": false,
+      "logo": "kaggle",
+      "summary": "Competitive ML & ensemble modeling pipeline on Kaggle with strict OOF validation.",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "Kaggle"
+      ],
+      "links": {
+        "github": "https://github.com/KpihX/name-that-llm",
+        "kaggle": "https://www.kaggle.com/ivannkamdem",
+        "gitlab": "https://gitlab.com/kpihx-pro/name-that-llm"
+      },
+      "related": [
+        "rocket-durability",
+        "transformers-lab"
+      ],
+      "origin": "Pro"
+    },
+    {
+      "id": "rocket-durability",
+      "name": "Rocket Durability AI",
+      "slug": "KpihX/rocket-durability-ai",
+      "cluster": "academic",
+      "featured": false,
+      "logo": "python",
+      "summary": "Machine learning predictive maintenance pipeline for rocket engine durability.",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/KpihX/rocket-durability-ai",
+        "gitlab": "https://gitlab.com/kpihx-pro/rocket-durability-ai"
+      },
+      "related": [
+        "kaggle-llm",
+        "neural-ode"
+      ],
+      "origin": "Pro"
+    },
+    {
+      "id": "sapient-ai",
+      "name": "Sapient AI",
+      "slug": "KpihX/sapient-ai",
+      "cluster": "ai",
+      "featured": true,
+      "logo": "ai.svg",
+      "summary": "3rd Prize IPAI Foundation Hackathon (Heilbronn): proactive AI platform unifying school comms & timetables.",
+      "languages": [
+        "TypeScript",
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "Live"
+      ],
+      "links": {
+        "github": "https://github.com/KpihX/sapient-ai",
+        "demo": "https://sapient-ai.kpihx-labs.com/demo",
+        "gitlab": "https://gitlab.com/kpihx-labs/hackathons/sapient-ai"
+      },
+      "related": [
+        "ai-gateway",
+        "stock-ai"
+      ],
+      "origin": "Hackathons"
+    },
+    {
+      "id": "stock-ai",
+      "name": "Stock AI",
+      "slug": "KpihX/stock-ai",
+      "cluster": "ai",
+      "featured": true,
+      "logo": "ai.svg",
+      "summary": "Agentic food supply chain ordering and inventory platform built for Stockline.",
+      "languages": [
+        "TypeScript",
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "Live"
+      ],
+      "links": {
+        "github": "https://github.com/KpihX/stock-ai",
+        "demo": "https://stock-ai.kpihx-labs.com/demo",
+        "gitlab": "https://gitlab.com/kpihx-labs/hackathons/stock-ai"
+      },
+      "related": [
+        "ai-gateway",
+        "sapient-ai"
+      ],
+      "origin": "Hackathons"
+    },
+    {
+      "id": "browser-proxy",
+      "name": "Browser Proxy",
+      "slug": "kpihx-labs/browser-proxy",
+      "cluster": "proxies",
+      "featured": true,
+      "logo": "labs.svg",
+      "summary": "Sovereign JSON-RPC Chromium/Edge automation daemon with visible windows and HITL safety gates.",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "npm",
+        "PyPI"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/browser-proxy",
+        "npm": "https://www.npmjs.com/package/browser-proxy-ext",
+        "gitlab": "https://gitlab.com/kpihx-labs/proxies/browser-proxy",
+        "pypi": "https://pypi.org/project/browser-proxy/"
+      },
+      "related": [
+        "desk-proxy",
+        "mail-proxy",
+        "opencode-hooks",
+        "tg-proxy",
+        "vault-proxy",
+        "web-cli"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "desk-proxy",
+      "name": "Desk Proxy",
+      "slug": "kpihx-labs/desk-proxy",
+      "cluster": "proxies",
+      "featured": false,
+      "logo": "linux",
+      "summary": "Wayland/X11 desktop automation CLI with AT-SPI inspection, OCR find, and HITL gates.",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "PyPI"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/desk-proxy",
+        "pypi": "https://pypi.org/user/KpihX/",
+        "gitlab": "https://gitlab.com/kpihx-labs/proxies/desk-proxy"
+      },
+      "related": [
+        "browser-proxy",
+        "inkterop"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "mail-proxy",
+      "name": "Mail Proxy",
+      "slug": "kpihx-labs/mail-proxy",
+      "cluster": "proxies",
+      "featured": false,
+      "logo": "mail",
+      "summary": "Unified multi-account IMAP/SMTP RPC CLI with fail-closed HITL approvals.",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "PyPI"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/mail-proxy",
+        "gitlab": "https://gitlab.com/kpihx-labs/proxies/mail-proxy",
+        "pypi": "https://pypi.org/project/mail-proxy/"
+      },
+      "related": [
+        "browser-proxy",
+        "tg-proxy"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "tg-proxy",
+      "name": "Telegram Proxy",
+      "slug": "kpihx-labs/tg-proxy",
+      "cluster": "proxies",
+      "featured": false,
+      "logo": "terminal",
+      "summary": "Telegram CLI combining Bot API and Telethon user operations with clean JSON-RPC.",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "PyPI"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/tg-proxy",
+        "gitlab": "https://gitlab.com/kpihx-labs/proxies/tg-proxy",
+        "pypi": "https://pypi.org/project/tg-proxy/"
+      },
+      "related": [
+        "browser-proxy",
+        "mail-proxy"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "inkterop",
+      "name": "Inkterop",
+      "slug": "kpihx-labs/inkterop",
+      "cluster": "proxies",
+      "featured": false,
+      "logo": "labs.svg",
+      "summary": "Handwritten note interoperability toolkit converting Saber vaults to PDF, SVG, PNG, and OCR text.",
+      "languages": [
+        "Python",
+        "TypeScript"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "npm"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/inkterop",
+        "npm": "https://www.npmjs.com/package/inkterop-app",
+        "gitlab": "https://gitlab.com/kpihx-labs/inkterop"
+      },
+      "related": [
+        "desk-proxy",
+        "sciencurious"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "vm-lab",
+      "name": "VM Lab",
+      "slug": "kpihx-labs/vm-lab",
+      "cluster": "proxies",
+      "featured": false,
+      "logo": "linux",
+      "summary": "Agnostic KVM/libvirt CLI for declarative OS assets and unattended VM provisioning.",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "PyPI"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/vm-lab",
+        "gitlab": "https://gitlab.com/kpihx-labs/vm-lab",
+        "pypi": "https://pypi.org/project/vm-lab/"
+      },
+      "related": [
+        "fluid",
+        "web-cli"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "web-cli",
+      "name": "Web CLI",
+      "slug": "kpihx-labs/web",
+      "cluster": "proxies",
+      "featured": false,
+      "logo": "labs.svg",
+      "summary": "Local-first web investigation CLI for discovery, bounded crawling, and verified retrieval.",
+      "languages": [
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/web",
+        "gitlab": "https://gitlab.com/kpihx-labs/web"
+      },
+      "related": [
+        "browser-proxy",
+        "vm-lab"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "opencode-stream",
+      "name": "OpenCode Stream",
+      "slug": "kpihx-labs/opencode-web-stream",
+      "cluster": "opencode",
+      "featured": true,
+      "logo": "ai.svg",
+      "summary": "Live streaming web interface and voice/telemetry bridge for OpenCode autonomous sessions.",
+      "languages": [
+        "TypeScript"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "npm"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/opencode-web-stream",
+        "npm": "https://www.npmjs.com/package/opencode-web-stream",
+        "gitlab": "https://gitlab.com/kpihx-labs/opencode/opencode-web-stream"
+      },
+      "related": [
+        "atlas",
+        "latex-to-unicode",
+        "opencode-hooks",
+        "opencode-tmux",
+        "pi-ambient"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "opencode-hooks",
+      "name": "OpenCode Hooks",
+      "slug": "@kpihx/opencode-hooks",
+      "cluster": "opencode",
+      "featured": false,
+      "logo": "ai.svg",
+      "summary": "Sovereign kernel guardrails, startup context injection, and safety hooks for OpenCode V2.",
+      "languages": [
+        "TypeScript"
+      ],
+      "registries": [
+        "npm"
+      ],
+      "links": {
+        "npm": "https://www.npmjs.com/package/@kpihx/opencode-hooks"
+      },
+      "related": [
+        "browser-proxy",
+        "opencode-stream",
+        "opencode-tmux"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "opencode-tmux",
+      "name": "OpenCode Tmux",
+      "slug": "kpihx-labs/opencode-tmux",
+      "cluster": "opencode",
+      "featured": false,
+      "logo": "ai.svg",
+      "summary": "Interactive tmux pane orchestration and HITL elevation plugin for coding agents.",
+      "languages": [
+        "TypeScript"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "npm"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/opencode-tmux",
+        "npm": "https://www.npmjs.com/package/@kpihx/opencode-tmux",
+        "gitlab": "https://gitlab.com/kpihx-labs/opencode/opencode-tmux"
+      },
+      "related": [
+        "opencode-hooks",
+        "opencode-stream"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "latex-to-unicode",
+      "name": "LaTeX to Unicode",
+      "slug": "kpihx-labs/latex-to-unicode",
+      "cluster": "proxies",
+      "featured": true,
+      "logo": "rust",
+      "summary": "High-performance Rust LaTeX-to-Unicode renderer with C/FFI bindings for terminals and Neovim.",
+      "languages": [
+        "Rust"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "crates.io"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/latex-to-unicode",
+        "crates": "https://crates.io/users/KpihX",
+        "gitlab": "https://gitlab.com/kpihx-labs/latex-to-unicode"
+      },
+      "related": [
+        "kk",
+        "markview-nvim",
+        "memory-manager",
+        "opencode-stream",
+        "sciencurious"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "markview-nvim",
+      "name": "Markview FFI",
+      "slug": "kpihx-labs/markview.nvim",
+      "cluster": "academic",
+      "featured": false,
+      "logo": "neovim",
+      "summary": "Neovim live Markdown & LaTeX rendering powered by native Rust latex-to-unicode FFI.",
+      "languages": [
+        "Lua"
+      ],
+      "registries": [
+        "GitHub"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/markview.nvim"
+      },
+      "related": [
+        "latex-to-unicode"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "kk",
+      "name": "K&K Encrypted Comms",
+      "slug": "kpihx-labs/kk",
+      "cluster": "proxies",
+      "featured": false,
+      "logo": "rust",
+      "summary": "Local-first encrypted communication primitives in Rust with signed payloads and rooms.",
+      "languages": [
+        "Rust"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "crates.io"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/kk",
+        "gitlab": "https://gitlab.com/kpihx-labs/kk",
+        "crates": "https://crates.io/crates/k-k"
+      },
+      "related": [
+        "fluid",
+        "latex-to-unicode"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "sciencurious",
+      "name": "ScienCurious",
+      "slug": "kpihx-labs/sciencurious",
+      "cluster": "academic",
+      "featured": true,
+      "logo": "sciencurious.svg",
+      "summary": "Physics and mathematics intuition portal, structured notebooks, and scientific popularization.",
+      "languages": [
+        "JavaScript",
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "Hugging Face",
+        "Live"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/sciencurious",
+        "live": "https://science.kpihx-labs.com",
+        "hf": "https://huggingface.co/spaces/KpihX/sciencurious",
+        "gitlab": "https://gitlab.com/kpihx-labs/sciencurious"
+      },
+      "related": [
+        "inkterop",
+        "kpihx-labs-site",
+        "latex-to-unicode",
+        "neural-ode",
+        "techskills"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "techskills",
+      "name": "TechSkills",
+      "slug": "kpihx-labs/techskills",
+      "cluster": "academic",
+      "featured": true,
+      "logo": "techskills.svg",
+      "summary": "Practical Linux, networking, DevOps, and sovereign tooling engineering handbook.",
+      "languages": [
+        "JavaScript",
+        "Python"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab",
+        "Hugging Face",
+        "Live"
+      ],
+      "links": {
+        "github": "https://github.com/kpihx-labs/techskills",
+        "live": "https://tech.kpihx-labs.com",
+        "gitlab": "https://gitlab.com/kpihx-labs/techskills",
+        "hf": "https://huggingface.co/spaces/KpihX/techskills"
+      },
+      "related": [
+        "fluid",
+        "kpihx-labs-site",
+        "sciencurious"
+      ],
+      "origin": "KπX-Labs"
+    },
+    {
+      "id": "memory-manager",
+      "name": "Memory Manager",
+      "slug": "KpihX/memory-manager",
+      "cluster": "academic",
+      "featured": true,
+      "logo": "c",
+      "summary": "Custom C dynamic memory allocator (KpihX_mm) with block coalescing, benchmarks, and LaTeX report.",
+      "languages": [
+        "C",
+        "LaTeX"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/KpihX/memory-manager",
+        "gitlab": "https://gitlab.com/kpihx-academic/memory-manager"
+      },
+      "related": [
+        "latex-to-unicode",
+        "while-compiler"
+      ],
+      "origin": "Academic"
+    },
+    {
+      "id": "rope-editor",
+      "name": "Rope Editor",
+      "slug": "KpihX/rope-editor",
+      "cluster": "academic",
+      "featured": true,
+      "logo": "java",
+      "summary": "High-efficiency Java text editor backed by balanced Rope trees for O(log n) edits (X24).",
+      "languages": [
+        "Java"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/KpihX/rope-editor",
+        "gitlab": "https://gitlab.com/kpihx-academic/k-x/rope-editor"
+      },
+      "related": [
+        "percolation",
+        "pseudo-writer",
+        "while-compiler"
+      ],
+      "origin": "Academic"
+    },
+    {
+      "id": "while-compiler",
+      "name": "WHILE Compiler",
+      "slug": "KpihX/while-compiler",
+      "cluster": "academic",
+      "featured": false,
+      "logo": "java",
+      "summary": "Full lexer, parser, AST, and compiler for the imperative WHILE language in Java (X24).",
+      "languages": [
+        "Java"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/KpihX/while-compiler",
+        "gitlab": "https://gitlab.com/kpihx-academic/k-x/while-compiler"
+      },
+      "related": [
+        "memory-manager",
+        "rope-editor"
+      ],
+      "origin": "Academic"
+    },
+    {
+      "id": "pseudo-writer",
+      "name": "Pseudo Writer",
+      "slug": "KpihX/pseudo-writer",
+      "cluster": "academic",
+      "featured": false,
+      "logo": "java",
+      "summary": "Probabilistic n-gram / Markov chain text generator implemented in Java.",
+      "languages": [
+        "Java"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/KpihX/pseudo-writer",
+        "gitlab": "https://gitlab.com/kpihx-academic/pseudo-writer"
+      },
+      "related": [
+        "percolation",
+        "rope-editor"
+      ],
+      "origin": "Academic"
+    },
+    {
+      "id": "percolation",
+      "name": "Percolation",
+      "slug": "KpihX/percolation",
+      "cluster": "academic",
+      "featured": false,
+      "logo": "java",
+      "summary": "Union-Find and Monte Carlo percolation threshold simulation in Java (X24).",
+      "languages": [
+        "Java"
+      ],
+      "registries": [
+        "GitHub",
+        "GitLab"
+      ],
+      "links": {
+        "github": "https://github.com/KpihX/percolation",
+        "gitlab": "https://gitlab.com/kpihx-academic/k-x/percolation"
+      },
+      "related": [
+        "pseudo-writer",
+        "rope-editor"
+      ],
+      "origin": "Academic"
+    }
+  ]
+}

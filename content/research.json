@@ -1,0 +1,110 @@
+{
+  "title": "Research Pole · KπX",
+  "description": "Papers, critical reviews, academic reports, and live π research.",
+  "defaultTheme": "dark",
+  "piDefault": "shape:pi",
+  "piCycle": "shape:pi,text:AI,text:AMBIENT,text:KπX",
+  "hero": {
+    "heading": "Research, papers & live lines.",
+    "lead": "Readings, critical reviews, academic reports, and active explorations."
+  },
+  "entries": [
+    {
+      "id": "pi",
+      "status": "LIVE",
+      "domain": "Ambient AI · World Models",
+      "institution": "KπX Research",
+      "title": "π · Always-On Personal AI",
+      "summary": "Continual-learning personal AI: native voice stream, user-owned graph memory, JEPA latent world models.",
+      "papers": [
+        { "title": "A Path Towards Autonomous Machine Intelligence (LeCun, 2022)", "href": "https://openreview.net/pdf?id=BZ5a1r-kVsf" },
+        { "title": "I-JEPA & V-JEPA 2 (Assran et al., 2023-2025)", "href": "https://arxiv.org/abs/2506.09985" },
+        { "title": "VL-JEPA: Selective Decoding (2025)", "href": "https://arxiv.org/abs/2512.10942" }
+      ],
+      "repos": [
+        { "label": "kpihx-labs/pi", "href": "https://github.com/kpihx-labs/pi" },
+        { "label": "kpihx-labs/pi-ear", "href": "https://github.com/kpihx-labs/pi-ear" }
+      ]
+    },
+    {
+      "id": "dxo-culling",
+      "status": "INTERNSHIP",
+      "domain": "Computer Vision",
+      "institution": "DxO Labs (2026)",
+      "title": "Assisted Image Culling · Eye-State & Perceptual Blur",
+      "summary": "Eye-state geometric detector + 6-class CNN (F1 0.93) and blur detection on 4,728 images (F1 0.86) with interpretable blur/bokeh maps.",
+      "papers": [
+        { "title": "RetinaFace (Deng et al., CVPR 2020)", "href": "https://arxiv.org/abs/1905.00641" },
+        { "title": "The Blur Effect: No-Reference Perceptual Blur Metric (Crete et al., SPIE 2007)", "href": "https://hal.science/hal-00232709" }
+      ],
+      "repos": [
+        { "label": "Timeline /kpihx", "href": "/kpihx#timeline" }
+      ]
+    },
+    {
+      "id": "envision-copilot",
+      "status": "PSC",
+      "domain": "RAG · Code Intelligence",
+      "institution": "Lokad · X24 (2025 - 2026)",
+      "title": "Envision Copilot · Modular RAG over DSL",
+      "summary": "Parsing -> Chunking -> Embeddings -> Retrieval pipeline for querying Supply Chain DSL codebases.",
+      "papers": [
+        { "title": "Retrieval-Augmented Generation (Lewis et al., 2020)", "href": "https://arxiv.org/abs/2005.11401" }
+      ],
+      "repos": [
+        { "label": "Code", "href": "https://github.com/KpihX/envision-copilot" },
+        { "label": "Report", "href": "https://github.com/KpihX/envision-copilot-report" },
+        { "label": "Deck", "href": "https://github.com/KpihX/envision-copilot-presentation" }
+      ]
+    },
+    {
+      "id": "neural-ode",
+      "status": "X24",
+      "domain": "Dynamical Systems · DL",
+      "institution": "École Polytechnique · CSC_51076",
+      "title": "Neural ODE & pH-ODE",
+      "summary": "Adjoint sensitivity in O(1) memory and large-angle pendulum benchmark: Discrete NN vs Chen et al. Neural ODE vs 68-param dissipative port-Hamiltonian ODE (JAX x64).",
+      "papers": [
+        { "title": "Neural Ordinary Differential Equations (Chen et al., NeurIPS 2018)", "href": "https://arxiv.org/abs/1806.07366" },
+        { "title": "Dissipative SymODEN: Hamiltonian Dynamics with Dissipation (Zhong, Dey & Chakraborty, 2020)", "href": "https://arxiv.org/abs/2002.08860" }
+      ],
+      "repos": [
+        { "label": "Code", "href": "https://github.com/KpihX/neural-ode" },
+        { "label": "Report", "href": "https://github.com/KpihX/neural-ode-report" },
+        { "label": "Deck", "href": "https://github.com/KpihX/neural-ode-presentation" }
+      ]
+    },
+    {
+      "id": "distributed-opt",
+      "status": "X24",
+      "domain": "Privacy · Optimization",
+      "institution": "École Polytechnique · APM_51178",
+      "title": "Privacy & ProxSkip",
+      "summary": "Decentralized differential privacy amplification via gossip & Muffliato, paired with a critical review of ProxSkip under graph topology.",
+      "papers": [
+        { "title": "Privacy Amplification by Decentralization (Cyffers & Bellet, AISTATS 2022)", "href": "https://arxiv.org/abs/2012.05326" },
+        { "title": "Muffliato: Peer-to-Peer Privacy Amplification (Cyffers et al., NeurIPS 2022)", "href": "https://arxiv.org/abs/2206.05091" },
+        { "title": "ProxSkip (Mishchenko et al., ICML 2022)", "href": "https://arxiv.org/abs/2202.09357" }
+      ],
+      "repos": [
+        { "label": "Privacy Deck", "href": "https://github.com/KpihX/decentralisation-privacy-presentation" },
+        { "label": "ProxSkip Review", "href": "https://github.com/KpihX/proxskip-article-review" }
+      ]
+    },
+    {
+      "id": "transformers",
+      "status": "X24",
+      "domain": "NLP · Ensembling",
+      "institution": "École Polytechnique · CSC_51054",
+      "title": "Transformers & Competitive LLM Ensembling",
+      "summary": "Self-attention and transfer learning study paired with strict OOF validation on Kaggle.",
+      "papers": [
+        { "title": "Attention Is All You Need (Vaswani et al., 2017)", "href": "https://arxiv.org/abs/1706.03762" }
+      ],
+      "repos": [
+        { "label": "Deck", "href": "https://github.com/KpihX/transformers-presentation" },
+        { "label": "Name That LLM", "href": "https://github.com/KpihX/name-that-llm" }
+      ]
+    }
+  ]
+}

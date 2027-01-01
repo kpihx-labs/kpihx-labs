@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { renderIcon } from "../k-ui/icons";
+import { renderBadgeIcon } from "../lib/badges";
+import site from "../../content/site.json";
+import research from "../../content/research.json";
+
+const arrowUpRight = renderIcon("arrow-up-right", 14);
+---
+<BaseLayout
+  title={research.title}
+  description={research.description}
+  defaultTheme={research.defaultTheme as "dark" | "light"}
+  piDefault={research.piDefault}
+  piCycle={research.piCycle}
+  footerLabel={site.footerPortal}
+  currentPath="/research"
+>
+  <section class="k-page-head">
+    <h1 class="k-h1">{research.hero.heading}</h1>
+    <p class="k-lead">{research.hero.lead}</p>
+  </section>
+
+  <section class="k-section" data-pi-section="shape:pi">
+    <div class="k-research-list">
+      {research.entries.map((entry) => (
+        <article class="k-card k-research-card" id={entry.id}>
+          <div class="k-card-top">
+            <div class="k-research-meta">
+              {entry.status === "LIVE" ? (
+                <span class="k-live-pill"><i class="k-pulse-dot"></i>LIVE</span>
+              ) : (
+                <span class="k-mini-tag k-mini-reg">{entry.status}</span>
+              )}
+              <span class="k-research-inst">{entry.institution}</span>
+            </div>
+            <span class="k-mini-tag">{entry.domain}</span>
+          </div>
+
+          <h2 class="k-research-title">{entry.title}</h2>
+          <p class="k-research-summary">{entry.summary}</p>
+
+          <div class="k-research-papers">
+            <div class="k-insp-kicker">Foundational Papers</div>
+            <ul>
+              {entry.papers.map((paper) => (
+                <li>
+                  <a href={paper.href} target="_blank" rel="noopener noreferrer">
+                    <span>{paper.title}</span>
+                    <span set:html={arrowUpRight} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="k-ai-links">
+            {entry.repos.map((r) => (
+              <a
+                class="k-btn k-btn-sm"
+                href={r.href}
+                target={r.href.startsWith("http") ? "_blank" : undefined}
+                rel={r.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              >
+                <span set:html={renderBadgeIcon(r.href.includes("github") ? "github" : "file", 13)} />
+                <span>{r.label}</span>
+                {r.href.startsWith("http") && <span set:html={arrowUpRight} />}
+              </a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

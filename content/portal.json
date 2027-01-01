@@ -1,95 +1,137 @@
 {
   "title": "KπX-Labs",
-  "description": "Self-hosted infrastructure, open-source tools, independent research.",
+  "description": "Reducing friction between ideas and reality.",
   "defaultTheme": "dark",
   "asciiMark": { "key": "KPIHX-LABS", "size": "S8" },
   "piDefault": "text:KπX-Labs",
   "piCycle": "text:KπX-Labs,shape:bulb,text:FLUID,text:AI,shape:pi,shape:world",
   "hero": {
     "heading": "Reducing friction between ideas and reality.",
-    "lead": "Self-hosted infrastructure, open-source tools, independent research.",
-    "primaryAction": { "label": "Open /kpihx", "href": "/kpihx" },
-    "secondaryAction": { "label": "Ecosystem", "href": "#ecosystem" }
+    "lead": "",
+    "primaryAction": {
+      "label": "Explore /kpihx",
+      "href": "/kpihx",
+      "icon": "kpihx"
+    },
+    "secondaryAction": { "label": "AI & Studio", "href": "/ai", "icon": "ai" },
+    "tertiaryAction": {
+      "label": "Projects Map",
+      "href": "/projects",
+      "icon": "grid"
+    }
   },
   "ecosystem": [
     {
-      "title": "Fluid",
-      "summary": "For a fluid and sovereign infrastructure.",
-      "detail": "Docker Compose · Tailscale · Traefik",
-      "href": "https://github.com/kpihx-labs/fluid",
-      "pi": "text:FLUID"
-    },
-    {
-      "title": "AI Gateway",
-      "summary": "One gateway to local Intel Arc inference.",
-      "detail": "OpenVINO GenAI · OpenAI-compatible",
-      "href": "https://github.com/kpihx-labs",
-      "pi": "text:AI"
-    },
-    {
-      "title": "Tools & Proxies",
-      "summary": "Sovereign CLIs on PyPI, crates.io and npm.",
-      "detail": "browser-proxy · mail-proxy · vm-lab · kk",
-      "href": "https://pypi.org/user/kpihx/",
-      "pi": "text:CLI"
-    },
-    {
-      "title": "π Research",
-      "summary": "Local graph memory and continuous learning.",
-      "detail": "Ambient AI · adaptive memory",
-      "href": "/kpihx",
+      "title": "Research Pole",
+      "logo": "file",
+      "summary": "Foundational papers, X24 reports, DxO vision, Lokad RAG, and π.",
+      "detail": "JEPA · Neural ODEs · RetinaFace · ProxSkip",
+      "href": "/research",
       "pi": "shape:pi"
     },
     {
-      "title": "Media",
-      "summary": "ScienCurious, TechSkills and HypeHorizon.",
-      "detail": "Science outreach and engineering",
-      "href": "#showcase",
-      "pi": "text:HORIZON"
+      "title": "Fluid",
+      "logo": "fluid.svg",
+      "summary": "P2P Docker Compose placement, Tailscale failover, Find & Cloud.",
+      "detail": "Topology · Traefik · Tailscale",
+      "href": "/fluid",
+      "pi": "text:FLUID"
     },
     {
-      "title": "Homelab",
-      "summary": "Network design, Proxmox, zero-trust governance.",
-      "detail": "Proxmox VE · Cloudflare · Vaultwarden",
-      "href": "https://kpihx-labs.github.io/k-homelab-presentation/",
-      "pi": "text:LABS"
+      "title": "AI & Studio",
+      "logo": "ai.svg",
+      "summary": "Multimodal inference on Intel Arc, OpenCode runtimes, and π.",
+      "detail": "OpenVINO · PyTorch · Kaggle · HF",
+      "href": "/ai",
+      "pi": "text:AI"
+    },
+    {
+      "title": "Projects",
+      "logo": "labs.svg",
+      "summary": "3D Orbit and catalog across 45+ repositories and packages.",
+      "detail": "Python · TS · Rust · C · Java · LaTeX",
+      "href": "/projects",
+      "pi": "shape:world"
+    },
+    {
+      "title": "Skills",
+      "logo": "kpihx.svg",
+      "summary": "Modular agent know-how: open on GitHub or on request.",
+      "detail": "14+ public · 11+ private",
+      "href": "/skills",
+      "pi": "shape:bulb"
+    },
+    {
+      "title": "π-ui Studio",
+      "logo": "labs.svg",
+      "summary": "Dual-theme graphic kernel (Obsidienne / Brume) for web, decks, Android.",
+      "detail": "ui.kpihx-labs.com · @kpihx/pi-ui",
+      "href": "https://ui.kpihx-labs.com",
+      "pi": "shape:pi"
     }
   ],
   "showcase": [
     {
       "title": "ScienCurious",
       "logo": "sciencurious.svg",
-      "summary": "Physics and math intuition, in short form.",
-      "detail": "YouTube · TikTok · Facebook",
-      "href": "#showcase",
+      "summary": "Physics and math intuition, notebooks and short-form pedagogy.",
+      "detail": "science.kpihx-labs.com",
+      "href": "https://science.kpihx-labs.com",
       "pi": "text:ScienCurious"
     },
     {
       "title": "TechSkills",
-      "summary": "Systems, networks and local tools. No black boxes.",
-      "detail": "Practical guides · Linux · DevOps",
-      "href": "#showcase",
+      "logo": "techskills.svg",
+      "summary": "Linux, networks, and local engineering. Zero black boxes.",
+      "detail": "tech.kpihx-labs.com",
+      "href": "https://tech.kpihx-labs.com",
       "pi": "text:TechSkills"
     },
     {
-      "title": "HypeHorizon",
-      "summary": "News, culture and a clear read of our times.",
-      "detail": "Critical watch · society · tech",
-      "href": "#showcase",
-      "pi": "text:HypeHorizon"
+      "title": "Homelab Archive",
+      "logo": "homelab.svg",
+      "summary": "Proxmox VE, Tailscale, Traefik, and Cloudflare playbook.",
+      "detail": "homelab.kpihx-labs.com",
+      "href": "https://homelab.kpihx-labs.com",
+      "pi": "text:LABS"
     },
     {
-      "title": "Skills & Kernel",
-      "summary": "Modular know-how: systems, documents, slides and interfaces.",
-      "detail": "k-fluid · k-ui · k-presentation · k-tex",
-      "href": "https://github.com/kpihx-labs",
-      "pi": "shape:bulb"
+      "title": "Kaggle & HF",
+      "logo": "kaggle",
+      "summary": "Competitive ML notebooks, models, and static spaces.",
+      "detail": "kaggle.com/ivannkamdem · hf.co/KpihX",
+      "href": "https://www.kaggle.com/ivannkamdem",
+      "pi": "text:AI"
     }
   ],
   "registries": [
-    { "value": "12", "label": "PyPI packages", "href": "https://pypi.org/user/kpihx/", "pi": "text:PYPI" },
-    { "value": "3", "label": "Rust crates", "href": "https://crates.io/users/kpihx", "pi": "text:RUST" },
-    { "value": "2", "label": "npm packages", "href": "https://www.npmjs.com/~kpihx", "pi": "text:NPM" },
-    { "value": "100%", "label": "Local-first", "href": "https://github.com/kpihx-labs", "pi": "text:LABS" }
+    {
+      "value": "12+",
+      "label": "PyPI packages",
+      "icon": "pypi",
+      "href": "https://pypi.org/user/KpihX/",
+      "pi": "text:PYPI"
+    },
+    {
+      "value": "10+",
+      "label": "npm packages",
+      "icon": "npm",
+      "href": "https://www.npmjs.com/~kpihx",
+      "pi": "text:NPM"
+    },
+    {
+      "value": "4+",
+      "label": "Rust crates",
+      "icon": "crates",
+      "href": "https://crates.io/users/KpihX",
+      "pi": "text:RUST"
+    },
+    {
+      "value": "100%",
+      "label": "Local-first",
+      "icon": "fluid",
+      "href": "/fluid",
+      "pi": "text:FLUID"
+    }
   ]
 }

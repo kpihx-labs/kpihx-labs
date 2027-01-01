@@ -1,7 +1,9 @@
 ---
 import "../k-ui/tokens.css";
 import "../k-ui/primitives.css";
+import "../styles/site.css";
 import { renderIcon } from "../k-ui/icons";
+import { renderBadgeIcon } from "../lib/badges";
 import labsLogo from "../k-ui/logos/labs.svg?raw";
 import kpihxLogo from "../k-ui/logos/kpihx.svg?raw";
 import site from "../../content/site.json";
@@ -32,8 +34,19 @@ const sunIcon = renderIcon("sun", 16);
 const moonIcon = renderIcon("moon", 16);
 const menuIcon = renderIcon("menu", 17);
 const closeIcon = renderIcon("close", 17);
+const mailIcon = renderBadgeIcon("mail", 14);
 const headerMark = brandIcon === "brand-hood" ? kpihxLogo : labsLogo;
 const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favicon-labs.svg";
+
+const navTransition = (href: string) => {
+  if (href === "/kpihx") return "text:KπX";
+  if (href === "/fluid") return "text:FLUID";
+  if (href === "/ai" || href === "/demos") return "text:AI";
+  if (href === "/research") return "shape:pi";
+  if (href === "/projects") return "shape:world";
+  if (href === "/skills") return "shape:bulb";
+  return "text:KπX-Labs";
+};
 ---
 <!doctype html>
 <html lang={site.lang} data-theme={defaultTheme} data-default-theme={defaultTheme}>
@@ -95,13 +108,30 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
           {site.nav.map((item) => (
             <a
               href={item.href}
+              class={item.live ? "k-nav-link k-nav-live" : "k-nav-link"}
               aria-current={currentPath === item.href ? "page" : undefined}
-              data-pi-transition={item.href === "/kpihx" ? "text:KπX" : "text:KπX-Labs"}
+              data-pi-transition={navTransition(item.href)}
             >
-              {item.label}
+              {item.live ? (
+                <i class="k-pulse-dot k-nav-dot" aria-hidden="true"></i>
+              ) : (
+                <span class="k-nav-ico" set:html={renderBadgeIcon(item.icon, 13)} />
+              )}
+              <span>{item.label}</span>
             </a>
           ))}
         </nav>
+
+        <button
+          type="button"
+          class="k-contact-pill"
+          id="k-open-contact"
+          aria-label="Leave a message"
+          title="Contact / Leave a message"
+        >
+          <span set:html={mailIcon} />
+          <span>Contact</span>
+        </button>
 
         <button
           type="button"
@@ -132,18 +162,29 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
       <slot />
     </main>
 
-    <footer class="k-footer">
-      <span>{footerLabel}</span>
-      <div class="k-footer-links">
+    <footer class="k-footer k-footer-rich">
+      <div class="k-footer-top">
+        <div class="k-footer-brand">
+          <span class="k-brand-icon" set:html={headerMark} />
+          <span>{footerLabel}</span>
+        </div>
+        <button type="button" class="k-btn k-btn-sm" data-contact-trigger="contact">
+          <span set:html={mailIcon} />
+          <span>{site.email}</span>
+        </button>
+      </div>
+      <div class="k-footprint-grid">
         {site.socials.map((s) => (
           <a
+            class="k-chip-link"
             href={s.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={s.name}
             title={s.name}
-            set:html={renderIcon(s.icon as any, 16)}
-          />
+          >
+            <span set:html={renderBadgeIcon(s.icon, 13)} />
+            <span>{s.short}</span>
+          </a>
         ))}
       </div>
     </footer>
@@ -162,74 +203,318 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
       </button>
     </div>
     <nav class="k-drawer-nav">
-      {site.nav.map((item) => (
+      {site.nav.map((item, idx) => (
         <a
           href={item.href}
+          class={item.live ? "k-drawer-live" : undefined}
           aria-current={currentPath === item.href ? "page" : undefined}
-          data-pi-transition={item.href === "/kpihx" ? "shape:kpihx-hood" : "text:LABS"}
+          data-pi-transition={navTransition(item.href)}
         >
-          {item.label}
+          <span class="k-drawer-num">{String(idx + 1).padStart(2, "0")}</span>
+          {item.live ? (
+            <i class="k-pulse-dot k-nav-dot" aria-hidden="true"></i>
+          ) : (
+            <span class="k-nav-ico" set:html={renderBadgeIcon(item.icon, 14)} />
+          )}
+          <span>{item.label}</span>
         </a>
       ))}
+      <button type="button" class="k-drawer-contact" data-contact-trigger="contact">
+        <span set:html={mailIcon} />
+        <span>Contact / Leave a message</span>
+      </button>
     </nav>
   </aside>
 
-  <style>
-    :global([data-theme="dark"]) .k-icon-moon { display: none; }
-    :global([data-theme="dark"]) .k-icon-sun  { display: inline-flex; }
-    :global([data-theme="light"]) .k-icon-sun { display: none; }
-    :global([data-theme="light"]) .k-icon-moon { display: inline-flex; }
-    .k-brand-icon {
+  <!-- Global Contact & Skill Access Modal -->
+  <div class="k-modal-backdrop" id="k-contact-modal" data-open="false" role="dialog" aria-modal="true" aria-labelledby="k-modal-title">
+    <div class="k-modal-card">
+      <div class="k-modal-head">
+        <div>
+          <h3 id="k-modal-title">Leave a message</h3>
+          <p id="k-modal-sub">Direct message to Ivann Kamdem ({site.email}).</p>
+        </div>
+        <button type="button" class="k-icon-btn" id="k-modal-close" aria-label="Close modal">
+          <span set:html={closeIcon} />
+        </button>
+      </div>
+      <form id="k-contact-form" class="k-modal-form">
+        <input type="hidden" name="kind" id="k-form-kind" value="contact" />
+        <input type="hidden" name="skill" id="k-form-skill" value="" />
+        <label class="k-field">
+          <span>Your name</span>
+          <input type="text" name="name" required placeholder="Ada Lovelace" />
+        </label>
+        <label class="k-field">
+          <span>Your email</span>
+          <input type="email" name="email" required placeholder="you@domain.com" />
+        </label>
+        <label class="k-field" id="k-field-subject">
+          <span>Subject</span>
+          <input type="text" name="subject" id="k-form-subject" placeholder="Collaboration, internship, question..." />
+        </label>
+        <label class="k-field">
+          <span>Message</span>
+          <textarea name="message" rows="4" required placeholder="Tell me about your project or request..."></textarea>
+        </label>
+        <div class="k-modal-actions">
+          <button type="submit" class="k-btn k-btn-primary" id="k-form-submit">Send message</button>
+          <a class="k-btn" id="k-mailto-direct" href={`mailto:${site.email}`}>Open mail app</a>
+        </div>
+        <div class="k-form-status" id="k-form-status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <style is:global>
+    [data-theme="dark"] .k-icon-moon { display: none; }
+    [data-theme="dark"] .k-icon-sun  { display: inline-flex; }
+    [data-theme="light"] .k-icon-sun { display: none; }
+    [data-theme="light"] .k-icon-moon { display: inline-flex; }
+
+    .k-brand-icon,
+    .k-micro-logo {
       display: inline-flex;
       align-items: center;
-      width: 22px;
-      height: 22px;
-      --logo-ink: var(--k-text-primary);
+      justify-content: center;
+      flex-shrink: 0;
+      --logo-ink: currentColor;
       --logo-accent: var(--k-accent);
+    }
+    .k-brand-icon { width: 22px; height: 22px; color: var(--k-text-primary); }
+    .k-brand-icon svg, .k-micro-logo svg { width: 100%; height: 100%; display: block; }
+
+    .k-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .k-nav-ico { display: inline-flex; align-items: center; opacity: 0.78; }
+    .k-nav-link[aria-current="page"] .k-nav-ico { opacity: 1; color: var(--k-accent); }
+
+    .k-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .k-btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-family: var(--k-font-mono);
+    }
+
+    .k-contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--k-radius-sm);
+      border: 1px solid var(--k-border-subtle);
+      background: var(--k-bg-surface);
+      color: var(--k-text-primary);
+      font-size: 12px;
+      font-family: var(--k-font-mono);
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .k-contact-pill:hover {
+      border-color: var(--k-accent);
+      background: var(--k-bg-raised);
+    }
+    @media (max-width: 720px) {
+      .k-contact-pill span:last-child { display: none; }
+      .k-contact-pill { padding: 7px; }
+    }
+
+    .k-footer-rich {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+      padding-top: 24px;
+    }
+    .k-footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .k-footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
       color: var(--k-text-primary);
     }
-    .k-brand-icon :global(svg) {
-      width: 22px;
-      height: 22px;
-      display: block;
+    .k-footprint-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
+    .k-chip-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--k-radius-sm);
+      border: 1px solid var(--k-border-subtle);
+      background: var(--k-bg-surface);
+      color: var(--k-text-secondary);
+      text-decoration: none;
+      font-size: 12px;
+      font-family: var(--k-font-mono);
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .k-chip-link:hover {
+      border-color: var(--k-accent);
+      color: var(--k-text-primary);
+      background: var(--k-bg-raised);
+    }
+
+    .k-drawer-num {
+      font-family: var(--k-font-mono);
+      font-size: 11px;
+      color: var(--k-text-muted);
+      margin-right: 4px;
+    }
+    .k-drawer-contact {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: var(--k-radius-sm);
+      border: 1px solid var(--k-border-strong);
+      background: var(--k-bg-raised);
+      color: var(--k-text-primary);
+      font-size: 13px;
+      font-family: var(--k-font-mono);
+      cursor: pointer;
+    }
+
+    .k-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(4, 4, 5, 0.72);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .k-modal-backdrop[data-open="true"] { display: flex; }
+    .k-modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--k-bg-raised);
+      border: 1px solid var(--k-border-strong);
+      border-radius: var(--k-radius-md);
+      padding: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .k-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .k-modal-head h3 { margin: 0 0 4px; font-size: 17px; color: var(--k-text-primary); }
+    .k-modal-head p { margin: 0; font-size: 13px; color: var(--k-text-muted); }
+    .k-modal-form { display: flex; flex-direction: column; gap: 11px; }
+    .k-field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--k-text-secondary); font-family: var(--k-font-mono); }
+    .k-field input, .k-field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: var(--k-radius-sm);
+      border: 1px solid var(--k-border-subtle);
+      background: var(--k-bg-surface);
+      color: var(--k-text-primary);
+      font-family: var(--k-font-sans);
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+    .k-field input:focus, .k-field textarea:focus {
+      outline: none;
+      border-color: var(--k-accent);
+    }
+    .k-modal-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .k-form-status { font-size: 12px; font-family: var(--k-font-mono); color: var(--k-accent); min-height: 16px; }
   </style>
 
   <script>
     import { initPiField, setPiSpec, resumePiField, setPiCycle } from "../k-ui/pi-field.js";
     import { initPiTransitions } from "../k-ui/pi-transition.js";
+    import { initAllPageWidgets } from "../lib/page-init";
 
     const canvas = document.getElementById("pi-canvas") as HTMLCanvasElement | null;
     if (canvas) {
       initPiField({ canvas, shapesBaseUrl: "/shapes", logosBaseUrl: "/logos" });
     }
 
+    function openContactModal(opts: { kind?: string; skill?: string; subject?: string } = {}) {
+      document.getElementById("k-drawer")?.setAttribute("data-open", "false");
+      document.getElementById("k-drawer-backdrop")?.setAttribute("data-open", "false");
+      const modal = document.getElementById("k-contact-modal");
+      const modalTitle = document.getElementById("k-modal-title");
+      const modalSub = document.getElementById("k-modal-sub");
+      const kindInput = document.getElementById("k-form-kind") as HTMLInputElement | null;
+      const skillInput = document.getElementById("k-form-skill") as HTMLInputElement | null;
+      const subjectInput = document.getElementById("k-form-subject") as HTMLInputElement | null;
+      const statusEl = document.getElementById("k-form-status");
+
+      const isSkill = opts.kind === "skill-access";
+      const isDemo = opts.kind === "demo-access";
+      if (kindInput) kindInput.value = isSkill || isDemo ? "skill-access" : "contact";
+      if (skillInput) skillInput.value = opts.skill || "";
+      if (subjectInput) {
+        subjectInput.value =
+          opts.subject ||
+          (isDemo ? `Demo token request: ${opts.skill}` : isSkill ? `Access request: ${opts.skill}` : "");
+      }
+      if (modalTitle) {
+        modalTitle.textContent = isDemo
+          ? `Request demo token · ${opts.skill}`
+          : isSkill
+            ? `Request access · ${opts.skill}`
+            : "Leave a message";
+      }
+      if (modalSub) {
+        modalSub.textContent = isDemo
+          ? `Request a temporary demo token / credentials for ${opts.skill}. I will reply by email.`
+          : isSkill
+            ? `Explain your use case for ${opts.skill}. I will review and reply by email.`
+            : "Direct message to Ivann Kamdem (kpihx@kpihx-labs.com).";
+      }
+      if (statusEl) statusEl.textContent = "";
+      modal?.setAttribute("data-open", "true");
+    }
+
+    (window as any).openKpihxContact = openContactModal;
+
     function bindChrome() {
-      const toggleBtn = document.getElementById("k-theme-toggle");
-      if (toggleBtn && !(toggleBtn as any)._piBound) {
-        (toggleBtn as any)._piBound = true;
-        toggleBtn.addEventListener("click", () => {
-          const html = document.documentElement;
-          const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-          html.setAttribute("data-theme", next);
-          try {
-            localStorage.setItem("pi-ui-theme", next);
-          } catch {}
+      const themeBtn = document.getElementById("k-theme-toggle");
+      if (themeBtn && !(themeBtn as any)._piBound) {
+        (themeBtn as any)._piBound = true;
+        themeBtn.addEventListener("click", () => {
+          const cur = document.documentElement.getAttribute("data-theme") || "dark";
+          const next = cur === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("pi-ui-theme", next); } catch {}
         });
       }
 
-      const openBtn = document.getElementById("k-menu-open");
-      const closeBtn = document.getElementById("k-menu-close");
       const drawer = document.getElementById("k-drawer");
       const backdrop = document.getElementById("k-drawer-backdrop");
-
+      const openBtn = document.getElementById("k-menu-open");
+      const closeBtn = document.getElementById("k-menu-close");
       function setDrawer(open: boolean) {
-        const val = open ? "true" : "false";
-        drawer?.setAttribute("data-open", val);
-        backdrop?.setAttribute("data-open", val);
-        openBtn?.setAttribute("aria-expanded", val);
+        drawer?.setAttribute("data-open", String(open));
+        backdrop?.setAttribute("data-open", String(open));
+        openBtn?.setAttribute("aria-expanded", String(open));
       }
-
       if (openBtn && !(openBtn as any)._piBound) {
         (openBtn as any)._piBound = true;
         openBtn.addEventListener("click", () => setDrawer(true));
@@ -242,32 +527,81 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
         (backdrop as any)._piBound = true;
         backdrop.addEventListener("click", () => setDrawer(false));
       }
-      drawer?.querySelectorAll("a").forEach((a) => {
-        if (!(a as any)._piBound) {
-          (a as any)._piBound = true;
-          a.addEventListener("click", () => setDrawer(false));
-        }
+
+      const openContact = document.getElementById("k-open-contact");
+      if (openContact && !(openContact as any)._piBound) {
+        (openContact as any)._piBound = true;
+        openContact.addEventListener("click", () => openContactModal());
+      }
+      document.querySelectorAll<HTMLElement>("[data-contact-trigger]").forEach((el) => {
+        if ((el as any)._piBound) return;
+        (el as any)._piBound = true;
+        el.addEventListener("click", () => {
+          openContactModal({
+            kind: el.dataset.contactTrigger,
+            skill: el.dataset.skillName,
+            subject: el.dataset.contactSubject,
+          });
+        });
       });
 
-      const track = document.getElementById("k-carousel");
-      const prev = document.getElementById("k-car-prev");
-      const nextBtn = document.getElementById("k-car-next");
-      const step = () => Math.max(260, (track?.clientWidth || 500) * 0.52);
-      if (prev && !(prev as any)._piBound) {
-        (prev as any)._piBound = true;
-        prev.addEventListener("click", () => track?.scrollBy({ left: -step(), behavior: "smooth" }));
+      const modal = document.getElementById("k-contact-modal");
+      const modalClose = document.getElementById("k-modal-close");
+      if (modalClose && !(modalClose as any)._piBound) {
+        (modalClose as any)._piBound = true;
+        modalClose.addEventListener("click", () => modal?.setAttribute("data-open", "false"));
       }
-      if (nextBtn && !(nextBtn as any)._piBound) {
-        (nextBtn as any)._piBound = true;
-        nextBtn.addEventListener("click", () => track?.scrollBy({ left: step(), behavior: "smooth" }));
+      if (modal && !(modal as any)._piBound) {
+        (modal as any)._piBound = true;
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.setAttribute("data-open", "false");
+        });
+      }
+
+      const form = document.getElementById("k-contact-form") as HTMLFormElement | null;
+      if (form && !(form as any)._piBound) {
+        (form as any)._piBound = true;
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const statusEl = document.getElementById("k-form-status");
+          if (!statusEl) return;
+          statusEl.textContent = "Sending...";
+          const fd = new FormData(form);
+          const payload = Object.fromEntries(fd.entries());
+          try {
+            const res = await fetch("/api/contact", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            });
+            const data = await res.json();
+            if (data.ok) {
+              statusEl.textContent = "Message sent. Thank you!";
+              form.reset();
+            } else if (data.fallback === "mailto") {
+              statusEl.textContent = "Opening your mail client with the pre-filled message...";
+              const url = `mailto:${encodeURIComponent(data.to)}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`;
+              window.location.href = url;
+            } else {
+              statusEl.textContent = data.error || "Could not send message.";
+            }
+          } catch {
+            const subject = String(payload.subject || "Message from kpihx-labs.com");
+            const body = `From: ${payload.name} <${payload.email}>\n\n${payload.message}`;
+            statusEl.textContent = "Local preview mode: opening pre-filled mailto...";
+            window.location.href = `mailto:kpihx@kpihx-labs.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          }
+        });
       }
     }
 
     bindChrome();
+    initAllPageWidgets();
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         document.getElementById("k-drawer")?.setAttribute("data-open", "false");
         document.getElementById("k-drawer-backdrop")?.setAttribute("data-open", "false");
+        document.getElementById("k-contact-modal")?.setAttribute("data-open", "false");
       }
     });
 
@@ -276,7 +610,10 @@ const faviconHref = brandIcon === "brand-hood" ? "/favicon-kpihx.svg" : "/favico
       resumeSpec: resumePiField,
       setCycle: setPiCycle,
       morphMs: 1150,
-      onAfterSwap: bindChrome,
+      onAfterSwap: () => {
+        bindChrome();
+        initAllPageWidgets();
+      },
     });
   </script>
 </body>

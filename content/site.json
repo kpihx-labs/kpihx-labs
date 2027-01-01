@@ -3,15 +3,35 @@
   "footerPortal": "KπX-Labs",
   "footerProfile": "KπX",
   "lang": "en",
+  "email": "kpihx@kpihx-labs.com",
+  "liveBanner": {
+    "label": "LIVE",
+    "text": "Researching π (Ambient AI & Local World Models) · Open to Applied & Research Internships & Collaborations",
+    "href": "/research#pi"
+  },
   "nav": [
-    { "label": "Portal", "href": "/" },
-    { "label": "/kpihx", "href": "/kpihx" },
-    { "label": "Projects", "href": "/#ecosystem" },
-    { "label": "Media", "href": "/#showcase" }
+    { "label": "Portal", "href": "/", "icon": "labs" },
+    { "label": "/kpihx", "href": "/kpihx", "icon": "kpihx" },
+    { "label": "Projects", "href": "/projects", "icon": "grid" },
+    { "label": "Research", "href": "/research", "icon": "file" },
+    { "label": "Demos", "href": "/demos", "icon": "sparkles", "live": true },
+    { "label": "Fluid", "href": "/fluid", "icon": "fluid" },
+    { "label": "AI", "href": "/ai", "icon": "ai" },
+    { "label": "Skills", "href": "/skills", "icon": "terminal" }
   ],
   "socials": [
-    { "name": "GitHub", "icon": "github", "href": "https://github.com/kpihx-labs" },
-    { "name": "GitLab", "icon": "gitlab", "href": "https://gitlab.com/kpihx-labs" },
-    { "name": "LinkedIn", "icon": "linkedin", "href": "https://www.linkedin.com/in/ivann-kamdem" }
+    { "name": "GitHub @KpihX", "short": "GH · KpihX", "icon": "github", "href": "https://github.com/KpihX" },
+    { "name": "GitHub @kpihx-labs", "short": "GH · Labs", "icon": "github", "href": "https://github.com/kpihx-labs" },
+    { "name": "GitLab kpihx", "short": "GL · kpihx", "icon": "gitlab", "href": "https://gitlab.com/kpihx" },
+    { "name": "GitLab kpihx-labs", "short": "GL · Labs", "icon": "gitlab", "href": "https://gitlab.com/kpihx-labs" },
+    { "name": "LinkedIn", "short": "LinkedIn", "icon": "linkedin", "href": "https://www.linkedin.com/in/ivann-kamdem/" },
+    { "name": "PyPI", "short": "PyPI", "icon": "pypi", "href": "https://pypi.org/user/KpihX/" },
+    { "name": "npm", "short": "npm", "icon": "npm", "href": "https://www.npmjs.com/~kpihx" },
+    { "name": "crates.io", "short": "crates.io", "icon": "crates", "href": "https://crates.io/users/KpihX" },
+    { "name": "Kaggle", "short": "Kaggle", "icon": "kaggle", "href": "https://www.kaggle.com/ivannkamdem" },
+    { "name": "Hugging Face", "short": "Hugging Face", "icon": "huggingface", "href": "https://huggingface.co/KpihX" },
+    { "name": "ScienCurious", "short": "ScienCurious", "icon": "sciencurious", "href": "https://science.kpihx-labs.com" },
+    { "name": "TechSkills", "short": "TechSkills", "icon": "techskills", "href": "https://tech.kpihx-labs.com" },
+    { "name": "π-ui Studio", "short": "π-ui", "icon": "labs", "href": "https://ui.kpihx-labs.com" }
   ]
 }

@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { renderIcon } from "../k-ui/icons";
+import { renderBadgeIcon } from "../lib/badges";
+import site from "../../content/site.json";
+import demos from "../../content/demos.json";
+
+const arrowUpRight = renderIcon("arrow-up-right", 14);
+const mailIcon = renderBadgeIcon("mail", 14);
+---
+<BaseLayout
+  title={demos.title}
+  description={demos.description}
+  defaultTheme={demos.defaultTheme as "dark" | "light"}
+  piDefault={demos.piDefault}
+  piCycle={demos.piCycle}
+  footerLabel={site.footerPortal}
+  currentPath="/demos"
+>
+  <section class="k-page-head">
+    <div class="k-kicker">
+      <span class="k-live-pill"><i class="k-pulse-dot"></i>LIVE DEMOS</span>
+    </div>
+    <h1 class="k-h1">{demos.hero.heading}</h1>
+    <p class="k-lead">{demos.hero.lead}</p>
+  </section>
+
+  <section class="k-section" data-pi-section="text:AI">
+    <div class="k-grid">
+      {demos.demos.map((d) => (
+        <article class="k-card k-demo-card" id={d.id}>
+          <div class="k-card-top">
+            <div class="k-card-heading">
+              <span class="k-card-logo" set:html={renderBadgeIcon(d.logo, 20)} />
+              <h3>{d.name}</h3>
+            </div>
+            <span class="k-live-pill"><i class="k-pulse-dot"></i>Live</span>
+          </div>
+          <div class="k-proj-slug">{d.tag}</div>
+          <p>{d.summary}</p>
+          <div class="k-ai-links">
+            <a class="k-btn k-btn-sm k-btn-primary" href={d.liveUrl} target="_blank" rel="noopener noreferrer">
+              <span>Open Live</span>
+              <span set:html={arrowUpRight} />
+            </a>
+            {d.requiresToken && (
+              <button
+                type="button"
+                class="k-btn k-btn-sm"
+                data-contact-trigger="demo-access"
+                data-skill-name={d.name}
+              >
+                <span set:html={mailIcon} />
+                <span>Request token</span>
+              </button>
+            )}
+            <a class="k-btn k-btn-sm" href={d.repoUrl} target="_blank" rel="noopener noreferrer">
+              <span set:html={renderBadgeIcon("github", 13)} />
+              <span>Repo</span>
+            </a>
+            {d.boardRepoUrl && (
+              <a class="k-btn k-btn-sm" href={d.boardRepoUrl} target="_blank" rel="noopener noreferrer">
+                <span set:html={renderBadgeIcon("github", 13)} />
+                <span>Board</span>
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

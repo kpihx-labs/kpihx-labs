@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { renderIcon } from "../k-ui/icons";
+import { renderBadgeIcon } from "../lib/badges";
+import site from "../../content/site.json";
+import ai from "../../content/ai.json";
+
+const arrowUpRight = renderIcon("arrow-up-right", 14);
+const pillarIcons = ["sparkles", "openvino", "typescript", "pytorch", "ai", "terminal"];
+---
+<BaseLayout
+  title={ai.title}
+  description={ai.description}
+  defaultTheme={ai.defaultTheme as "dark" | "light"}
+  piDefault={ai.piDefault}
+  piCycle={ai.piCycle}
+  footerLabel={site.footerPortal}
+  currentPath="/ai"
+>
+  <section class="k-page-head">
+    <h1 class="k-h1">{ai.hero.heading}</h1>
+    <p class="k-lead">{ai.hero.lead}</p>
+    <div class="k-actions">
+      <a class="k-btn k-btn-primary" href="/projects" data-pi-transition="shape:world">
+        <span set:html={renderBadgeIcon("grid", 16)} />
+        <span>AI in 3D Constellation</span>
+      </a>
+      <a class="k-btn" href="https://www.kaggle.com/ivannkamdem" target="_blank" rel="noopener noreferrer">
+        <span set:html={renderBadgeIcon("kaggle", 16)} />
+        <span>Kaggle</span>
+      </a>
+      <a class="k-btn" href="https://huggingface.co/KpihX" target="_blank" rel="noopener noreferrer">
+        <span set:html={renderBadgeIcon("huggingface", 16)} />
+        <span>Hugging Face</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="k-section" data-pi-section="text:AI">
+    <div class="k-sec-head">
+      <h2 class="k-h2">Core AI Pillars</h2>
+    </div>
+    <div class="k-grid">
+      {ai.pillars.map((p, idx) => (
+        <article class="k-card k-ai-card">
+          <div class="k-card-top">
+            <div class="k-card-heading">
+              <span class="k-card-logo" set:html={renderBadgeIcon(pillarIcons[idx] || "ai", 19)} />
+              <h3>{p.title}</h3>
+            </div>
+          </div>
+          <p>{p.summary}</p>
+          <div class="k-ai-links">
+            {p.links.map((l) => (
+              <a
+                class="k-btn k-btn-sm"
+                href={l.href}
+                target={l.href.startsWith("http") ? "_blank" : undefined}
+                rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              >
+                <span>{l.label}</span>
+                <span set:html={arrowUpRight} />
+              </a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

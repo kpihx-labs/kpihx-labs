@@ -1,17 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { renderIcon } from "../k-ui/icons";
-import sciencuriousLogo from "../k-ui/logos/sciencurious.svg?raw";
+import { renderBadgeIcon } from "../lib/badges";
 import catalog from "../k-ui/pi-catalog.json";
 import site from "../../content/site.json";
 import portal from "../../content/portal.json";
+import demosData from "../../content/demos.json";
 
 const marks = catalog.marks as Record<string, Record<string, string>>;
 const asciiBanner = marks[portal.asciiMark.key]?.[portal.asciiMark.size] || "";
 const arrowUpRight = renderIcon("arrow-up-right", 14);
 const chevronLeft = renderIcon("chevron-left", 16);
 const chevronRight = renderIcon("chevron-right", 16);
-const cardLogos: Record<string, string> = { "sciencurious.svg": sciencuriousLogo };
+const mailIcon = renderBadgeIcon("mail", 13);
+const topDemos = demosData.demos.slice(0, 4);
 ---
 <BaseLayout
   title={portal.title}
@@ -25,20 +27,76 @@ const cardLogos: Record<string, string> = { "sciencurious.svg": sciencuriousLogo
   <section class="k-hero" data-pi-section={portal.piDefault}>
     <pre class="k-ascii-mark" aria-label={portal.title}>{asciiBanner}</pre>
     <h1 class="k-h1">{portal.hero.heading}</h1>
-    <p class="k-lead">{portal.hero.lead}</p>
+    {portal.hero.lead && <p class="k-lead">{portal.hero.lead}</p>}
     <div class="k-actions">
       <a class="k-btn k-btn-primary" href={portal.hero.primaryAction.href} data-pi="text:KπX" data-pi-transition="text:KπX">
-        {portal.hero.primaryAction.label}
+        <span set:html={renderBadgeIcon(portal.hero.primaryAction.icon, 16)} />
+        <span>{portal.hero.primaryAction.label}</span>
       </a>
-      <a class="k-btn" href={portal.hero.secondaryAction.href}>
-        {portal.hero.secondaryAction.label}
+      <a class="k-btn" href={portal.hero.secondaryAction.href} data-pi="text:AI" data-pi-transition="text:AI">
+        <span set:html={renderBadgeIcon(portal.hero.secondaryAction.icon, 16)} />
+        <span>{portal.hero.secondaryAction.label}</span>
       </a>
+      <a class="k-btn" href={portal.hero.tertiaryAction.href} data-pi="shape:world" data-pi-transition="shape:world">
+        <span set:html={renderBadgeIcon(portal.hero.tertiaryAction.icon, 16)} />
+        <span>{portal.hero.tertiaryAction.label}</span>
+      </a>
+    </div>
+
+    <a class="k-live-banner" href={site.liveBanner.href} data-pi-transition="shape:pi">
+      <span class="k-live-pill"><i class="k-pulse-dot"></i>{site.liveBanner.label}</span>
+      <span class="k-live-text">{site.liveBanner.text}</span>
+      <span class="k-card-icon" set:html={arrowUpRight} />
+    </a>
+  </section>
+
+  <!-- Live Demos: Proof by Running Systems -->
+  <section class="k-section" id="demos" data-pi-section="text:AI">
+    <div class="k-sec-head">
+      <div class="k-sec-title-row">
+        <h2 class="k-h2">Live Demos</h2>
+        <span class="k-live-pill"><i class="k-pulse-dot"></i>Running</span>
+      </div>
+      <a class="k-btn k-btn-sm" href="/demos" data-pi-transition="text:AI">
+        <span set:html={renderBadgeIcon("sparkles", 14)} />
+        <span>All 5+ live demos</span>
+      </a>
+    </div>
+    <div class="k-grid">
+      {topDemos.map((d) => (
+        <article class="k-card k-demo-card">
+          <div class="k-card-top">
+            <div class="k-card-heading">
+              <span class="k-card-logo" set:html={renderBadgeIcon(d.logo, 19)} />
+              <h3>{d.name}</h3>
+            </div>
+            <span class="k-mini-tag">{d.tag.split(" · ")[0]}</span>
+          </div>
+          <p>{d.summary}</p>
+          <div class="k-ai-links">
+            <a class="k-btn k-btn-sm" href={d.liveUrl} target="_blank" rel="noopener noreferrer">
+              <span>Open Live</span>
+              <span set:html={arrowUpRight} />
+            </a>
+            {d.requiresToken && (
+              <button type="button" class="k-btn k-btn-sm" data-contact-trigger="demo-access" data-skill-name={d.name}>
+                <span set:html={mailIcon} />
+                <span>Request token</span>
+              </button>
+            )}
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 
   <section class="k-section" id="ecosystem" data-pi-section="text:FLUID">
     <div class="k-sec-head">
       <h2 class="k-h2">Ecosystem</h2>
+      <a class="k-btn k-btn-sm" href="/projects" data-pi-transition="shape:world">
+        <span set:html={renderBadgeIcon("grid", 14)} />
+        <span>All 45+ projects</span>
+      </a>
     </div>
 
     <div class="k-grid">
@@ -49,10 +107,13 @@ const cardLogos: Record<string, string> = { "sciencurious.svg": sciencuriousLogo
           target={item.href.startsWith("http") ? "_blank" : undefined}
           rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
           data-pi={item.pi}
-          data-pi-transition={`text:${item.title}`}
+          data-pi-transition={item.href.startsWith("http") ? undefined : item.pi}
         >
           <div class="k-card-top">
-            <h3>{item.title}</h3>
+            <div class="k-card-heading">
+              <span class="k-card-logo" set:html={renderBadgeIcon(item.logo, 19)} />
+              <h3>{item.title}</h3>
+            </div>
             <span class="k-card-icon" set:html={arrowUpRight} />
           </div>
           <p>{item.summary}</p>
@@ -62,9 +123,9 @@ const cardLogos: Record<string, string> = { "sciencurious.svg": sciencuriousLogo
     </div>
   </section>
 
-  <section class="k-section" id="showcase" data-pi-section="text:HORIZON">
+  <section class="k-section" id="showcase" data-pi-section="text:ScienCurious">
     <div class="k-sec-head">
-      <h2 class="k-h2">Media &amp; Creation</h2>
+      <h2 class="k-h2">Knowledge &amp; Media</h2>
       <div class="k-carousel-controls">
         <button type="button" class="k-icon-btn" id="k-car-prev" aria-label="Previous">
           <span set:html={chevronLeft} />
@@ -83,13 +144,10 @@ const cardLogos: Record<string, string> = { "sciencurious.svg": sciencuriousLogo
           target={slide.href.startsWith("http") ? "_blank" : undefined}
           rel={slide.href.startsWith("http") ? "noopener noreferrer" : undefined}
           data-pi={slide.pi}
-          data-pi-transition={`text:${slide.title}`}
         >
           <div class="k-card-top">
             <div class="k-card-heading">
-              {slide.logo && cardLogos[slide.logo] && (
-                <span class="k-card-logo" set:html={cardLogos[slide.logo]} />
-              )}
+              <span class="k-card-logo" set:html={renderBadgeIcon(slide.logo, 19)} />
               <h3>{slide.title}</h3>
             </div>
             <span class="k-card-icon" set:html={arrowUpRight} />
@@ -103,54 +161,24 @@ const cardLogos: Record<string, string> = { "sciencurious.svg": sciencuriousLogo
 
   <section class="k-section" id="registries" data-pi-section="text:LABS">
     <div class="k-sec-head">
-      <h2 class="k-h2">Registries</h2>
+      <h2 class="k-h2">Published Registries</h2>
     </div>
     <div class="k-strip">
       {portal.registries.map((stat) => (
         <a
           class="k-stat"
           href={stat.href}
-          target="_blank"
-          rel="noopener noreferrer"
+          target={stat.href.startsWith("http") ? "_blank" : undefined}
+          rel={stat.href.startsWith("http") ? "noopener noreferrer" : undefined}
           data-pi={stat.pi}
         >
-          <div class="k-stat-val">{stat.value}</div>
+          <div class="k-stat-head">
+            <span class="k-stat-ico" set:html={renderBadgeIcon(stat.icon, 16)} />
+            <div class="k-stat-val">{stat.value}</div>
+          </div>
           <div class="k-stat-lbl">{stat.label}</div>
         </a>
       ))}
     </div>
   </section>
-
-  <style>
-    .k-card-heading {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .k-card-logo {
-      display: inline-flex;
-      align-items: center;
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      --logo-ink: var(--k-text-primary);
-      --logo-accent: var(--k-accent);
-      color: var(--k-text-primary);
-    }
-    .k-card-logo :global(svg) {
-      width: 18px;
-      height: 18px;
-      display: block;
-    }
-  </style>
-
-  <script>
-    const track = document.getElementById("k-carousel");
-    const prev = document.getElementById("k-car-prev");
-    const next = document.getElementById("k-car-next");
-    const step = () => Math.max(260, (track?.clientWidth || 500) * 0.52);
-    prev?.addEventListener("click", () => track?.scrollBy({ left: -step(), behavior: "smooth" }));
-    next?.addEventListener("click", () => track?.scrollBy({ left: step(), behavior: "smooth" }));
-  </script>
 </BaseLayout>

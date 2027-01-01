@@ -200,20 +200,36 @@ export function initPiTransitions({
     }, Math.max(700, morphMs));
   }
 
+  function inferSpecFromPath(pathname) {
+    if (pathname.startsWith("/kpihx")) return "text:KπX";
+    if (pathname.startsWith("/fluid")) return "text:FLUID";
+    if (pathname.startsWith("/ai") || pathname.startsWith("/demos")) return "text:AI";
+    if (pathname.startsWith("/research")) return "shape:pi";
+    if (pathname.startsWith("/projects")) return "shape:world";
+    if (pathname.startsWith("/skills")) return "shape:bulb";
+    return "text:KπX-Labs";
+  }
+
   document.addEventListener("click", (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const el = e.target.closest("[data-pi-transition]");
+    const el = e.target.closest("[data-pi-transition], a[href]");
     if (!el) return;
     const href = el.getAttribute("href");
-    if (!href || href.startsWith("#")) return;
-    const spec = el.getAttribute("data-pi-transition") || el.getAttribute("data-pi") || "";
+    if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("javascript:")) return;
+    if (el.hasAttribute("download")) return;
     const target = el.getAttribute("target");
-    e.preventDefault();
+    const explicitSpec = el.getAttribute("data-pi-transition") || el.getAttribute("data-pi") || "";
 
     if (target !== "_blank" && isSameOrigin(href)) {
+      const url = new URL(href, window.location.href);
+      if (/\.(pdf|png|jpg|jpeg|svg|webp|zip|gz|tar)$/i.test(url.pathname)) return;
+      if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+      const spec = explicitSpec || inferSpecFromPath(url.pathname);
+      e.preventDefault();
       void navigateSameOrigin(href, spec, true);
-    } else {
-      trigger(spec, () => {
+    } else if (explicitSpec) {
+      e.preventDefault();
+      trigger(explicitSpec, () => {
         if (target === "_blank") {
           window.open(href, "_blank", "noopener,noreferrer");
         } else {
@@ -224,8 +240,7 @@ export function initPiTransitions({
   });
 
   window.addEventListener("popstate", () => {
-    const path = window.location.pathname;
-    const spec = path.includes("kpihx") ? "text:KπX" : "text:KπX-Labs";
+    const spec = inferSpecFromPath(window.location.pathname);
     void navigateSameOrigin(window.location.href, spec, false);
   });
 

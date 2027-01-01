@@ -1,12 +1,30 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { renderIcon } from "../k-ui/icons";
+import { renderBadgeIcon } from "../lib/badges";
 import catalog from "../k-ui/pi-catalog.json";
 import site from "../../content/site.json";
 import profile from "../../content/profile.json";
 
 const marks = catalog.marks as Record<string, Record<string, string>>;
 const asciiBanner = marks[profile.asciiMark.key]?.[profile.asciiMark.size] || "";
-const firstStep = profile.timeline[0];
+const arrowUpRight = renderIcon("arrow-up-right", 14);
+
+function toMonths(ym: string): number {
+  const [y, m] = ym.split("-").map(Number);
+  return y * 12 + (m - 1);
+}
+const minM = toMonths(profile.timelineRange.start);
+const maxM = toMonths(profile.timelineRange.end);
+const totalM = Math.max(1, maxM - minM);
+function pct(ym: string): number {
+  return ((toMonths(ym) - minM) / totalM) * 100;
+}
+
+const academicItems = profile.timeline.filter((i) => i.track === "academic");
+const proItems = profile.timeline.filter((i) => i.track === "pro");
+const firstItem = profile.timeline[1]; // École Polytechnique X24
+const principleIcons = ["target", "shield", "sparkles"];
 ---
 <BaseLayout
   title={profile.title}
@@ -23,74 +41,204 @@ const firstStep = profile.timeline[0];
     <h1 class="k-h1">{profile.hero.heading}</h1>
     <p class="k-lead">{profile.hero.lead}</p>
     <div class="k-actions">
-      <a class="k-btn k-btn-primary" href={profile.hero.primaryAction.href}>
-        {profile.hero.primaryAction.label}
+      <a class="k-btn k-btn-primary" href={profile.hero.primaryAction.href} target="_blank" rel="noopener noreferrer">
+        <span set:html={renderBadgeIcon(profile.hero.primaryAction.icon, 16)} />
+        <span>{profile.hero.primaryAction.label}</span>
       </a>
-      <a class="k-btn" href={profile.hero.secondaryAction.href} data-pi-transition="text:KπX-Labs">
-        {profile.hero.secondaryAction.label}
+      <a class="k-btn" href={profile.hero.secondaryAction.href} data-pi="shape:world" data-pi-transition="shape:world">
+        <span set:html={renderBadgeIcon(profile.hero.secondaryAction.icon, 16)} />
+        <span>{profile.hero.secondaryAction.label}</span>
       </a>
+      <a class="k-btn" href={profile.hero.tertiaryAction.href} target="_blank" rel="noopener noreferrer">
+        <span set:html={renderBadgeIcon(profile.hero.tertiaryAction.icon, 16)} />
+        <span>{profile.hero.tertiaryAction.label}</span>
+      </a>
+    </div>
+
+    <a class="k-live-banner" href={site.liveBanner.href} data-pi-transition="shape:pi">
+      <span class="k-live-pill"><i class="k-pulse-dot"></i>{site.liveBanner.label}</span>
+      <span class="k-live-text">{site.liveBanner.text}</span>
+      <span class="k-card-icon" set:html={arrowUpRight} />
+    </a>
+  </section>
+
+  <!-- Refined Editorial Proportional Chronology (litote: zero redundant legend) -->
+  <section class="k-section" id="timeline" data-pi-section="shape:globe">
+    <div class="k-sec-head">
+      <h2 class="k-h2">Chronology</h2>
+    </div>
+
+    <div class="k-chrono-card">
+      <div class="k-chrono-inner" id="k-chrono">
+        <div class="k-chrono-axis">
+          {profile.timelineRange.years.filter((yr) => yr >= 2022).map((yr) => {
+            const left = Math.max(0, Math.min(96, pct(`${yr}-01`)));
+            return <span class="k-chrono-yr" style={`left:${left.toFixed(2)}%`}>{yr}</span>;
+          })}
+        </div>
+
+        <div class="k-chrono-row">
+          <div class="k-chrono-lbl">Academic</div>
+          <div class="k-chrono-lane">
+            {academicItems.map((item) => {
+              const left = pct(item.start);
+              const width = Math.max(6, pct(item.end) - left);
+              return (
+                <button
+                  type="button"
+                  class="k-span-btn k-span-acad"
+                  style={`left:${left.toFixed(2)}%;width:${width.toFixed(2)}%`}
+                  data-tl-item={item.id}
+                  data-active={item.id === firstItem.id ? "true" : "false"}
+                  data-pi={item.pi}
+                  data-name={item.name}
+                  data-date={item.dateLabel}
+                  data-role={item.role}
+                  data-detail={item.detail}
+                  data-track="Academic"
+                >
+                  <span class="k-span-title">{item.short}</span>
+                  <span class="k-span-sub">{item.dateLabel}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div class="k-chrono-row">
+          <div class="k-chrono-lbl">Pro &amp; Research</div>
+          <div class="k-chrono-lane k-chrono-lane-pro">
+            {proItems.map((item) => {
+              const left = pct(item.start);
+              if (item.kind === "point") {
+                const pinTop = item.id === "ipai" ? 72 : 44;
+                return (
+                  <button
+                    type="button"
+                    class="k-pin-btn"
+                    style={`left:${left.toFixed(2)}%;top:${pinTop}px`}
+                    data-tl-item={item.id}
+                    data-active="false"
+                    data-pi={item.pi}
+                    data-name={item.name}
+                    data-date={item.dateLabel}
+                    data-role={item.role}
+                    data-detail={item.detail}
+                    data-track="Hackathon · Punctual"
+                    title={`${item.name} (${item.dateLabel})`}
+                  >
+                    <span class="k-pin-diamond"></span>
+                    <span class="k-pin-tag">{item.short}</span>
+                  </button>
+                );
+              }
+              const width = Math.max(7.2, pct(item.end) - left);
+              const label = item.id === "apprentis" ? "FH" : item.id === "lokad" ? "Lokad" : item.id === "dxo" ? "DxO" : item.short;
+              return (
+                <button
+                  type="button"
+                  class="k-span-btn k-span-pro"
+                  style={`left:${left.toFixed(2)}%;width:${width.toFixed(2)}%`}
+                  data-tl-item={item.id}
+                  data-active="false"
+                  data-pi={item.pi}
+                  data-name={item.name}
+                  data-date={item.dateLabel}
+                  data-role={item.role}
+                  data-detail={item.detail}
+                  data-track="Experience · Duration"
+                  title={`${item.name} (${item.dateLabel})`}
+                >
+                  <span class="k-span-title">{label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="k-tl-inspector" id="k-tl-inspector">
+      <div class="k-tl-insp-meta">
+        <span class="k-tl-badge" id="k-tl-track">Academic</span>
+        <span class="k-tl-date" id="k-tl-date">{firstItem.dateLabel}</span>
+      </div>
+      <h3 id="k-tl-name">{firstItem.name}</h3>
+      <div class="k-tl-role" id="k-tl-role">{firstItem.role}</div>
+      <p id="k-tl-detail">{firstItem.detail}</p>
     </div>
   </section>
 
-  <section class="k-section" id="timeline" data-pi-section="shape:cameroon">
+  <!-- Flagship Work -->
+  <section class="k-section" id="highlights" data-pi-section="text:KπX">
     <div class="k-sec-head">
-      <h2 class="k-h2">Timeline</h2>
+      <h2 class="k-h2">Flagship Work</h2>
+      <a class="k-btn k-btn-sm" href="/demos" data-pi-transition="text:AI">
+        <i class="k-pulse-dot k-nav-dot" aria-hidden="true"></i>
+        <span>Live Demos</span>
+      </a>
     </div>
-
-    <div class="k-timeline" id="k-timeline">
-      {profile.timeline.map((step, idx) => (
-        <div
-          class="k-step"
-          tabindex="0"
-          data-active={idx === 0 ? "true" : "false"}
-          data-pi={step.pi}
-          data-name={step.name}
-          data-detail={step.detail}
+    <div class="k-grid">
+      {profile.highlights.map((h) => (
+        <a
+          class="k-card"
+          href={h.href}
+          target={h.href.startsWith("http") ? "_blank" : undefined}
+          rel={h.href.startsWith("http") ? "noopener noreferrer" : undefined}
         >
-          <div class="k-step-date">{step.date}</div>
-          <div class="k-step-dot"></div>
-          <div class="k-step-name">{step.name}</div>
+          <div class="k-card-top">
+            <div class="k-card-heading">
+              <span class="k-card-logo" set:html={renderBadgeIcon(h.logo, 19)} />
+              <h3>{h.title}</h3>
+            </div>
+            <span class="k-card-icon" set:html={arrowUpRight} />
+          </div>
+          <p>{h.summary}</p>
+          <div class="k-reveal">{h.tag}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Stack & Skills with Authentic Tech Logos -->
+  <section class="k-section" id="stack" data-pi-section="shape:pi">
+    <div class="k-sec-head">
+      <h2 class="k-h2">Stack &amp; Skills</h2>
+    </div>
+    <div class="k-stack-grid">
+      {profile.stack.map((grp) => (
+        <div class="k-stack-card">
+          <div class="k-stack-title">{grp.group}</div>
+          <div class="k-stack-pills">
+            {grp.items.map((tech) => (
+              <span class="k-tech-pill">
+                <span set:html={renderBadgeIcon(tech, 16)} />
+                <span>{tech}</span>
+              </span>
+            ))}
+          </div>
         </div>
       ))}
     </div>
-
-    <div class="k-step-detail" id="k-step-detail">
-      <span><strong>{firstStep.name}</strong> - {firstStep.detail}</span>
-    </div>
   </section>
 
+  <!-- Principles with Pro SVG Icons -->
   <section class="k-section" id="principles" data-pi-section="shape:pi">
     <div class="k-sec-head">
       <h2 class="k-h2">Principles</h2>
     </div>
-
     <div class="k-axioms">
-      {profile.principles.map((item) => (
+      {profile.principles.map((item, idx) => (
         <div class="k-axiom" tabindex="0" data-pi={item.pi}>
-          <div class="k-axiom-title">{item.title}</div>
-          <div class="k-axiom-sub">{item.summary}</div>
+          <div class="k-axiom-row">
+            <span class="k-axiom-ico" set:html={renderBadgeIcon(principleIcons[idx] || "sparkles", 18)} />
+            <div>
+              <div class="k-axiom-title">{item.title}</div>
+              <div class="k-axiom-sub">{item.summary}</div>
+            </div>
+          </div>
         </div>
       ))}
     </div>
   </section>
-
-  <script>
-    const steps = Array.from(document.querySelectorAll<HTMLElement>(".k-step"));
-    const detailEl = document.getElementById("k-step-detail");
-
-    function activate(step: HTMLElement) {
-      steps.forEach((s) => s.setAttribute("data-active", s === step ? "true" : "false"));
-      if (detailEl) {
-        const name = step.dataset.name || "";
-        const detail = step.dataset.detail || "";
-        detailEl.innerHTML = `<span><strong>${name}</strong> - ${detail}</span>`;
-      }
-    }
-
-    steps.forEach((step) => {
-      step.addEventListener("mouseenter", () => activate(step));
-      step.addEventListener("focus", () => activate(step));
-      step.addEventListener("click", () => activate(step));
-    });
-  </script>
 </BaseLayout>

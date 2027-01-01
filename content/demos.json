@@ -1,0 +1,64 @@
+{
+  "title": "Live Demos · KπX-Labs",
+  "description": "Running systems: AI Studio, Fluid, Sapient AI, Stock AI, π-ui.",
+  "defaultTheme": "dark",
+  "piDefault": "text:AI",
+  "piCycle": "text:AI,text:FLUID,text:KπX-Labs,shape:pi",
+  "hero": {
+    "heading": "Proof by running systems.",
+    "lead": "Interactive previews live. Scoped Bearer tokens available on request for AI Studio."
+  },
+  "demos": [
+    {
+      "id": "ai-studio",
+      "name": "AI Studio",
+      "tag": "Multimodal · Bearer Token",
+      "logo": "ai.svg",
+      "liveUrl": "https://ai.kpihx-labs.com/studio",
+      "repoUrl": "https://github.com/kpihx-labs/k-ais",
+      "requiresToken": true,
+      "summary": "Multimodal studio: Reasoning, STT/TTS, Vision (ComfyUI, remove bg), Docs & Video (OCR, PDF & Video digest), LLM detectors."
+    },
+    {
+      "id": "fluid-board",
+      "name": "Fluid",
+      "tag": "Read-only Demo",
+      "logo": "fluid.svg",
+      "liveUrl": "https://fluid.kpihx-labs.com/demo",
+      "repoUrl": "https://github.com/kpihx-labs/fluid",
+      "boardRepoUrl": "https://github.com/kpihx-labs/fluid-board",
+      "requiresToken": false,
+      "summary": "Fleet control plane: carriers, Docker Compose stacks, Tailscale telemetry, placement."
+    },
+    {
+      "id": "sapient-ai",
+      "name": "Sapient AI",
+      "tag": "Read-only Demo · IPAI 3rd",
+      "logo": "ai.svg",
+      "liveUrl": "https://sapient-ai.kpihx-labs.com/demo",
+      "repoUrl": "https://github.com/KpihX/sapient-ai",
+      "requiresToken": false,
+      "summary": "Teacher-facing AI surface: unified school channels, triage, and timetable automation."
+    },
+    {
+      "id": "stock-ai",
+      "name": "Stock AI",
+      "tag": "Read-only Demo · Supply Chain",
+      "logo": "ai.svg",
+      "liveUrl": "https://stock-ai.kpihx-labs.com/demo",
+      "repoUrl": "https://github.com/KpihX/stock-ai",
+      "requiresToken": false,
+      "summary": "Omnichannel WhatsApp/VoIP intake and HITL order approval dashboard."
+    },
+    {
+      "id": "pi-ui-studio",
+      "name": "π-ui Studio",
+      "tag": "Interactive · Open",
+      "logo": "labs.svg",
+      "liveUrl": "https://ui.kpihx-labs.com",
+      "repoUrl": "https://github.com/kpihx-labs/pi-ui",
+      "requiresToken": false,
+      "summary": "Dual-theme design studio (Obsidienne / Brume), logos, π-art, Android APK."
+    }
+  ]
+}

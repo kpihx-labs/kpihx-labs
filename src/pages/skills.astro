@@ -1,0 +1,104 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { renderIcon } from "../k-ui/icons";
+import { renderBadgeIcon } from "../lib/badges";
+import site from "../../content/site.json";
+import skills from "../../content/skills.json";
+
+const arrowUpRight = renderIcon("arrow-up-right", 14);
+const mailIcon = renderBadgeIcon("mail", 14);
+---
+<BaseLayout
+  title={skills.title}
+  description={skills.description}
+  defaultTheme={skills.defaultTheme as "dark" | "light"}
+  piDefault={skills.piDefault}
+  piCycle={skills.piCycle}
+  footerLabel={site.footerPortal}
+  currentPath="/skills"
+>
+  <section class="k-page-head">
+    <h1 class="k-h1">Operational skills, open or on request.</h1>
+    <p class="k-lead">Public on GitHub, private on request.</p>
+  </section>
+
+  <section class="k-controls-panel">
+    <div class="k-controls-top">
+      <div class="k-mode-tabs" role="tablist">
+        <button type="button" class="k-tab" data-skill-tab="all" data-active="true">All ({skills.publicSkills.length + skills.privateSkills.length}+)</button>
+        <button type="button" class="k-tab" data-skill-tab="public" data-active="false">Public ({skills.publicSkills.length}+)</button>
+        <button type="button" class="k-tab" data-skill-tab="private" data-active="false">Private · Request ({skills.privateSkills.length}+)</button>
+      </div>
+      <div class="k-search-box">
+        <input type="search" id="k-skill-search" placeholder="Filter skills by name, tech, or domain..." aria-label="Filter skills" />
+      </div>
+    </div>
+  </section>
+
+  <section class="k-section" id="k-sec-public" data-pi-section="shape:bulb">
+    <div class="k-sec-head">
+      <h2 class="k-h2">Public Skills · Open Source</h2>
+    </div>
+    <div class="k-grid">
+      {skills.publicSkills.map((sk) => (
+        <a
+          class="k-card k-skill-item"
+          data-vis="public"
+          data-search={`${sk.name} ${sk.domain} ${sk.summary}`.toLowerCase()}
+          href={sk.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="k-card-top">
+            <div class="k-card-heading">
+              <span class="k-card-logo" set:html={renderBadgeIcon(sk.icon, 18)} />
+              <h3>{sk.name}</h3>
+            </div>
+            <span class="k-vis-pill k-vis-pub">Public</span>
+          </div>
+          <p>{sk.summary}</p>
+          <div class="k-skill-foot">
+            <span class="k-domain">{sk.domain}</span>
+            <span class="k-card-icon" set:html={arrowUpRight} />
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="k-section" id="k-sec-private" data-pi-section="shape:pi">
+    <div class="k-sec-head">
+      <h2 class="k-h2">Private Skills · Available on Request</h2>
+    </div>
+    <div class="k-grid">
+      {skills.privateSkills.map((sk) => (
+        <article
+          class="k-card k-skill-item"
+          data-vis="private"
+          data-search={`${sk.name} ${sk.domain} ${sk.summary}`.toLowerCase()}
+        >
+          <div class="k-card-top">
+            <div class="k-card-heading">
+              <span class="k-card-logo" set:html={renderBadgeIcon(sk.icon, 18)} />
+              <h3>{sk.name}</h3>
+            </div>
+            <span class="k-vis-pill k-vis-priv">Private</span>
+          </div>
+          <p>{sk.summary}</p>
+          <div class="k-skill-foot">
+            <span class="k-domain">{sk.domain}</span>
+            <button
+              type="button"
+              class="k-btn k-btn-sm"
+              data-contact-trigger="skill-access"
+              data-skill-name={sk.name}
+            >
+              <span set:html={mailIcon} />
+              <span>Request access</span>
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

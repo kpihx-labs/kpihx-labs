@@ -1,0 +1,101 @@
+{
+  "title": "Fluid · Sovereign Topology",
+  "description": "P2P Docker Compose placement, Tailscale failover, Find & Cloud.",
+  "defaultTheme": "dark",
+  "piDefault": "text:FLUID",
+  "piCycle": "text:FLUID,shape:world,text:LABS,shape:pi",
+  "repo": {
+    "github": "https://github.com/kpihx-labs/fluid",
+    "gitlab": "https://gitlab.com/kpihx-labs/fluid",
+    "board": "https://fluid.kpihx-labs.com/demo"
+  },
+  "nodes": [
+    {
+      "id": "cf-edge",
+      "kind": "edge",
+      "x": 90,
+      "y": 190,
+      "title": "Cloudflare Edge",
+      "subtitle": "Tunnel & Pages",
+      "logo": "labs.svg",
+      "status": "global",
+      "description": "DNS, TLS, static Pages, and Zero-Trust Tunnel ingress with zero open ports.",
+      "services": [
+        { "name": "kpihx-labs.com", "role": "Portal, Research & /kpihx", "url": "https://kpihx-labs.com", "repo": "https://github.com/kpihx-labs/kpihx-labs", "type": "Pages" },
+        { "name": "ui.kpihx-labs.com", "role": "π-ui Design Studio", "url": "https://ui.kpihx-labs.com", "repo": "https://github.com/kpihx-labs/pi-ui", "type": "Pages" },
+        { "name": "science.kpihx-labs.com", "role": "ScienCurious notebooks", "url": "https://science.kpihx-labs.com", "repo": "https://github.com/kpihx-labs/sciencurious", "type": "Pages" },
+        { "name": "tech.kpihx-labs.com", "role": "TechSkills handbook", "url": "https://tech.kpihx-labs.com", "repo": "https://github.com/kpihx-labs/techskills", "type": "Pages" },
+        { "name": "Sapient & Stock AI", "role": "Read-only live demos", "url": "/demos", "repos": [{ "label": "Sapient Repo", "href": "https://github.com/KpihX/sapient-ai" }, { "label": "Stock Repo", "href": "https://github.com/KpihX/stock-ai" }], "type": "Demos" }
+      ]
+    },
+    {
+      "id": "ts-mesh",
+      "kind": "mesh",
+      "x": 360,
+      "y": 190,
+      "title": "Tailscale Mesh",
+      "subtitle": "WireGuard + Traefik",
+      "logo": "fluid.svg",
+      "status": "mesh",
+      "description": "Encrypted WireGuard overlay with automatic Traefik mesh-fallback routing.",
+      "services": [
+        { "name": "Fluid Controller", "role": "Declarative placement & health sync", "url": "https://fluid.kpihx-labs.com/demo", "repo": "https://github.com/kpihx-labs/fluid", "type": "Core" },
+        { "name": "Traefik Router", "role": "Dynamic routing & failover", "repo": "https://github.com/kpihx-labs/fluid/tree/main/assets/compose/traefik", "type": "Core" }
+      ]
+    },
+    {
+      "id": "pve-debian",
+      "kind": "carrier",
+      "x": 660,
+      "y": 70,
+      "title": "kpihx-pve-debian",
+      "subtitle": "Proxmox VM · Core",
+      "logo": "homelab.svg",
+      "status": "primary",
+      "description": "Always-on Proxmox VM hosting Fluid Board, Find geolocation, Nextcloud Hub, and Vaultwarden.",
+      "services": [
+        { "name": "fluid.kpihx-labs.com", "role": "Fleet control plane (live demo)", "url": "https://fluid.kpihx-labs.com/demo", "repo": "https://github.com/kpihx-labs/fluid-board", "type": "Demo" },
+        { "name": "find.kpihx-labs.com", "role": "Sovereign geolocation & FindMy bridge", "url": "https://find.kpihx-labs.com", "repo": "https://github.com/kpihx-labs/fluid/tree/main/assets/compose/find", "type": "Geo" },
+        { "name": "cloud.kpihx-labs.com", "role": "Nextcloud Hub + Android companion", "url": "https://cloud.kpihx-labs.com", "repo": "https://github.com/kpihx-labs/fluid/tree/main/assets/compose/nextcloud", "type": "Cloud" },
+        { "name": "Vaultwarden", "role": "Self-hosted vault behind k-bw", "repo": "https://github.com/kpihx-labs/fluid/tree/main/assets/compose/vaultwarden", "type": "Vault" }
+      ]
+    },
+    {
+      "id": "ubuntu-ws",
+      "kind": "carrier",
+      "x": 660,
+      "y": 215,
+      "title": "kpihx-ubuntu",
+      "subtitle": "Workstation · Intel Arc",
+      "logo": "ai.svg",
+      "status": "compute",
+      "description": "Intel Core Ultra 7 + Arc iGPU workstation for multimodal AI Studio and agent runtimes.",
+      "services": [
+        { "name": "ai.kpihx-labs.com/studio", "role": "Multimodal AI Studio (Reasoning, STT/TTS, Vision, Docs/Video, Detectors)", "url": "https://ai.kpihx-labs.com/studio", "repo": "https://github.com/kpihx-labs/k-ais", "type": "GPU" },
+        { "name": "OpenCode Stream", "role": "Agent runtime & web stream", "repo": "https://github.com/kpihx-labs/opencode-web-stream", "type": "Agent" }
+      ]
+    },
+    {
+      "id": "android-edge",
+      "kind": "carrier",
+      "x": 660,
+      "y": 355,
+      "title": "kpihx-android",
+      "subtitle": "Mobile Carrier · Android",
+      "logo": "kpihx.svg",
+      "status": "mobile",
+      "description": "Android peer on Tailscale running Nextcloud Hub Android and π-ui Android.",
+      "services": [
+        { "name": "Nextcloud Hub Android", "role": "Android companion app (v2.2.0)", "repo": "https://github.com/kpihx-labs/nextcloud-hub-android", "repos": [{ "label": "APK", "href": "https://github.com/kpihx-labs/nextcloud-hub-android/releases/latest" }], "type": "Android" },
+        { "name": "π-ui Android", "role": "Dynamic wallpaper & studio app (v1.3.2)", "repo": "https://github.com/kpihx-labs/pi-ui-android", "repos": [{ "label": "APK", "href": "https://github.com/kpihx-labs/pi-ui-android/releases/latest" }], "type": "Android" }
+      ]
+    }
+  ],
+  "edges": [
+    { "from": "cf-edge", "to": "ts-mesh", "label": "Tunnel", "failover": false },
+    { "from": "ts-mesh", "to": "pve-debian", "label": "Primary", "failover": false },
+    { "from": "ts-mesh", "to": "ubuntu-ws", "label": "Compute", "failover": false },
+    { "from": "ts-mesh", "to": "android-edge", "label": "Mobile", "failover": false },
+    { "from": "pve-debian", "to": "ubuntu-ws", "label": "mesh-fallback", "failover": true }
+  ]
+}
